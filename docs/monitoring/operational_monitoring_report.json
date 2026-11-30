@@ -1,0 +1,140 @@
+{
+    "project": "CommerceLake",
+    "environment": "development",
+    "report_generated_at": "2026-11-30T03:10:11.030916+00:00",
+    "pipeline_statistics": {
+        "total_runs": 7,
+        "successful_runs": 4,
+        "no_new_file_runs": 2,
+        "failed_runs": 1,
+        "test_runs": 5,
+        "non_test_runs": 2,
+        "backfilled_runs": 4,
+        "live_audited_runs": 3,
+        "non_failed_run_rate_percentage": 85.71
+    },
+    "file_statistics": {
+        "total_file_events": 68,
+        "successful_files": 11,
+        "skipped_file_events": 56,
+        "failed_files": 1,
+        "planning_skips": 46,
+        "runtime_skips": 10,
+        "skip_event_percentage": 82.35,
+        "active_source_files": 11,
+        "pending_source_files": 0
+    },
+    "entity_statistics": [
+        {
+            "entity": "customers",
+            "bronze_records": 1210,
+            "audited_records": 1210,
+            "successful_source_files": 3,
+            "audit_coverage_percentage": 100.0,
+            "reconciliation_status": "SUCCESS"
+        },
+        {
+            "entity": "products",
+            "bronze_records": 250,
+            "audited_records": 250,
+            "successful_source_files": 2,
+            "audit_coverage_percentage": 100.0,
+            "reconciliation_status": "SUCCESS"
+        },
+        {
+            "entity": "orders",
+            "bronze_records": 6000,
+            "audited_records": 6000,
+            "successful_source_files": 2,
+            "audit_coverage_percentage": 100.0,
+            "reconciliation_status": "SUCCESS"
+        },
+        {
+            "entity": "order_items",
+            "bronze_records": 12024,
+            "audited_records": 12024,
+            "successful_source_files": 2,
+            "audit_coverage_percentage": 100.0,
+            "reconciliation_status": "SUCCESS"
+        },
+        {
+            "entity": "payments",
+            "bronze_records": 6000,
+            "audited_records": 6000,
+            "successful_source_files": 2,
+            "audit_coverage_percentage": 100.0,
+            "reconciliation_status": "SUCCESS"
+        }
+    ],
+    "live_execution_performance": [
+        {
+            "pipeline_run_id": "0e2f9b99-78cc-4885-bc33-e5f65910d0a1",
+            "execution_type": "RERUN",
+            "pipeline_status": "NO_NEW_FILES",
+            "duration_seconds": 74.95684,
+            "discovered_files": 10,
+            "processed_files": 0,
+            "inserted_records": 0,
+            "records_per_second": 0.0
+        },
+        {
+            "pipeline_run_id": "b13df914-6834-4549-87d3-19b93d5808f0",
+            "execution_type": "INCREMENTAL",
+            "pipeline_status": "SUCCESS",
+            "duration_seconds": 105.635521,
+            "discovered_files": 11,
+            "processed_files": 1,
+            "inserted_records": 10,
+            "records_per_second": 0.0947
+        },
+        {
+            "pipeline_run_id": "b91e2c44-3381-46d3-89fa-c758847f3670",
+            "execution_type": "FAILURE_TEST",
+            "pipeline_status": "FAILED",
+            "duration_seconds": 108.229081,
+            "discovered_files": 12,
+            "processed_files": 1,
+            "inserted_records": 0,
+            "records_per_second": 0.0
+        }
+    ],
+    "error_diagnostics": [
+        {
+            "error_id": "4ef51d15-fd4c-4c47-b91c-445794f37e37",
+            "pipeline_run_id": "b91e2c44-3381-46d3-89fa-c758847f3670",
+            "entity": "customers",
+            "batch_id": "batch_004",
+            "error_stage": "SCHEMA_VALIDATION",
+            "error_type": "ValueError",
+            "severity": "ERROR",
+            "is_retryable": false,
+            "error_message": "Schema compatibility failed for commercelake.bronze.raw_customers. Missing columns: ['city', 'country', 'created_at', 'customer_segment', 'email', 'is_active', 'last_name', 'phone', 'postal_code', 'state', 'updated_at']. Unexpected columns: []. Type mismatches: []."
+        }
+    ],
+    "reconciliation": {
+        "bronze_records": 25484,
+        "file_audited_records": 25484,
+        "pipeline_audited_records": 25484,
+        "record_count_audit_coverage_percentage": 100.0,
+        "fully_reconciled_runs": 5,
+        "partially_reconciled_runs": 2,
+        "unresolved_pipeline_runs": 0,
+        "unresolved_file_executions": 0,
+        "uncertain_writes": 0,
+        "reconciliation_failed_checks": 0
+    },
+    "monitoring_table_records": {
+        "pipeline_runs": 7,
+        "ingestion_log": 68,
+        "error_log": 1
+    },
+    "controlled_failure_evidence": "/Volumes/commercelake/landing/source_data/_test_evidence/schema_failures/batch_004/customers.csv",
+    "limitations": [
+        "Two historical runs contain unavailable metrics.",
+        "Execution statistics include controlled tests.",
+        "Performance metrics represent small test batches.",
+        "Record count reconciliation does not guarantee business data quality.",
+        "Concurrent pipeline execution is not supported.",
+        "Uncertain-write failures were simulated, not induced in live storage."
+    ]
+}
