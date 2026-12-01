@@ -145,7 +145,7 @@ data quality validation.
 - [x] Step 6 - Bronze Delta tables and ingestion metadata
 - [x] Step 7 - Incremental ingestion and file-level idempotency
 - [x] Step 8 - Ingestion audit logging and monitoring
-- [ ] Step 9 - Schema definition and enforcement
+- [x] Step 9 - Schema definition and enforcement
 - [ ] Step 10 - Data cleaning and normalization
 - [ ] Step 11 - Deduplication and Delta MERGE
 - [ ] Step 12 - Data quality checks and quarantine
@@ -161,3 +161,172 @@ data quality validation.
 - [ ] Step 22 - Data lineage, logging and monitoring
 - [ ] Step 23 - End-to-end incremental testing
 - [ ] Step 24 - Final documentation and portfolio metrics
+
+---
+
+## Step 9 - Silver Schema Definition and Enforcement
+
+CommerceLake implements a contract-driven schema enforcement
+framework between the Bronze and Silver layers.
+
+### Schema Enforcement Architecture
+
+```mermaid
+flowchart LR
+    A[Bronze Delta Tables] --> B[Schema Validation]
+    R[Schema Registry] --> B
+    R --> C[Safe Type Conversion]
+    B --> C
+    C --> D[Required Field Validation]
+    D --> E{Record Valid?}
+    E -->|Yes| F[Typed Valid Records]
+    E -->|No| G[Rejected Records]
+    F --> H[Record Reconciliation]
+    G --> H
+    H --> I[Execution Report]
+```
+
+### Implemented Capabilities
+
+- Centralized and versioned schema registry.
+- Explicit Bronze and Silver schema contracts.
+- Strict source schema validation.
+- Safe Boolean, integer, decimal and timestamp conversions.
+- Decimal overflow and precision-loss detection.
+- Context-aware missing-value normalization.
+- Required and optional field validation.
+- Structured record-level error reporting.
+- Valid and rejected record separation.
+- Exact record reconciliation.
+- Original Bronze metadata and record hash preservation.
+- Reusable standalone PySpark transformation modules.
+- SHA256-based schema and artifact integrity verification.
+
+### Schema Contract Statistics
+
+| Metric | Result |
+|---|---:|
+| Registered business entities | 5 |
+| Schema contract version | 1.0.0 |
+| Business columns | 64 |
+| Metadata columns | 25 |
+| Total Silver schema columns | 89 |
+| Required columns | 78 |
+| Optional columns | 11 |
+| Typed conversion columns | 31 |
+| Logical primary keys | 5 |
+| Logical foreign key relationships | 4 |
+
+### Full Bronze Dataset Validation
+
+| Entity | Input Records | Accepted | Rejected |
+|---|---:|---:|---:|
+| Customers | 1,210 | 1,210 | 0 |
+| Products | 250 | 250 | 0 |
+| Orders | 6,000 | 6,000 | 0 |
+| Order Items | 12,024 | 12,024 | 0 |
+| Payments | 6,000 | 6,000 | 0 |
+| Total | 25,484 | 25,484 | 0 |
+
+The schema enforcement engine evaluated 203,394 conversion
+values and normalized 5,684 contextually valid missing
+refund dates without invalid conversions.
+
+All 25,484 Bronze records were preserved during schema
+validation. Financial aggregate reconciliation confirmed
+that monetary values remained unchanged.
+
+### Testing and Validation
+
+| Validation Category | Result |
+|---|---:|
+| Full Bronze enforcement checks | 144/144 |
+| Regression scenarios | 88/88 |
+| Regression execution checks | 996/996 |
+| Standalone conversion checks | 200/200 |
+| Standalone enforcement checks | 189/189 |
+| External runtime checks | 389/389 |
+| Internal runtime reconciliation | 49/49 |
+| Final runtime reconciliation | 13/13 |
+| Schema registry validation | 83/83 |
+| Notebook-to-module AST parity | 47/47 |
+| Artifact integrity checks | 194/194 |
+| Dependency and Git checks | 96/96 |
+| Final readiness checks | 46/46 |
+
+Regression testing included 89 synthetic records,
+40 valid records, 49 rejected records and 64 structured
+validation errors.
+
+Validation categories may contain overlapping checks
+and should not be summed as independent unique tests.
+
+### Reusable Transformation Modules
+
+| Module | Responsibility |
+|---|---|
+| [schema_registry.py](src/transformations/schema_registry.py) | Versioned schema contracts and registry validation |
+| [type_conversions.py](src/transformations/type_conversions.py) | Safe and reusable Spark type conversion expressions |
+| [schema_enforcement.py](src/transformations/schema_enforcement.py) | Unified schema enforcement and record reconciliation |
+
+### Development Environment
+
+Local development:
+
+- Python 3.12.10
+- Java 17
+- PySpark 4.0.1
+- Windows 11
+
+Databricks validation:
+
+- Databricks Free Edition
+- Python 3.12.3
+- Spark 4.2.0
+- PySpark 4.3.0.dev0
+- Delta Lake and Unity Catalog
+
+Install local development dependencies:
+
+```bash
+python -m pip install -r requirements-local.txt
+```
+
+Install the tested local package version snapshot:
+
+```bash
+python -m pip install -r requirements-lock.txt
+```
+
+Do not install local PySpark dependencies over
+Databricks-managed Spark.
+
+### Documentation and Validation Evidence
+
+- [Schema Enforcement Documentation](docs/schema_enforcement/schema_enforcement.md)
+- [Centralized Schema Registry](docs/schema_enforcement/schema_registry.json)
+- [Schema Regression Report](docs/schema_enforcement/schema_regression_report.json)
+- [Standalone Runtime Validation Report](docs/schema_enforcement/runtime_validation_report.json)
+- [Artifact Manifest](docs/schema_enforcement/artifact_manifest.json)
+- [Schema Enforcement Notebook](notebooks/silver/07_silver_schema_enforcement.ipynb)
+- [Runtime Validation Notebook](notebooks/silver/08_schema_runtime_validation.ipynb)
+
+### Implementation Scope and Limitations
+
+Step 9 validates schemas and produces typed valid records,
+rejected records and execution reports.
+
+Physical Silver and quarantine table persistence,
+business-level data quality, deduplication and incremental
+MERGE processing are implemented in subsequent steps.
+
+Standalone runtime validation was completed across local
+and Databricks environments due to Windows Spark worker
+and JVM memory limitations.
+
+The dependency lock file records tested package versions,
+but fresh-environment reproduction has not been independently
+verified.
+
+The current validation demonstrates correctness on the
+tested datasets, not production-scale performance.

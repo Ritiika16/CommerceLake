@@ -1,2 +1,4 @@
 
 docs/monitoring/operational_monitoring_report.json -text
+
+docs/schema_enforcement/*.json -text

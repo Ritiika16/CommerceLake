@@ -1,0 +1,27 @@
+{
+    "artifact_count": 2,
+    "artifact_type": "SILVER_SCHEMA_ENFORCEMENT",
+    "artifacts": [
+        {
+            "file_name": "schema_registry.json",
+            "file_path": "/Volumes/commercelake/landing/source_data/_project_artifacts/schema_enforcement/schema_registry.json",
+            "sha256": "d13c339e385baeb08a6e074c1dc60ebf4a147fc9ad6930e49cc346057d94feb6",
+            "size_bytes": 65454,
+            "verification_status": "SUCCESS"
+        },
+        {
+            "file_name": "schema_regression_report.json",
+            "file_path": "/Volumes/commercelake/landing/source_data/_project_artifacts/schema_enforcement/schema_regression_report.json",
+            "sha256": "50e4afda3c265b2be73c2f2f82e38cfc8be54b27ab6b3f8ccf952e1aeb13e1e7",
+            "size_bytes": 195082,
+            "verification_status": "SUCCESS"
+        }
+    ],
+    "environment": "development",
+    "generated_at": "2026-12-01T00:19:08.714154+00:00",
+    "manifest_status": "SUCCESS",
+    "manifest_version": "1.0.0",
+    "project": "CommerceLake",
+    "regression_suite_id": "62b998cb-96fe-4532-9235-a30ba933b9c1",
+    "schema_contract_version": "1.0.0"
+}

@@ -1,0 +1,7 @@
+# CommerceLake local development dependencies
+# Tested with Python 3.12.10 and Java 17
+# Do not install this file over Databricks-managed Spark
+
+-r requirements.txt
+
+pyspark==4.0.1

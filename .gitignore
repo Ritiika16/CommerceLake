@@ -45,3 +45,5 @@ checkpoints/
 # Operating system
 .DS_Store
 Thumbs.db
+# Python 3.12 development environment
+.venv312/

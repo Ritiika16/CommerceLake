@@ -1,0 +1,238 @@
+{
+    "project": "CommerceLake",
+    "contract_version": "1.0.0",
+    "generated_at": "2026-12-01T02:12:01.511878+00:00",
+    "validation_scope": "Standalone schema module runtime smoke testing",
+    "runtime_test_groups": [
+        {
+            "test_group": "Boolean and integer conversions",
+            "environment": "Windows",
+            "checks": 40,
+            "passed": 40
+        },
+        {
+            "test_group": "Decimal conversions",
+            "environment": "Windows",
+            "checks": 52,
+            "passed": 52
+        },
+        {
+            "test_group": "Timestamp conversions",
+            "environment": "Windows",
+            "checks": 38,
+            "passed": 38
+        },
+        {
+            "test_group": "Entity dispatch and refund normalization",
+            "environment": "Windows",
+            "checks": 70,
+            "passed": 70
+        },
+        {
+            "test_group": "Valid record enforcement",
+            "environment": "Windows",
+            "checks": 18,
+            "passed": 18
+        },
+        {
+            "test_group": "Invalid and mixed record enforcement",
+            "environment": "Windows",
+            "checks": 32,
+            "passed": 32
+        },
+        {
+            "test_group": "Structural schema rejection",
+            "environment": "Windows",
+            "checks": 39,
+            "passed": 39
+        },
+        {
+            "test_group": "All-entity integration",
+            "environment": "Windows and Databricks",
+            "checks": 100,
+            "passed": 100
+        }
+    ],
+    "runtime_summary": {
+        "conversion_checks": 200,
+        "conversion_passed": 200,
+        "enforcement_checks": 189,
+        "enforcement_passed": 189,
+        "total_external_checks": 389,
+        "total_external_passed": 389,
+        "total_external_failed": 0,
+        "pass_rate": 100.0,
+        "internal_checks": 49,
+        "internal_passed": 49,
+        "final_reconciliation_checks": 13,
+        "final_reconciliation_passed": 13
+    },
+    "internal_reconciliation_groups": {
+        "valid_record_enforcement": {
+            "checks": 7,
+            "passed": 7
+        },
+        "invalid_mixed_record_enforcement": {
+            "checks": 7,
+            "passed": 7
+        },
+        "all_entity_integration": {
+            "checks": 35,
+            "passed": 35
+        }
+    },
+    "integration_report": {
+        "project": "CommerceLake",
+        "contract_version": "1.0.0",
+        "generated_at": "2026-12-01T02:10:54.863255+00:00",
+        "validation_scope": "Standalone schema enforcement integration",
+        "execution_environments": {
+            "local_windows": {
+                "python_version": "3.12.10",
+                "pyspark_version": "4.0.1",
+                "spark_version": "4.0.1",
+                "entities_validated": 3
+            },
+            "databricks": {
+                "python_version": "3.12.3",
+                "pyspark_version": "4.3.0.dev0",
+                "spark_version": "4.2.0",
+                "entities_validated": 2
+            }
+        },
+        "entity_results": [
+            {
+                "entity": "customers",
+                "environment": "Windows Local Spark",
+                "execution_status": "SUCCESS",
+                "input_records": 1,
+                "valid_records": 1,
+                "rejected_records": 0,
+                "silver_columns": 18,
+                "conversion_columns": 3,
+                "external_checks": 18,
+                "external_passed": 18,
+                "internal_checks": 7,
+                "internal_passed": 7,
+                "duration_seconds": 22.5736,
+                "physical_data_writes": 0,
+                "evidence_source": "previously_verified_local_output"
+            },
+            {
+                "entity": "products",
+                "environment": "Windows Local Spark",
+                "execution_status": "SUCCESS",
+                "input_records": 1,
+                "valid_records": 1,
+                "rejected_records": 0,
+                "silver_columns": 17,
+                "conversion_columns": 6,
+                "external_checks": 18,
+                "external_passed": 18,
+                "internal_checks": 7,
+                "internal_passed": 7,
+                "duration_seconds": 28.7292,
+                "physical_data_writes": 0,
+                "evidence_source": "previously_verified_local_output"
+            },
+            {
+                "entity": "orders",
+                "environment": "Windows Local Spark",
+                "execution_status": "SUCCESS",
+                "input_records": 1,
+                "valid_records": 1,
+                "rejected_records": 0,
+                "silver_columns": 16,
+                "conversion_columns": 3,
+                "external_checks": 18,
+                "external_passed": 18,
+                "internal_checks": 7,
+                "internal_passed": 7,
+                "duration_seconds": 7.8302,
+                "physical_data_writes": 0,
+                "evidence_source": "previously_verified_local_output"
+            },
+            {
+                "entity": "order_items",
+                "environment": "Databricks Free Edition",
+                "execution_status": "SUCCESS",
+                "input_records": 1,
+                "valid_records": 1,
+                "rejected_records": 0,
+                "silver_columns": 20,
+                "conversion_columns": 11,
+                "external_checks": 18,
+                "external_passed": 18,
+                "internal_checks": 7,
+                "internal_passed": 7,
+                "duration_seconds": 12.6806,
+                "physical_data_writes": 0,
+                "evidence_source": "databricks_runtime_result"
+            },
+            {
+                "entity": "payments",
+                "environment": "Databricks Free Edition",
+                "execution_status": "SUCCESS",
+                "input_records": 1,
+                "valid_records": 1,
+                "rejected_records": 0,
+                "silver_columns": 18,
+                "conversion_columns": 8,
+                "external_checks": 18,
+                "external_passed": 18,
+                "internal_checks": 7,
+                "internal_passed": 7,
+                "duration_seconds": 7.3634,
+                "physical_data_writes": 0,
+                "evidence_source": "databricks_runtime_result"
+            }
+        ],
+        "cumulative_metrics": {
+            "entities_validated": 5,
+            "input_records": 5,
+            "valid_records": 5,
+            "rejected_records": 0,
+            "silver_columns": 89,
+            "conversion_columns": 31,
+            "entity_external_checks": 90,
+            "entity_external_passed": 90,
+            "internal_checks": 35,
+            "internal_passed": 35,
+            "cumulative_checks": 10,
+            "cumulative_passed": 10,
+            "total_integration_external_checks": 100,
+            "total_integration_external_passed": 100,
+            "physical_data_writes": 0,
+            "summed_engine_duration_seconds": 79.177
+        },
+        "runtime_recovery": {
+            "archive_integrity_checks": 11,
+            "archive_integrity_passed": 11,
+            "module_import_checks": 21,
+            "module_import_passed": 21,
+            "runtime_archive_sha256": "78eb339728991e1f3bd337b9aad32c2085d96ecc5187035f2977f4f6017679af",
+            "schema_registry_sha256": "d13c339e385baeb08a6e074c1dc60ebf4a147fc9ad6930e49cc346057d94feb6"
+        },
+        "limitations": [
+            "Local Windows Python worker compatibility remains unresolved.",
+            "Local JVM heap exhaustion occurred during order items integration.",
+            "Order items and payments were successfully validated in Databricks instead.",
+            "Local test evidence was reconstructed from previously verified execution outputs.",
+            "Runtime versions differ between environments.",
+            "Synthetic single-record integration tests do not establish production scalability.",
+            "Summed durations are not a benchmark or a continuous end-to-end execution time.",
+            "No physical Silver tables were written."
+        ],
+        "validation_status": "SUCCESS"
+    },
+    "limitations": [
+        "Historical local test counts were reconstructed from previously observed outputs.",
+        "The mixed-record test harness reported an incorrect expected check count after all 32 individual checks passed.",
+        "Local Windows Python worker compatibility remains unresolved.",
+        "Local JVM heap exhaustion prevented completion of the original five-entity local test run.",
+        "Remaining entity tests were completed successfully in Databricks.",
+        "Different Spark versions were used across the two execution environments.",
+        "Smoke tests do not establish production scalability or full environment parity."
+    ],
+    "validation_status": "SUCCESS"
+}

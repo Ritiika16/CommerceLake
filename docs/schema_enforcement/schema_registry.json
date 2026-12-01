@@ -1,0 +1,1833 @@
+{
+    "contract_version": "1.0.0",
+    "entities": {
+        "customers": {
+            "bronze_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "first_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "last_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "email",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "phone",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "postal_code",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "bronze_schema_fingerprint": "42d5c4f7d20ae3a7843cbde38dac08beaa6accd4307810be90131c9720ac3441",
+            "business_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "first_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "last_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "email",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "phone",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "postal_code",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "contract_version": "1.0.0",
+            "conversion_columns": {
+                "created_at": "timestamp",
+                "is_active": "boolean",
+                "updated_at": "timestamp"
+            },
+            "entity": "customers",
+            "foreign_keys": [],
+            "metadata_columns": [
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "optional_columns": [
+                "email",
+                "phone",
+                "city",
+                "state",
+                "postal_code"
+            ],
+            "primary_keys": [
+                "customer_id"
+            ],
+            "quarantine_table": "commercelake.quarantine.rejected_customers",
+            "required_columns": [
+                "customer_id",
+                "first_name",
+                "last_name",
+                "country",
+                "customer_segment",
+                "is_active",
+                "created_at",
+                "updated_at",
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "silver_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "first_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "last_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "email",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "phone",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "postal_code",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "silver_schema_fingerprint": "310b9aa60a1fbd9f6cbc9e9ba80bbb825ee990bc0e1cadf600454bb479435cc7",
+            "source_table": "commercelake.bronze.raw_customers",
+            "target_table": "commercelake.silver.customers"
+        },
+        "order_items": {
+            "bronze_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "bronze_schema_fingerprint": "a62ef109ff443af489d43142fe7cd30217d70d8bb021014697413a26715f344c",
+            "business_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": false,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "contract_version": "1.0.0",
+            "conversion_columns": {
+                "cost_price": "decimal(18,2)",
+                "created_at": "timestamp",
+                "discount_amount": "decimal(18,2)",
+                "discount_percentage": "decimal(5,2)",
+                "gross_amount": "decimal(18,2)",
+                "net_amount": "decimal(18,2)",
+                "profit_amount": "decimal(18,2)",
+                "quantity": "integer",
+                "total_cost": "decimal(18,2)",
+                "unit_price": "decimal(18,2)",
+                "updated_at": "timestamp"
+            },
+            "entity": "order_items",
+            "foreign_keys": [
+                {
+                    "column": "order_id",
+                    "reference_column": "order_id",
+                    "reference_entity": "orders"
+                },
+                {
+                    "column": "product_id",
+                    "reference_column": "product_id",
+                    "reference_entity": "products"
+                }
+            ],
+            "metadata_columns": [
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "optional_columns": [],
+            "primary_keys": [
+                "order_item_id"
+            ],
+            "quarantine_table": "commercelake.quarantine.rejected_order_items",
+            "required_columns": [
+                "order_item_id",
+                "order_id",
+                "product_id",
+                "quantity",
+                "unit_price",
+                "cost_price",
+                "discount_percentage",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount",
+                "currency",
+                "created_at",
+                "updated_at",
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "silver_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": false,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "silver_schema_fingerprint": "c339ea3d8e56577370389e1082e73a19729eda05674f57593777a173fc5b4812",
+            "source_table": "commercelake.bronze.raw_order_items",
+            "target_table": "commercelake.silver.order_items"
+        },
+        "orders": {
+            "bronze_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sales_channel",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "bronze_schema_fingerprint": "daa0882a57123611853b9461ce751adae342cd949bab48f0f2c6d44f4fd5b55e",
+            "business_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sales_channel",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "contract_version": "1.0.0",
+            "conversion_columns": {
+                "created_at": "timestamp",
+                "order_date": "timestamp",
+                "updated_at": "timestamp"
+            },
+            "entity": "orders",
+            "foreign_keys": [
+                {
+                    "column": "customer_id",
+                    "reference_column": "customer_id",
+                    "reference_entity": "customers"
+                }
+            ],
+            "metadata_columns": [
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "optional_columns": [
+                "shipping_city",
+                "shipping_state",
+                "shipping_country"
+            ],
+            "primary_keys": [
+                "order_id"
+            ],
+            "quarantine_table": "commercelake.quarantine.rejected_orders",
+            "required_columns": [
+                "order_id",
+                "customer_id",
+                "order_date",
+                "order_status",
+                "sales_channel",
+                "currency",
+                "created_at",
+                "updated_at",
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "silver_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sales_channel",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "silver_schema_fingerprint": "c078be12e04634c06a70d71ef5f81166d8968132a0fcdf2babd2a55e3f6ac09f",
+            "source_table": "commercelake.bronze.raw_orders",
+            "target_table": "commercelake.silver.orders"
+        },
+        "payments": {
+            "bronze_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_payment_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "paid_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_date",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_date",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "bronze_schema_fingerprint": "b38935d4800a284a48e3f8cf1bcc2ec61a79bbbab4d2400943e5a6507d03ee32",
+            "business_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "payment_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "paid_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_payment_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_date",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_date",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "contract_version": "1.0.0",
+            "conversion_columns": {
+                "created_at": "timestamp",
+                "net_payment_amount": "decimal(18,2)",
+                "order_amount": "decimal(18,2)",
+                "paid_amount": "decimal(18,2)",
+                "payment_date": "timestamp",
+                "refund_amount": "decimal(18,2)",
+                "refund_date": "timestamp",
+                "updated_at": "timestamp"
+            },
+            "entity": "payments",
+            "foreign_keys": [
+                {
+                    "column": "order_id",
+                    "reference_column": "order_id",
+                    "reference_entity": "orders"
+                }
+            ],
+            "metadata_columns": [
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "optional_columns": [
+                "payment_date",
+                "refund_date"
+            ],
+            "primary_keys": [
+                "payment_id"
+            ],
+            "quarantine_table": "commercelake.quarantine.rejected_payments",
+            "required_columns": [
+                "payment_id",
+                "order_id",
+                "payment_method",
+                "payment_status",
+                "order_amount",
+                "paid_amount",
+                "refund_amount",
+                "net_payment_amount",
+                "currency",
+                "created_at",
+                "updated_at",
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "silver_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "payment_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "paid_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_payment_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_date",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_date",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "silver_schema_fingerprint": "63b0eb0a8342b709c594c9a1048f095e50691ee92819921dc56d91e92f7f3355",
+            "source_table": "commercelake.bronze.raw_payments",
+            "target_table": "commercelake.silver.payments"
+        },
+        "products": {
+            "bronze_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stock_quantity",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "bronze_schema_fingerprint": "af6bd2d092aa80f1abdab3450e8449f3a4b138e6a792d31a7f6fb5b1809c70e7",
+            "business_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stock_quantity",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "contract_version": "1.0.0",
+            "conversion_columns": {
+                "cost_price": "decimal(18,2)",
+                "created_at": "timestamp",
+                "is_active": "boolean",
+                "stock_quantity": "integer",
+                "unit_price": "decimal(18,2)",
+                "updated_at": "timestamp"
+            },
+            "entity": "products",
+            "foreign_keys": [],
+            "metadata_columns": [
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "optional_columns": [
+                "brand"
+            ],
+            "primary_keys": [
+                "product_id"
+            ],
+            "quarantine_table": "commercelake.quarantine.rejected_products",
+            "required_columns": [
+                "product_id",
+                "sku",
+                "product_name",
+                "category",
+                "unit_price",
+                "cost_price",
+                "currency",
+                "stock_quantity",
+                "is_active",
+                "created_at",
+                "updated_at",
+                "_ingestion_timestamp",
+                "_source_file",
+                "_batch_id",
+                "_pipeline_run_id",
+                "_record_hash"
+            ],
+            "silver_schema": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stock_quantity",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "silver_schema_fingerprint": "0789e5df8c73d42a573cbd913a8ed581d42df6ee2609c8ae2dbe721fc6c28419",
+            "source_table": "commercelake.bronze.raw_products",
+            "target_table": "commercelake.silver.products"
+        }
+    },
+    "environment": "development",
+    "generated_at": "2026-12-01T00:19:07.267053+00:00",
+    "project": "CommerceLake",
+    "schema_policy": {
+        "allow_missing_columns": false,
+        "allow_unexpected_columns": false,
+        "automatic_schema_evolution": false,
+        "contract_version": "1.0.0",
+        "decimal_overflow_action": "REJECT_RECORD",
+        "decimal_precision_loss_action": "REJECT_RECORD",
+        "enforce_column_order": true,
+        "invalid_cast_action": "REJECT_RECORD",
+        "modify_bronze_records": false,
+        "optional_null_action": "ALLOW",
+        "preserve_bronze_metadata": true,
+        "preserve_original_record_hash": true,
+        "required_null_action": "REJECT_RECORD",
+        "schema_inference": false,
+        "schema_mismatch_action": "REJECT_INPUT",
+        "silent_data_loss_allowed": false,
+        "timezone": "UTC"
+    },
+    "source_snapshots": {
+        "customers": 7,
+        "order_items": 4,
+        "orders": 4,
+        "payments": 4,
+        "products": 4
+    }
+}
