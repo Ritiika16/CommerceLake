@@ -1,0 +1,798 @@
+{
+  "canonical_category_values": {
+    "brand": [
+      "Prime",
+      "Elite",
+      "Vertex",
+      "Zenith",
+      "Nova",
+      "Apex",
+      "UrbanEdge",
+      "Everest"
+    ],
+    "category": [
+      "Beauty",
+      "Electronics",
+      "Sports",
+      "Home & Kitchen",
+      "Fashion"
+    ],
+    "country": [
+      "USA"
+    ],
+    "customer_segment": [
+      "Regular",
+      "Premium",
+      "VIP"
+    ],
+    "order_status": [
+      "Delivered",
+      "Shipped",
+      "Processing",
+      "Cancelled",
+      "Returned"
+    ],
+    "payment_method": [
+      "Credit Card",
+      "Digital Wallet",
+      "Debit Card",
+      "Bank Transfer"
+    ],
+    "payment_status": [
+      "Completed",
+      "Failed",
+      "Refunded",
+      "Pending"
+    ],
+    "sales_channel": [
+      "Website",
+      "Mobile App",
+      "Marketplace"
+    ],
+    "shipping_country": [
+      "USA"
+    ]
+  },
+  "category_aliases": {
+    "country": {
+      "u.s.": "USA",
+      "u.s.a.": "USA",
+      "united states": "USA",
+      "united states of america": "USA",
+      "us": "USA"
+    },
+    "order_status": {
+      "canceled": "Cancelled"
+    },
+    "shipping_country": {
+      "u.s.": "USA",
+      "u.s.a.": "USA",
+      "united states": "USA",
+      "united states of america": "USA",
+      "us": "USA"
+    }
+  },
+  "cleaning_policy": {
+    "allow_deduplication": false,
+    "allow_financial_imputation": false,
+    "allow_physical_table_writes": false,
+    "allow_record_deletion": false,
+    "allow_required_null_introduction": false,
+    "allow_unknown_category_replacement": false,
+    "preserve_boolean_values": true,
+    "preserve_financial_values": true,
+    "preserve_foreign_keys": true,
+    "preserve_metadata": true,
+    "preserve_original_record_hash": true,
+    "preserve_primary_keys": true,
+    "preserve_record_count": true,
+    "preserve_schema_column_order": true,
+    "preserve_schema_data_types": true,
+    "preserve_timestamps": true,
+    "require_idempotent_cleaning": true,
+    "rule_version": "1.0.0",
+    "schema_contract_version": "1.0.0",
+    "timezone": "UTC",
+    "track_cleaning_metrics": true,
+    "unknown_category_action": "PRESERVE",
+    "unsupported_phone_action": "PRESERVE"
+  },
+  "cleaning_rule_version": "1.0.0",
+  "entities": {
+    "customers": {
+      "column_rules": {
+        "_batch_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_ingestion_timestamp": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_pipeline_run_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_record_hash": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_source_file": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "city": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_OPTIONAL_TEXT",
+          "protected": false
+        },
+        "country": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "created_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "customer_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "customer_segment": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "email": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_EMAIL",
+          "protected": false
+        },
+        "first_name": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_TEXT",
+          "protected": false
+        },
+        "is_active": {
+          "data_type": "boolean",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "last_name": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_TEXT",
+          "protected": false
+        },
+        "phone": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_US_PHONE",
+          "protected": false
+        },
+        "postal_code": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_POSTAL_CODE",
+          "protected": false
+        },
+        "state": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_OPTIONAL_TEXT",
+          "protected": false
+        },
+        "updated_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        }
+      },
+      "entity": "customers",
+      "foreign_keys": [],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "rule_version": "1.0.0",
+      "schema_contract_version": "1.0.0"
+    },
+    "order_items": {
+      "column_rules": {
+        "_batch_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_ingestion_timestamp": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_pipeline_run_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_record_hash": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_source_file": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "cost_price": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "created_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "currency": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CURRENCY",
+          "protected": false
+        },
+        "discount_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "discount_percentage": {
+          "data_type": "decimal(5,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "gross_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "net_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_item_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "product_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "profit_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "quantity": {
+          "data_type": "int",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "total_cost": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "unit_price": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "updated_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        }
+      },
+      "entity": "order_items",
+      "foreign_keys": [
+        "order_id",
+        "product_id"
+      ],
+      "primary_keys": [
+        "order_item_id"
+      ],
+      "rule_version": "1.0.0",
+      "schema_contract_version": "1.0.0"
+    },
+    "orders": {
+      "column_rules": {
+        "_batch_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_ingestion_timestamp": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_pipeline_run_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_record_hash": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_source_file": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "created_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "currency": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CURRENCY",
+          "protected": false
+        },
+        "customer_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_date": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_status": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "sales_channel": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "shipping_city": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_OPTIONAL_TEXT",
+          "protected": false
+        },
+        "shipping_country": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "shipping_state": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_OPTIONAL_TEXT",
+          "protected": false
+        },
+        "updated_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        }
+      },
+      "entity": "orders",
+      "foreign_keys": [
+        "customer_id"
+      ],
+      "primary_keys": [
+        "order_id"
+      ],
+      "rule_version": "1.0.0",
+      "schema_contract_version": "1.0.0"
+    },
+    "payments": {
+      "column_rules": {
+        "_batch_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_ingestion_timestamp": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_pipeline_run_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_record_hash": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_source_file": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "created_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "currency": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CURRENCY",
+          "protected": false
+        },
+        "net_payment_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "order_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "paid_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "payment_date": {
+          "data_type": "timestamp",
+          "nullable": true,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "payment_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "payment_method": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "payment_status": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "refund_amount": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "refund_date": {
+          "data_type": "timestamp",
+          "nullable": true,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "updated_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        }
+      },
+      "entity": "payments",
+      "foreign_keys": [
+        "order_id"
+      ],
+      "primary_keys": [
+        "payment_id"
+      ],
+      "rule_version": "1.0.0",
+      "schema_contract_version": "1.0.0"
+    },
+    "products": {
+      "column_rules": {
+        "_batch_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_ingestion_timestamp": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_pipeline_run_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_record_hash": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "_source_file": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "brand": {
+          "data_type": "string",
+          "nullable": true,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "category": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CATEGORY",
+          "protected": false
+        },
+        "cost_price": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "created_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "currency": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_CURRENCY",
+          "protected": false
+        },
+        "is_active": {
+          "data_type": "boolean",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "product_id": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "product_name": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "NORMALIZE_TEXT",
+          "protected": false
+        },
+        "sku": {
+          "data_type": "string",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "stock_quantity": {
+          "data_type": "int",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "unit_price": {
+          "data_type": "decimal(18,2)",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        },
+        "updated_at": {
+          "data_type": "timestamp",
+          "nullable": false,
+          "operation": "PRESERVE",
+          "protected": true
+        }
+      },
+      "entity": "products",
+      "foreign_keys": [],
+      "primary_keys": [
+        "product_id"
+      ],
+      "rule_version": "1.0.0",
+      "schema_contract_version": "1.0.0"
+    }
+  },
+  "entity_cleaning_rules": {
+    "customers": {
+      "city": "NORMALIZE_OPTIONAL_TEXT",
+      "country": "NORMALIZE_CATEGORY",
+      "customer_segment": "NORMALIZE_CATEGORY",
+      "email": "NORMALIZE_EMAIL",
+      "first_name": "NORMALIZE_TEXT",
+      "last_name": "NORMALIZE_TEXT",
+      "phone": "NORMALIZE_US_PHONE",
+      "postal_code": "NORMALIZE_POSTAL_CODE",
+      "state": "NORMALIZE_OPTIONAL_TEXT"
+    },
+    "order_items": {
+      "currency": "NORMALIZE_CURRENCY"
+    },
+    "orders": {
+      "currency": "NORMALIZE_CURRENCY",
+      "order_status": "NORMALIZE_CATEGORY",
+      "sales_channel": "NORMALIZE_CATEGORY",
+      "shipping_city": "NORMALIZE_OPTIONAL_TEXT",
+      "shipping_country": "NORMALIZE_CATEGORY",
+      "shipping_state": "NORMALIZE_OPTIONAL_TEXT"
+    },
+    "payments": {
+      "currency": "NORMALIZE_CURRENCY",
+      "payment_method": "NORMALIZE_CATEGORY",
+      "payment_status": "NORMALIZE_CATEGORY"
+    },
+    "products": {
+      "brand": "NORMALIZE_CATEGORY",
+      "category": "NORMALIZE_CATEGORY",
+      "currency": "NORMALIZE_CURRENCY",
+      "product_name": "NORMALIZE_TEXT"
+    }
+  },
+  "environment": "development",
+  "generated_at": "2026-12-01T05:21:05.770515+00:00",
+  "metadata_columns": [
+    "_ingestion_timestamp",
+    "_source_file",
+    "_batch_id",
+    "_pipeline_run_id",
+    "_record_hash"
+  ],
+  "optional_text_missing_markers": [
+    "",
+    "null",
+    "none",
+    "nan",
+    "n/a",
+    "undefined"
+  ],
+  "project": "CommerceLake",
+  "schema_contract_version": "1.0.0",
+  "source_snapshots": {
+    "customers": {
+      "delta_version": 7,
+      "record_count": 1210,
+      "table": "commercelake.bronze.raw_customers"
+    },
+    "order_items": {
+      "delta_version": 4,
+      "record_count": 12024,
+      "table": "commercelake.bronze.raw_order_items"
+    },
+    "orders": {
+      "delta_version": 4,
+      "record_count": 6000,
+      "table": "commercelake.bronze.raw_orders"
+    },
+    "payments": {
+      "delta_version": 4,
+      "record_count": 6000,
+      "table": "commercelake.bronze.raw_payments"
+    },
+    "products": {
+      "delta_version": 4,
+      "record_count": 250,
+      "table": "commercelake.bronze.raw_products"
+    }
+  },
+  "statistics": {
+    "active_cleaning_columns": 23,
+    "canonical_category_definitions": 9,
+    "preserved_columns": 66,
+    "registered_columns": 89,
+    "registered_entities": 5,
+    "supported_operations": 8
+  },
+  "supported_operations": [
+    "NORMALIZE_CATEGORY",
+    "NORMALIZE_CURRENCY",
+    "NORMALIZE_EMAIL",
+    "NORMALIZE_OPTIONAL_TEXT",
+    "NORMALIZE_POSTAL_CODE",
+    "NORMALIZE_TEXT",
+    "NORMALIZE_US_PHONE",
+    "PRESERVE"
+  ]
+}

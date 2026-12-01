@@ -1,0 +1,29 @@
+{
+  "artifact_count": 3,
+  "artifacts": [
+    {
+      "filename": "cleaning_registry.json",
+      "sha256": "45ba73a1df1f61b0acaeea2fc43d73713f1e23546ee67aeb853bde48bdee014f",
+      "size_bytes": 20960
+    },
+    {
+      "filename": "cleaning_validation_report.json",
+      "sha256": "48be3b8718b00efd863503f5399daf68fe167bf08fee70df3710c60831381ada",
+      "size_bytes": 10349
+    },
+    {
+      "filename": "cleaning_regression_report.json",
+      "sha256": "fe75bc2eb2f3de1dc581069123952866ebbbda8a3acc868e54d57d48a0c8ed61",
+      "size_bytes": 6905
+    }
+  ],
+  "checksum_algorithm": "SHA-256",
+  "cleaning_rule_version": "1.0.0",
+  "encoding": "UTF-8",
+  "environment": "development",
+  "generated_at": "2026-12-01T05:21:07.909603+00:00",
+  "project": "CommerceLake",
+  "regression_id": "7dfcdc57-9aa1-45e4-be1c-b8f12e62eccf",
+  "schema_contract_version": "1.0.0",
+  "validation_id": "fbf58723-bfaf-4ade-bb52-0feef3d58475"
+}

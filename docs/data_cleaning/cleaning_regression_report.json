@@ -1,0 +1,239 @@
+{
+  "cleaning_rule_version": "1.0.0",
+  "duration_seconds": 83.7079,
+  "failed_checks": 0,
+  "failed_scenarios": 0,
+  "passed_checks": 93,
+  "passed_scenarios": 13,
+  "physical_data_writes": 0,
+  "regression_id": "7dfcdc57-9aa1-45e4-be1c-b8f12e62eccf",
+  "scenarios": [
+    {
+      "checks": {
+        "expected_changed_values": true,
+        "expected_optional_nulls": true,
+        "expected_value_city": true,
+        "expected_value_country": true,
+        "expected_value_customer_segment": true,
+        "expected_value_email": true,
+        "expected_value_first_name": true,
+        "expected_value_last_name": true,
+        "expected_value_phone": true,
+        "expected_value_postal_code": true,
+        "expected_value_state": true,
+        "protected_values_preserved": true,
+        "record_changed": true,
+        "runtime_checks_passed": true,
+        "single_record_preserved": true
+      },
+      "entity": "customers",
+      "failed_checks": 0,
+      "passed_checks": 15,
+      "scenario": "dirty_customers",
+      "status": "SUCCESS",
+      "total_checks": 15
+    },
+    {
+      "checks": {
+        "expected_changed_values": true,
+        "expected_optional_nulls": true,
+        "expected_value_brand": true,
+        "expected_value_category": true,
+        "expected_value_currency": true,
+        "expected_value_product_name": true,
+        "protected_values_preserved": true,
+        "record_changed": true,
+        "runtime_checks_passed": true,
+        "single_record_preserved": true
+      },
+      "entity": "products",
+      "failed_checks": 0,
+      "passed_checks": 10,
+      "scenario": "dirty_products",
+      "status": "SUCCESS",
+      "total_checks": 10
+    },
+    {
+      "checks": {
+        "expected_changed_values": true,
+        "expected_optional_nulls": true,
+        "expected_value_currency": true,
+        "expected_value_order_status": true,
+        "expected_value_sales_channel": true,
+        "expected_value_shipping_city": true,
+        "expected_value_shipping_country": true,
+        "expected_value_shipping_state": true,
+        "protected_values_preserved": true,
+        "record_changed": true,
+        "runtime_checks_passed": true,
+        "single_record_preserved": true
+      },
+      "entity": "orders",
+      "failed_checks": 0,
+      "passed_checks": 12,
+      "scenario": "dirty_orders",
+      "status": "SUCCESS",
+      "total_checks": 12
+    },
+    {
+      "checks": {
+        "expected_changed_values": true,
+        "expected_optional_nulls": true,
+        "expected_value_currency": true,
+        "protected_values_preserved": true,
+        "record_changed": true,
+        "runtime_checks_passed": true,
+        "single_record_preserved": true
+      },
+      "entity": "order_items",
+      "failed_checks": 0,
+      "passed_checks": 7,
+      "scenario": "dirty_order_items",
+      "status": "SUCCESS",
+      "total_checks": 7
+    },
+    {
+      "checks": {
+        "expected_changed_values": true,
+        "expected_optional_nulls": true,
+        "expected_value_currency": true,
+        "expected_value_payment_method": true,
+        "expected_value_payment_status": true,
+        "protected_values_preserved": true,
+        "record_changed": true,
+        "runtime_checks_passed": true,
+        "single_record_preserved": true
+      },
+      "entity": "payments",
+      "failed_checks": 0,
+      "passed_checks": 9,
+      "scenario": "dirty_payments",
+      "status": "SUCCESS",
+      "total_checks": 9
+    },
+    {
+      "checks": {
+        "foreign_postal_code_preserved": true,
+        "international_phone_preserved": true,
+        "malformed_email_preserved": true,
+        "protected_values_preserved": true,
+        "unknown_category_preserved": true,
+        "unknown_country_preserved": true
+      },
+      "entity": "customers",
+      "failed_checks": 0,
+      "passed_checks": 6,
+      "scenario": "unsupported_value_preservation",
+      "status": "SUCCESS",
+      "total_checks": 6
+    },
+    {
+      "checks": {
+        "column_order_preserved": true,
+        "empty_cleaning_idempotent": true,
+        "empty_output_preserved": true,
+        "schema_preserved": true
+      },
+      "entity": "customers",
+      "failed_checks": 0,
+      "passed_checks": 4,
+      "scenario": "empty_customers",
+      "status": "SUCCESS",
+      "total_checks": 4
+    },
+    {
+      "checks": {
+        "column_order_preserved": true,
+        "empty_cleaning_idempotent": true,
+        "empty_output_preserved": true,
+        "schema_preserved": true
+      },
+      "entity": "products",
+      "failed_checks": 0,
+      "passed_checks": 4,
+      "scenario": "empty_products",
+      "status": "SUCCESS",
+      "total_checks": 4
+    },
+    {
+      "checks": {
+        "column_order_preserved": true,
+        "empty_cleaning_idempotent": true,
+        "empty_output_preserved": true,
+        "schema_preserved": true
+      },
+      "entity": "orders",
+      "failed_checks": 0,
+      "passed_checks": 4,
+      "scenario": "empty_orders",
+      "status": "SUCCESS",
+      "total_checks": 4
+    },
+    {
+      "checks": {
+        "column_order_preserved": true,
+        "empty_cleaning_idempotent": true,
+        "empty_output_preserved": true,
+        "schema_preserved": true
+      },
+      "entity": "order_items",
+      "failed_checks": 0,
+      "passed_checks": 4,
+      "scenario": "empty_order_items",
+      "status": "SUCCESS",
+      "total_checks": 4
+    },
+    {
+      "checks": {
+        "column_order_preserved": true,
+        "empty_cleaning_idempotent": true,
+        "empty_output_preserved": true,
+        "schema_preserved": true
+      },
+      "entity": "payments",
+      "failed_checks": 0,
+      "passed_checks": 4,
+      "scenario": "empty_payments",
+      "status": "SUCCESS",
+      "total_checks": 4
+    },
+    {
+      "checks": {
+        "missing_entity_rejected": true,
+        "non_dictionary_input_rejected": true,
+        "unexpected_entity_rejected": true
+      },
+      "entity": null,
+      "failed_checks": 0,
+      "passed_checks": 3,
+      "scenario": "invalid_pipeline_inputs",
+      "status": "SUCCESS",
+      "total_checks": 3
+    },
+    {
+      "checks": {
+        "correct_failed_entity": true,
+        "entity_counts_reconciled": true,
+        "expected_error_type": true,
+        "no_physical_writes": true,
+        "one_failed_entity": true,
+        "one_successful_entity": true,
+        "partial_record_counts_correct": true,
+        "pipeline_failed": true,
+        "successful_output_retained": true,
+        "successful_report_retained": true,
+        "three_unprocessed_entities": true
+      },
+      "entity": null,
+      "failed_checks": 0,
+      "passed_checks": 11,
+      "scenario": "controlled_fail_fast_pipeline",
+      "status": "SUCCESS",
+      "total_checks": 11
+    }
+  ],
+  "schema_contract_version": "1.0.0",
+  "status": "SUCCESS",
+  "total_checks": 93,
+  "total_scenarios": 13
+}

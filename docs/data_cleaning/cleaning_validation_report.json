@@ -1,0 +1,371 @@
+{
+  "bronze_reconciliation": {
+    "customers": {
+      "checks": {
+        "delta_version_unchanged": true,
+        "exact_content_unchanged": true,
+        "record_count_unchanged": true
+      },
+      "current_records": 1210,
+      "current_version": 7,
+      "original_records": 1210,
+      "original_version": 7,
+      "passed_checks": 3,
+      "status": "SUCCESS",
+      "table": "commercelake.bronze.raw_customers",
+      "total_checks": 3
+    },
+    "order_items": {
+      "checks": {
+        "delta_version_unchanged": true,
+        "exact_content_unchanged": true,
+        "record_count_unchanged": true
+      },
+      "current_records": 12024,
+      "current_version": 4,
+      "original_records": 12024,
+      "original_version": 4,
+      "passed_checks": 3,
+      "status": "SUCCESS",
+      "table": "commercelake.bronze.raw_order_items",
+      "total_checks": 3
+    },
+    "orders": {
+      "checks": {
+        "delta_version_unchanged": true,
+        "exact_content_unchanged": true,
+        "record_count_unchanged": true
+      },
+      "current_records": 6000,
+      "current_version": 4,
+      "original_records": 6000,
+      "original_version": 4,
+      "passed_checks": 3,
+      "status": "SUCCESS",
+      "table": "commercelake.bronze.raw_orders",
+      "total_checks": 3
+    },
+    "payments": {
+      "checks": {
+        "delta_version_unchanged": true,
+        "exact_content_unchanged": true,
+        "record_count_unchanged": true
+      },
+      "current_records": 6000,
+      "current_version": 4,
+      "original_records": 6000,
+      "original_version": 4,
+      "passed_checks": 3,
+      "status": "SUCCESS",
+      "table": "commercelake.bronze.raw_payments",
+      "total_checks": 3
+    },
+    "products": {
+      "checks": {
+        "delta_version_unchanged": true,
+        "exact_content_unchanged": true,
+        "record_count_unchanged": true
+      },
+      "current_records": 250,
+      "current_version": 4,
+      "original_records": 250,
+      "original_version": 4,
+      "passed_checks": 3,
+      "status": "SUCCESS",
+      "table": "commercelake.bronze.raw_products",
+      "total_checks": 3
+    }
+  },
+  "cleaning_rule_version": "1.0.0",
+  "cross_entity_reconciliation": {
+    "difference": "0.00",
+    "order_item_net_amount": "7097515.66",
+    "payment_order_amount": "7097515.66",
+    "reconciled": true
+  },
+  "dataset_totals": {
+    "active_columns": 23,
+    "changed_records": 1009,
+    "changed_values": 1009,
+    "cleaned_records": 25484,
+    "expected_records": 25484,
+    "matched_records": 25484,
+    "new_null_values": 0,
+    "preserved_columns": 66,
+    "protected_changes": 0,
+    "record_cleaning_rate": 3.9593,
+    "record_preservation_rate": 100.0,
+    "source_records": 25484,
+    "total_columns": 89,
+    "unchanged_records": 24475
+  },
+  "entity_reconciliation": {
+    "customers": {
+      "active_columns": 9,
+      "changed_records": 1009,
+      "changed_values": 1009,
+      "cleaned_records": 1210,
+      "cleaning_rate": 83.3884,
+      "expected_records": 1210,
+      "matched_records": 1210,
+      "new_null_values": 0,
+      "preserved_columns": 9,
+      "protected_changes": 0,
+      "runtime_checks": 8,
+      "runtime_checks_passed": 8,
+      "source_records": 1210,
+      "status": "SUCCESS",
+      "total_columns": 18,
+      "unchanged_records": 201
+    },
+    "order_items": {
+      "active_columns": 1,
+      "changed_records": 0,
+      "changed_values": 0,
+      "cleaned_records": 12024,
+      "cleaning_rate": 0.0,
+      "expected_records": 12024,
+      "matched_records": 12024,
+      "new_null_values": 0,
+      "preserved_columns": 19,
+      "protected_changes": 0,
+      "runtime_checks": 8,
+      "runtime_checks_passed": 8,
+      "source_records": 12024,
+      "status": "SUCCESS",
+      "total_columns": 20,
+      "unchanged_records": 12024
+    },
+    "orders": {
+      "active_columns": 6,
+      "changed_records": 0,
+      "changed_values": 0,
+      "cleaned_records": 6000,
+      "cleaning_rate": 0.0,
+      "expected_records": 6000,
+      "matched_records": 6000,
+      "new_null_values": 0,
+      "preserved_columns": 10,
+      "protected_changes": 0,
+      "runtime_checks": 8,
+      "runtime_checks_passed": 8,
+      "source_records": 6000,
+      "status": "SUCCESS",
+      "total_columns": 16,
+      "unchanged_records": 6000
+    },
+    "payments": {
+      "active_columns": 3,
+      "changed_records": 0,
+      "changed_values": 0,
+      "cleaned_records": 6000,
+      "cleaning_rate": 0.0,
+      "expected_records": 6000,
+      "matched_records": 6000,
+      "new_null_values": 0,
+      "preserved_columns": 15,
+      "protected_changes": 0,
+      "runtime_checks": 8,
+      "runtime_checks_passed": 8,
+      "source_records": 6000,
+      "status": "SUCCESS",
+      "total_columns": 18,
+      "unchanged_records": 6000
+    },
+    "products": {
+      "active_columns": 4,
+      "changed_records": 0,
+      "changed_values": 0,
+      "cleaned_records": 250,
+      "cleaning_rate": 0.0,
+      "expected_records": 250,
+      "matched_records": 250,
+      "new_null_values": 0,
+      "preserved_columns": 13,
+      "protected_changes": 0,
+      "runtime_checks": 8,
+      "runtime_checks_passed": 8,
+      "source_records": 250,
+      "status": "SUCCESS",
+      "total_columns": 17,
+      "unchanged_records": 250
+    }
+  },
+  "environment": "development",
+  "final_validation_checks": {
+    "active_cleaning_columns_valid": true,
+    "all_bronze_snapshots_unchanged": true,
+    "all_entities_successful": true,
+    "all_five_entities_registered": true,
+    "all_numeric_columns_preserved": true,
+    "all_previous_checks_passed": true,
+    "all_regression_scenarios_passed": true,
+    "changed_records_valid": true,
+    "changed_unchanged_reconciled": true,
+    "changed_values_valid": true,
+    "cleaned_records_valid": true,
+    "cross_entity_amounts_reconciled": true,
+    "matched_records_valid": true,
+    "no_new_null_values": true,
+    "no_protected_value_changes": true,
+    "payment_date_nulls_preserved": true,
+    "preserved_columns_valid": true,
+    "record_preservation_complete": true,
+    "refund_date_nulls_preserved": true,
+    "registered_columns_valid": true,
+    "source_records_valid": true,
+    "unchanged_records_valid": true
+  },
+  "final_validation_duration_seconds": 14.9324,
+  "generated_at": "2026-12-01T05:18:45.359868+00:00",
+  "limitations": [
+    "Validation uses the current development dataset.",
+    "Utility check counts are carried forward from the verified utility execution summary.",
+    "Cleaning metrics currently assume unique non-null primary keys.",
+    "Unsupported values are preserved for later data quality validation.",
+    "Empty DataFrame testing covers the dispatcher rather than the full metrics engine.",
+    "Aggregate financial reconciliation does not replace per-order business-rule validation.",
+    "No physical Silver tables have been written.",
+    "Deduplication and Delta MERGE remain assigned to Step 11."
+  ],
+  "numeric_reconciliation": {
+    "order_items": {
+      "cost_price": {
+        "after": "2886204.67",
+        "before": "2886204.67",
+        "preserved": true
+      },
+      "discount_amount": {
+        "after": "380285.32",
+        "before": "380285.32",
+        "preserved": true
+      },
+      "discount_percentage": {
+        "after": "60085.00",
+        "before": "60085.00",
+        "preserved": true
+      },
+      "gross_amount": {
+        "after": "7477800.98",
+        "before": "7477800.98",
+        "preserved": true
+      },
+      "net_amount": {
+        "after": "7097515.66",
+        "before": "7097515.66",
+        "preserved": true
+      },
+      "profit_amount": {
+        "after": "2434944.62",
+        "before": "2434944.62",
+        "preserved": true
+      },
+      "quantity": {
+        "after": "19303",
+        "before": "19303",
+        "preserved": true
+      },
+      "total_cost": {
+        "after": "4662571.04",
+        "before": "4662571.04",
+        "preserved": true
+      },
+      "unit_price": {
+        "after": "4610735.32",
+        "before": "4610735.32",
+        "preserved": true
+      }
+    },
+    "payments": {
+      "net_payment_amount": {
+        "after": "6024109.06",
+        "before": "6024109.06",
+        "preserved": true
+      },
+      "order_amount": {
+        "after": "7097515.66",
+        "before": "7097515.66",
+        "preserved": true
+      },
+      "paid_amount": {
+        "after": "6395496.18",
+        "before": "6395496.18",
+        "preserved": true
+      },
+      "refund_amount": {
+        "after": "371387.12",
+        "before": "371387.12",
+        "preserved": true
+      }
+    },
+    "products": {
+      "cost_price": {
+        "after": "58035.08",
+        "before": "58035.08",
+        "preserved": true
+      },
+      "stock_quantity": {
+        "after": "122956",
+        "before": "122956",
+        "preserved": true
+      },
+      "unit_price": {
+        "after": "92969.64",
+        "before": "92969.64",
+        "preserved": true
+      }
+    }
+  },
+  "optional_null_reconciliation": {
+    "payment_date": {
+      "after": 0,
+      "before": 0,
+      "preserved": true
+    },
+    "refund_date": {
+      "after": 5684,
+      "before": 5684,
+      "preserved": true
+    }
+  },
+  "physical_data_writes": 0,
+  "pipeline_duration_seconds": 59.4921,
+  "pipeline_execution_id": "c18aa5d3-7b42-4cf2-8f7d-4e1e384719e4",
+  "previous_test_inventory": {
+    "individual_entity_validation": {
+      "passed": 61,
+      "total": 61
+    },
+    "integrated_regression": {
+      "passed": 93,
+      "total": 93
+    },
+    "unified_pipeline_integration": {
+      "passed": 72,
+      "total": 72
+    },
+    "utility_validation": {
+      "passed": 365,
+      "total": 365
+    }
+  },
+  "project": "CommerceLake",
+  "regression_duration_seconds": 83.7079,
+  "regression_id": "7dfcdc57-9aa1-45e4-be1c-b8f12e62eccf",
+  "schema_contract_version": "1.0.0",
+  "status": "SUCCESS",
+  "validation_id": "fbf58723-bfaf-4ade-bb52-0feef3d58475",
+  "validation_statistics": {
+    "bronze_snapshot_checks": 15,
+    "bronze_snapshot_passed": 15,
+    "cumulative_checks": 628,
+    "cumulative_failed": 0,
+    "cumulative_passed": 628,
+    "final_dataset_checks": 22,
+    "final_dataset_passed": 22,
+    "final_reconciliation_checks": 37,
+    "final_reconciliation_passed": 37,
+    "previous_checks": 591,
+    "previous_passed": 591
+  }
+}

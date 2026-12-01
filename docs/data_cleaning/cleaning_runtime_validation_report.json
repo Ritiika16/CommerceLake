@@ -1,0 +1,1128 @@
+{
+  "bronze_reconciliation": [
+    {
+      "content_unchanged": true,
+      "current_records": 1210,
+      "current_version": 7,
+      "entity": "customers",
+      "expected_records": 1210,
+      "expected_version": 7,
+      "passed": true
+    },
+    {
+      "content_unchanged": true,
+      "current_records": 250,
+      "current_version": 4,
+      "entity": "products",
+      "expected_records": 250,
+      "expected_version": 4,
+      "passed": true
+    },
+    {
+      "content_unchanged": true,
+      "current_records": 6000,
+      "current_version": 4,
+      "entity": "orders",
+      "expected_records": 6000,
+      "expected_version": 4,
+      "passed": true
+    },
+    {
+      "content_unchanged": true,
+      "current_records": 12024,
+      "current_version": 4,
+      "entity": "order_items",
+      "expected_records": 12024,
+      "expected_version": 4,
+      "passed": true
+    },
+    {
+      "content_unchanged": true,
+      "current_records": 6000,
+      "current_version": 4,
+      "entity": "payments",
+      "expected_records": 6000,
+      "expected_version": 4,
+      "passed": true
+    }
+  ],
+  "cleaning_rule_version": "1.0.0",
+  "entity_reports": {
+    "customers": {
+      "changed_records": 1009,
+      "cleaned_records": 1210,
+      "column_metrics": [
+        {
+          "changed_values": 0,
+          "column": "first_name",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "last_name",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "email",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_EMAIL"
+        },
+        {
+          "changed_values": 1009,
+          "column": "phone",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_US_PHONE"
+        },
+        {
+          "changed_values": 0,
+          "column": "city",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_OPTIONAL_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "state",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_OPTIONAL_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "country",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "postal_code",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_POSTAL_CODE"
+        },
+        {
+          "changed_values": 0,
+          "column": "customer_segment",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        }
+      ],
+      "duration_seconds": 9.2,
+      "entity": "customers",
+      "failed_checks": 0,
+      "matched_records": 1210,
+      "passed_checks": 8,
+      "protected_column_changes": {
+        "_batch_id": 0,
+        "_ingestion_timestamp": 0,
+        "_pipeline_run_id": 0,
+        "_record_hash": 0,
+        "_source_file": 0,
+        "created_at": 0,
+        "customer_id": 0,
+        "is_active": 0,
+        "updated_at": 0
+      },
+      "rule_version": "1.0.0",
+      "source_records": 1210,
+      "status": "SUCCESS",
+      "total_changed_values": 1009,
+      "total_checks": 8,
+      "total_new_null_values": 0,
+      "total_protected_changes": 0,
+      "unchanged_records": 201,
+      "validation_checks": {
+        "all_primary_keys_matched": true,
+        "changed_unchanged_reconciled": true,
+        "cleaning_idempotent": true,
+        "output_schema_valid": true,
+        "protected_values_preserved": true,
+        "record_count_preserved": true,
+        "required_nulls_not_introduced": true,
+        "required_values_nonnull": true
+      }
+    },
+    "order_items": {
+      "changed_records": 0,
+      "cleaned_records": 12024,
+      "column_metrics": [
+        {
+          "changed_values": 0,
+          "column": "currency",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CURRENCY"
+        }
+      ],
+      "duration_seconds": 13.6251,
+      "entity": "order_items",
+      "failed_checks": 0,
+      "matched_records": 12024,
+      "passed_checks": 8,
+      "protected_column_changes": {
+        "_batch_id": 0,
+        "_ingestion_timestamp": 0,
+        "_pipeline_run_id": 0,
+        "_record_hash": 0,
+        "_source_file": 0,
+        "cost_price": 0,
+        "created_at": 0,
+        "discount_amount": 0,
+        "discount_percentage": 0,
+        "gross_amount": 0,
+        "net_amount": 0,
+        "order_id": 0,
+        "order_item_id": 0,
+        "product_id": 0,
+        "profit_amount": 0,
+        "quantity": 0,
+        "total_cost": 0,
+        "unit_price": 0,
+        "updated_at": 0
+      },
+      "rule_version": "1.0.0",
+      "source_records": 12024,
+      "status": "SUCCESS",
+      "total_changed_values": 0,
+      "total_checks": 8,
+      "total_new_null_values": 0,
+      "total_protected_changes": 0,
+      "unchanged_records": 12024,
+      "validation_checks": {
+        "all_primary_keys_matched": true,
+        "changed_unchanged_reconciled": true,
+        "cleaning_idempotent": true,
+        "output_schema_valid": true,
+        "protected_values_preserved": true,
+        "record_count_preserved": true,
+        "required_nulls_not_introduced": true,
+        "required_values_nonnull": true
+      }
+    },
+    "orders": {
+      "changed_records": 0,
+      "cleaned_records": 6000,
+      "column_metrics": [
+        {
+          "changed_values": 0,
+          "column": "order_status",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "sales_channel",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "currency",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CURRENCY"
+        },
+        {
+          "changed_values": 0,
+          "column": "shipping_city",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_OPTIONAL_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "shipping_state",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_OPTIONAL_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "shipping_country",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        }
+      ],
+      "duration_seconds": 8.9602,
+      "entity": "orders",
+      "failed_checks": 0,
+      "matched_records": 6000,
+      "passed_checks": 8,
+      "protected_column_changes": {
+        "_batch_id": 0,
+        "_ingestion_timestamp": 0,
+        "_pipeline_run_id": 0,
+        "_record_hash": 0,
+        "_source_file": 0,
+        "created_at": 0,
+        "customer_id": 0,
+        "order_date": 0,
+        "order_id": 0,
+        "updated_at": 0
+      },
+      "rule_version": "1.0.0",
+      "source_records": 6000,
+      "status": "SUCCESS",
+      "total_changed_values": 0,
+      "total_checks": 8,
+      "total_new_null_values": 0,
+      "total_protected_changes": 0,
+      "unchanged_records": 6000,
+      "validation_checks": {
+        "all_primary_keys_matched": true,
+        "changed_unchanged_reconciled": true,
+        "cleaning_idempotent": true,
+        "output_schema_valid": true,
+        "protected_values_preserved": true,
+        "record_count_preserved": true,
+        "required_nulls_not_introduced": true,
+        "required_values_nonnull": true
+      }
+    },
+    "payments": {
+      "changed_records": 0,
+      "cleaned_records": 6000,
+      "column_metrics": [
+        {
+          "changed_values": 0,
+          "column": "payment_method",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "payment_status",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "currency",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CURRENCY"
+        }
+      ],
+      "duration_seconds": 17.5888,
+      "entity": "payments",
+      "failed_checks": 0,
+      "matched_records": 6000,
+      "passed_checks": 8,
+      "protected_column_changes": {
+        "_batch_id": 0,
+        "_ingestion_timestamp": 0,
+        "_pipeline_run_id": 0,
+        "_record_hash": 0,
+        "_source_file": 0,
+        "created_at": 0,
+        "net_payment_amount": 0,
+        "order_amount": 0,
+        "order_id": 0,
+        "paid_amount": 0,
+        "payment_date": 0,
+        "payment_id": 0,
+        "refund_amount": 0,
+        "refund_date": 0,
+        "updated_at": 0
+      },
+      "rule_version": "1.0.0",
+      "source_records": 6000,
+      "status": "SUCCESS",
+      "total_changed_values": 0,
+      "total_checks": 8,
+      "total_new_null_values": 0,
+      "total_protected_changes": 0,
+      "unchanged_records": 6000,
+      "validation_checks": {
+        "all_primary_keys_matched": true,
+        "changed_unchanged_reconciled": true,
+        "cleaning_idempotent": true,
+        "output_schema_valid": true,
+        "protected_values_preserved": true,
+        "record_count_preserved": true,
+        "required_nulls_not_introduced": true,
+        "required_values_nonnull": true
+      }
+    },
+    "products": {
+      "changed_records": 0,
+      "cleaned_records": 250,
+      "column_metrics": [
+        {
+          "changed_values": 0,
+          "column": "product_name",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_TEXT"
+        },
+        {
+          "changed_values": 0,
+          "column": "category",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "brand",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CATEGORY"
+        },
+        {
+          "changed_values": 0,
+          "column": "currency",
+          "new_null_values": 0,
+          "null_after": 0,
+          "null_before": 0,
+          "operation": "NORMALIZE_CURRENCY"
+        }
+      ],
+      "duration_seconds": 10.8141,
+      "entity": "products",
+      "failed_checks": 0,
+      "matched_records": 250,
+      "passed_checks": 8,
+      "protected_column_changes": {
+        "_batch_id": 0,
+        "_ingestion_timestamp": 0,
+        "_pipeline_run_id": 0,
+        "_record_hash": 0,
+        "_source_file": 0,
+        "cost_price": 0,
+        "created_at": 0,
+        "is_active": 0,
+        "product_id": 0,
+        "sku": 0,
+        "stock_quantity": 0,
+        "unit_price": 0,
+        "updated_at": 0
+      },
+      "rule_version": "1.0.0",
+      "source_records": 250,
+      "status": "SUCCESS",
+      "total_changed_values": 0,
+      "total_checks": 8,
+      "total_new_null_values": 0,
+      "total_protected_changes": 0,
+      "unchanged_records": 250,
+      "validation_checks": {
+        "all_primary_keys_matched": true,
+        "changed_unchanged_reconciled": true,
+        "cleaning_idempotent": true,
+        "output_schema_valid": true,
+        "protected_values_preserved": true,
+        "record_count_preserved": true,
+        "required_nulls_not_introduced": true,
+        "required_values_nonnull": true
+      }
+    }
+  },
+  "final_validation_checks": [
+    {
+      "check": "pipeline_status",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "planned_entities",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "successful_entities",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "failed_entities",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "unprocessed_entities",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_source_records",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_cleaned_records",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_matched_records",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_changed_records",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_unchanged_records",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_changed_values",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_new_null_values",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_protected_changes",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "total_validation_checks",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "passed_validation_checks",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "physical_data_writes",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "cleaning_rule_version",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "schema_contract_version",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "zero_execution_errors",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "complete_output_inventory",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "complete_report_inventory",
+      "group": "PIPELINE",
+      "passed": true
+    },
+    {
+      "check": "record_counts_reconciled",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "changed_records_reconciled",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "unchanged_records_reconciled",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "zero_protected_changes",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "zero_new_null_values",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "active_column_coverage",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "protected_column_coverage",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "internal_validation_success",
+      "group": "CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "record_counts_reconciled",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "changed_records_reconciled",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "unchanged_records_reconciled",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "zero_protected_changes",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "zero_new_null_values",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "active_column_coverage",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "protected_column_coverage",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "internal_validation_success",
+      "group": "PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "record_counts_reconciled",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "changed_records_reconciled",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "unchanged_records_reconciled",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "zero_protected_changes",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "zero_new_null_values",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "active_column_coverage",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "protected_column_coverage",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "internal_validation_success",
+      "group": "ORDERS",
+      "passed": true
+    },
+    {
+      "check": "record_counts_reconciled",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "changed_records_reconciled",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "unchanged_records_reconciled",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "zero_protected_changes",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "zero_new_null_values",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "active_column_coverage",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "protected_column_coverage",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "internal_validation_success",
+      "group": "ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "record_counts_reconciled",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "changed_records_reconciled",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "unchanged_records_reconciled",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "zero_protected_changes",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "zero_new_null_values",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "active_column_coverage",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "protected_column_coverage",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "internal_validation_success",
+      "group": "PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "products.unit_price",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "products.cost_price",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "products.stock_quantity",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.quantity",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.discount_percentage",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.unit_price",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.cost_price",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.gross_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.discount_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.net_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.total_cost",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_items.profit_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "payments.order_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "payments.paid_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "payments.refund_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "payments.net_payment_amount",
+      "group": "NUMERIC",
+      "passed": true
+    },
+    {
+      "check": "order_item_and_payment_totals_match",
+      "group": "FINANCIAL",
+      "passed": true
+    },
+    {
+      "check": "optional_refund_date_nulls",
+      "group": "NULL_PRESERVATION",
+      "passed": true
+    },
+    {
+      "check": "version_unchanged",
+      "group": "BRONZE_CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "record_count_unchanged",
+      "group": "BRONZE_CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "exact_content_unchanged",
+      "group": "BRONZE_CUSTOMERS",
+      "passed": true
+    },
+    {
+      "check": "version_unchanged",
+      "group": "BRONZE_PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "record_count_unchanged",
+      "group": "BRONZE_PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "exact_content_unchanged",
+      "group": "BRONZE_PRODUCTS",
+      "passed": true
+    },
+    {
+      "check": "version_unchanged",
+      "group": "BRONZE_ORDERS",
+      "passed": true
+    },
+    {
+      "check": "record_count_unchanged",
+      "group": "BRONZE_ORDERS",
+      "passed": true
+    },
+    {
+      "check": "exact_content_unchanged",
+      "group": "BRONZE_ORDERS",
+      "passed": true
+    },
+    {
+      "check": "version_unchanged",
+      "group": "BRONZE_ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "record_count_unchanged",
+      "group": "BRONZE_ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "exact_content_unchanged",
+      "group": "BRONZE_ORDER_ITEMS",
+      "passed": true
+    },
+    {
+      "check": "version_unchanged",
+      "group": "BRONZE_PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "record_count_unchanged",
+      "group": "BRONZE_PAYMENTS",
+      "passed": true
+    },
+    {
+      "check": "exact_content_unchanged",
+      "group": "BRONZE_PAYMENTS",
+      "passed": true
+    }
+  ],
+  "financial_difference": "0.00",
+  "generated_at": "2026-12-01T06:02:57.105799+00:00",
+  "numeric_reconciliation": [
+    {
+      "cleaned_total": "92969.64",
+      "column": "unit_price",
+      "difference": "0.00",
+      "entity": "products",
+      "expected_total": "92969.64",
+      "passed": true,
+      "source_total": "92969.64"
+    },
+    {
+      "cleaned_total": "58035.08",
+      "column": "cost_price",
+      "difference": "0.00",
+      "entity": "products",
+      "expected_total": "58035.08",
+      "passed": true,
+      "source_total": "58035.08"
+    },
+    {
+      "cleaned_total": "122956",
+      "column": "stock_quantity",
+      "difference": "0",
+      "entity": "products",
+      "expected_total": "122956",
+      "passed": true,
+      "source_total": "122956"
+    },
+    {
+      "cleaned_total": "19303",
+      "column": "quantity",
+      "difference": "0",
+      "entity": "order_items",
+      "expected_total": "19303",
+      "passed": true,
+      "source_total": "19303"
+    },
+    {
+      "cleaned_total": "60085.00",
+      "column": "discount_percentage",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "60085.00",
+      "passed": true,
+      "source_total": "60085.00"
+    },
+    {
+      "cleaned_total": "4610735.32",
+      "column": "unit_price",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "4610735.32",
+      "passed": true,
+      "source_total": "4610735.32"
+    },
+    {
+      "cleaned_total": "2886204.67",
+      "column": "cost_price",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "2886204.67",
+      "passed": true,
+      "source_total": "2886204.67"
+    },
+    {
+      "cleaned_total": "7477800.98",
+      "column": "gross_amount",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "7477800.98",
+      "passed": true,
+      "source_total": "7477800.98"
+    },
+    {
+      "cleaned_total": "380285.32",
+      "column": "discount_amount",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "380285.32",
+      "passed": true,
+      "source_total": "380285.32"
+    },
+    {
+      "cleaned_total": "7097515.66",
+      "column": "net_amount",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "7097515.66",
+      "passed": true,
+      "source_total": "7097515.66"
+    },
+    {
+      "cleaned_total": "4662571.04",
+      "column": "total_cost",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "4662571.04",
+      "passed": true,
+      "source_total": "4662571.04"
+    },
+    {
+      "cleaned_total": "2434944.62",
+      "column": "profit_amount",
+      "difference": "0.00",
+      "entity": "order_items",
+      "expected_total": "2434944.62",
+      "passed": true,
+      "source_total": "2434944.62"
+    },
+    {
+      "cleaned_total": "7097515.66",
+      "column": "order_amount",
+      "difference": "0.00",
+      "entity": "payments",
+      "expected_total": "7097515.66",
+      "passed": true,
+      "source_total": "7097515.66"
+    },
+    {
+      "cleaned_total": "6395496.18",
+      "column": "paid_amount",
+      "difference": "0.00",
+      "entity": "payments",
+      "expected_total": "6395496.18",
+      "passed": true,
+      "source_total": "6395496.18"
+    },
+    {
+      "cleaned_total": "371387.12",
+      "column": "refund_amount",
+      "difference": "0.00",
+      "entity": "payments",
+      "expected_total": "371387.12",
+      "passed": true,
+      "source_total": "371387.12"
+    },
+    {
+      "cleaned_total": "6024109.06",
+      "column": "net_payment_amount",
+      "difference": "0.00",
+      "entity": "payments",
+      "expected_total": "6024109.06",
+      "passed": true,
+      "source_total": "6024109.06"
+    }
+  ],
+  "optional_refund_date_nulls": 5684,
+  "physical_data_writes": 0,
+  "pipeline_summary": {
+    "cleaning_rule_version": "1.0.0",
+    "completed_at": "2026-12-01T06:01:28.366869+00:00",
+    "duration_seconds": 60.1902,
+    "execution_id": "22d868d1-6f37-493e-b0c7-06fbc2ba8a44",
+    "failed_entities": 0,
+    "passed_validation_checks": 40,
+    "physical_data_writes": 0,
+    "pipeline_name": "commercelake_silver_cleaning",
+    "pipeline_status": "SUCCESS",
+    "planned_entities": 5,
+    "schema_contract_version": "1.0.0",
+    "started_at": "2026-12-01T06:00:28.176662+00:00",
+    "successful_entities": 5,
+    "total_changed_records": 1009,
+    "total_changed_values": 1009,
+    "total_cleaned_records": 25484,
+    "total_matched_records": 25484,
+    "total_new_null_values": 0,
+    "total_protected_changes": 0,
+    "total_source_records": 25484,
+    "total_unchanged_records": 24475,
+    "total_validation_checks": 40,
+    "unprocessed_entities": 0
+  },
+  "previous_validation_checks": {
+    "context_aware_runtime": 117,
+    "local_module_imports": 58,
+    "runtime_initialization": 21,
+    "runtime_package_integrity": 17,
+    "source_preparation": 46,
+    "unified_pipeline_internal": 40,
+    "utility_runtime": 88
+  },
+  "project": "CommerceLake",
+  "reconciliation_duration_seconds": 24.8807,
+  "runtime_package_sha256": "ca9501adb399be3f55f17ae5d16b2712c055d5deece69101a720a6d26035803a",
+  "schema_contract_version": "1.0.0",
+  "spark_version": "4.2.0",
+  "status": "SUCCESS",
+  "validation_id": "60d4111d-e4fc-443b-9fc4-3ed3bd6064fa",
+  "validation_statistics": {
+    "cumulative_checks": 481,
+    "cumulative_passed_checks": 481,
+    "final_checks": 94,
+    "final_failed_checks": 0,
+    "final_passed_checks": 94,
+    "previous_checks": 387
+  }
+}

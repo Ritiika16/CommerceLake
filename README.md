@@ -146,7 +146,7 @@ data quality validation.
 - [x] Step 7 - Incremental ingestion and file-level idempotency
 - [x] Step 8 - Ingestion audit logging and monitoring
 - [x] Step 9 - Schema definition and enforcement
-- [ ] Step 10 - Data cleaning and normalization
+- [x] Step 10 - Data cleaning and normalization
 - [ ] Step 11 - Deduplication and Delta MERGE
 - [ ] Step 12 - Data quality checks and quarantine
 - [ ] Step 13 - Star schema design
@@ -330,3 +330,107 @@ verified.
 
 The current validation demonstrates correctness on the
 tested datasets, not production-scale performance.
+
+
+## Silver Data Cleaning and Normalization
+
+CommerceLake implements a reusable, configuration-driven Silver cleaning layer using PySpark, versioned cleaning rules and schema-enforced DataFrames.
+
+### Key Features
+
+- Versioned cleaning registry covering five entities and 89 column definitions.
+- Eight supported cleaning operations across 23 active cleaning columns.
+- Context-aware phone and postal code normalization.
+- Email, whitespace, currency and categorical standardization.
+- Native Spark transformations without Python row-by-row UDFs.
+- Preservation of primary keys, foreign keys, financial values and ingestion metadata.
+- Idempotent cleaning transformations.
+- Unified pipeline orchestration with entity-level metrics and fail-fast processing.
+- Independent runtime validation of extracted Python modules.
+- Exact decimal financial reconciliation and Bronze snapshot integrity verification.
+
+### Cleaning Architecture
+
+```text
+Bronze Delta Tables
+        |
+        v
+Schema Enforcement
+        |
+        v
+Typed DataFrames
+        |
+        v
+Versioned Cleaning Registry
+        |
+        v
+Reusable PySpark Cleaning Utilities
+        |
+        v
+Unified Cleaning Pipeline
+        |
+        v
+Cleaned Silver DataFrames
+```
+
+### Cleaning Results
+
+| Entity | Source Records | Cleaned Records | Changed Records |
+|---|---:|---:|---:|
+| Customers | 1,210 | 1,210 | 1,009 |
+| Products | 250 | 250 | 0 |
+| Orders | 6,000 | 6,000 | 0 |
+| Order Items | 12,024 | 12,024 | 0 |
+| Payments | 6,000 | 6,000 | 0 |
+| **Total** | **25,484** | **25,484** | **1,009** |
+
+### Data Integrity and Validation
+
+| Metric | Result |
+|---|---:|
+| Record preservation | 100% |
+| Normalized records | 1,009 |
+| Unchanged records | 24,475 |
+| Protected column definitions | 66 |
+| Protected value changes | 0 |
+| New null values | 0 |
+| Numeric totals preserved | 16/16 |
+| Financial reconciliation difference | $0.00 |
+| Bronze tables preserved | 5/5 |
+| Original notebook validation checks | 628/628 |
+| Independent module validation checks | 481/481 |
+| Regression scenarios | 13/13 |
+| Physical database writes | 0 |
+
+The validation inventories include overlapping coverage and are not counts of distinct test scenarios.
+
+### Financial Integrity
+
+The cleaning pipeline preserved $7,097,515.66 in aggregate order item net amounts and corresponding payment order amounts with zero aggregate reconciliation discrepancy.
+
+All financial figures represent synthetic development data.
+
+### Reusable Python Modules
+
+| Module | Responsibility |
+|---|---|
+| `cleaning_registry.py` | Versioned cleaning contracts and rule management |
+| `cleaning_utils.py` | Reusable PySpark normalization expressions |
+| `cleaning_pipeline.py` | Unified execution, metrics and reconciliation |
+
+The cleaning framework contains 25 reusable functions across three Python modules.
+
+### Documentation and Validation Evidence
+
+- [Technical Documentation](docs/data_cleaning/data_cleaning.md)
+- [Cleaning Registry](docs/data_cleaning/cleaning_registry.json)
+- [Cleaning Validation Report](docs/data_cleaning/cleaning_validation_report.json)
+- [Regression Test Report](docs/data_cleaning/cleaning_regression_report.json)
+- [Independent Runtime Validation Report](docs/data_cleaning/cleaning_runtime_validation_report.json)
+- [Artifact Manifest](docs/data_cleaning/artifact_manifest.json)
+- [Silver Cleaning Notebook](notebooks/silver/09_silver_data_cleaning.ipynb)
+- [Independent Runtime Validation Notebook](notebooks/silver/10_cleaning_runtime_validation.ipynb)
+
+### Implementation Scope
+
+The cleaning layer currently produces validated Silver DataFrames without physically writing Silver tables. Deterministic deduplication and incremental Delta MERGE operations are implemented in the subsequent project stage. Business-rule validation and quarantine handling follow in Step 12.
