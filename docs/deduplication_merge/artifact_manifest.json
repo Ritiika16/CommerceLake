@@ -1,0 +1,137 @@
+{
+  "project": "CommerceLake",
+  "roadmap_step": "11",
+  "export_substep": "11.12.3",
+  "generated_at": "2026-12-02T03:28:48.033371+00:00",
+  "documentation_artifacts": {
+    "consolidated_silver_report.json": {
+      "path": "docs/deduplication_merge/consolidated_silver_report.json",
+      "size_bytes": 30653,
+      "source_lines": 764,
+      "sha256": "4d35df642444306f9d878128b5eeab9757f20fe6b98842ba2f6a3a477a8fee81"
+    },
+    "deduplication_merge.md": {
+      "path": "docs/deduplication_merge/deduplication_merge.md",
+      "size_bytes": 7148,
+      "source_lines": 264,
+      "sha256": "568208cd55e7f147770ae290733a2e02fd537035d7ce766ff61814b6155b1ffc"
+    },
+    "idempotency_validation_report.json": {
+      "path": "docs/deduplication_merge/idempotency_validation_report.json",
+      "size_bytes": 20205,
+      "source_lines": 528,
+      "sha256": "44a2d8229d626f27c3aad255c11609f8d7bb62a3f78d05376454cb27658ad517"
+    },
+    "incremental_merge_report.json": {
+      "path": "docs/deduplication_merge/incremental_merge_report.json",
+      "size_bytes": 2401,
+      "source_lines": 69,
+      "sha256": "d2a4cc7d2d4455cff9e43182bf3b282a75178a06d2609ed0a257a2cc865c18f8"
+    },
+    "module_export_validation_report.json": {
+      "path": "docs/deduplication_merge/module_export_validation_report.json",
+      "size_bytes": 299985,
+      "source_lines": 8604,
+      "sha256": "71c9fc716109a4a755b310539ed2170e365277fa34be26cf44eb33f682976898"
+    },
+    "performance_validation_report.json": {
+      "path": "docs/deduplication_merge/performance_validation_report.json",
+      "size_bytes": 8126,
+      "source_lines": 230,
+      "sha256": "6430d92a65ddb4ccd2c47578c507dd4ef081a284ff17bab754dcd5a3bbfe4c17"
+    }
+  },
+  "python_modules": {
+    "deduplication_utils.py": {
+      "archive_member": "src/transformations/deduplication_utils.py",
+      "source_lines": 2039,
+      "size_bytes": 35351,
+      "sha256": "cec35e71b005820df640e06a0ccf5915945f4d5328f6038db70937d865cdf42f",
+      "checks": {
+        "archive_member_exists": true,
+        "source_content_matches": true,
+        "source_hash_matches": true,
+        "source_size_matches": true,
+        "syntax_valid": true
+      }
+    },
+    "merge_exceptions.py": {
+      "archive_member": "src/transformations/merge_exceptions.py",
+      "source_lines": 50,
+      "size_bytes": 1002,
+      "sha256": "bea80273552c76e9d585fc5feb173a99529360c542b4387a7f11b929e59d1cdb",
+      "checks": {
+        "archive_member_exists": true,
+        "source_content_matches": true,
+        "source_hash_matches": true,
+        "source_size_matches": true,
+        "syntax_valid": true
+      }
+    },
+    "merge_pipeline.py": {
+      "archive_member": "src/transformations/merge_pipeline.py",
+      "source_lines": 502,
+      "size_bytes": 9702,
+      "sha256": "f24f3220461fcb7f190ad0cb9e5fbc67ab02bee70448987fc405e0bb4f72792e",
+      "checks": {
+        "archive_member_exists": true,
+        "source_content_matches": true,
+        "source_hash_matches": true,
+        "source_size_matches": true,
+        "syntax_valid": true
+      }
+    },
+    "merge_registry.py": {
+      "archive_member": "src/transformations/merge_registry.py",
+      "source_lines": 644,
+      "size_bytes": 37521,
+      "sha256": "5f34a16cb5ea22ff0e17b812de449226456fc7e59c1a9381ba96a93f6fe5951b",
+      "checks": {
+        "archive_member_exists": true,
+        "source_content_matches": true,
+        "source_hash_matches": true,
+        "source_size_matches": true,
+        "syntax_valid": true
+      }
+    },
+    "merge_utils.py": {
+      "archive_member": "src/transformations/merge_utils.py",
+      "source_lines": 2882,
+      "size_bytes": 57969,
+      "sha256": "bb3d1e8f5d8520236e0527093ceb6b81be457282323bc6164751cb438ff500a7",
+      "checks": {
+        "archive_member_exists": true,
+        "source_content_matches": true,
+        "source_hash_matches": true,
+        "source_size_matches": true,
+        "syntax_valid": true
+      }
+    },
+    "silver_table_utils.py": {
+      "archive_member": "src/transformations/silver_table_utils.py",
+      "source_lines": 598,
+      "size_bytes": 10947,
+      "sha256": "4e7609f96297ed4a20ab3b386542591615b1c50e84be35dab067d74dbae82cec",
+      "checks": {
+        "archive_member_exists": true,
+        "source_content_matches": true,
+        "source_hash_matches": true,
+        "source_size_matches": true,
+        "syntax_valid": true
+      }
+    }
+  },
+  "module_archive_sha256": "9cab74758eb15f61e84e3ad1af3ffbd3792cc9e018926e035f1d8ebd6cfbc3bd",
+  "production_records": 25484,
+  "production_tables": 5,
+  "module_count": 6,
+  "reusable_functions": 85,
+  "validation_scope": {
+    "original_notebook_physical_merge_test": true,
+    "exported_module_import_validation": true,
+    "exported_module_dry_run_regression": true,
+    "exported_module_physical_merge_test": false,
+    "exported_full_deduplication_regression": false
+  },
+  "status": "SUCCESS"
+}

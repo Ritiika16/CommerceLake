@@ -1,0 +1,230 @@
+{
+  "project": "CommerceLake",
+  "report_name": "Silver Performance and Operational Metrics",
+  "generated_at": "2026-12-02T02:26:08.816310+00:00",
+  "environment": "Databricks Free Edition",
+  "storage_metrics": {
+    "customers": {
+      "records": 1210,
+      "storage_bytes": 90192,
+      "storage_mib": 0.086014,
+      "bytes_per_record": 74.5388,
+      "active_files": 1,
+      "records_per_file": 1210.0,
+      "average_file_size_bytes": 90192.0,
+      "delta_version": 1
+    },
+    "products": {
+      "records": 250,
+      "storage_bytes": 20920,
+      "storage_mib": 0.019951,
+      "bytes_per_record": 83.68,
+      "active_files": 1,
+      "records_per_file": 250.0,
+      "average_file_size_bytes": 20920.0,
+      "delta_version": 1
+    },
+    "orders": {
+      "records": 6000,
+      "storage_bytes": 337005,
+      "storage_mib": 0.321393,
+      "bytes_per_record": 56.1675,
+      "active_files": 1,
+      "records_per_file": 6000.0,
+      "average_file_size_bytes": 337005.0,
+      "delta_version": 1
+    },
+    "order_items": {
+      "records": 12024,
+      "storage_bytes": 680843,
+      "storage_mib": 0.649302,
+      "bytes_per_record": 56.6237,
+      "active_files": 1,
+      "records_per_file": 12024.0,
+      "average_file_size_bytes": 680843.0,
+      "delta_version": 1
+    },
+    "payments": {
+      "records": 6000,
+      "storage_bytes": 371437,
+      "storage_mib": 0.35423,
+      "bytes_per_record": 61.9062,
+      "active_files": 1,
+      "records_per_file": 6000.0,
+      "average_file_size_bytes": 371437.0,
+      "delta_version": 1
+    }
+  },
+  "storage_summary": {
+    "total_tables": 5,
+    "total_records": 25484,
+    "total_storage_bytes": 1500397,
+    "total_storage_mib": 1.43089,
+    "average_bytes_per_record": 58.876,
+    "total_active_files": 5,
+    "average_records_per_file": 5096.8,
+    "average_file_size_bytes": 300079.4
+  },
+  "execution_metrics": {
+    "initial_load": {
+      "records_processed": 25484,
+      "duration_seconds": 475.9848,
+      "records_per_second": 53.5395,
+      "physical_merge_statements": 5,
+      "inserted_records": 25484,
+      "measurement_source": "Previously observed Cell 25 execution"
+    },
+    "dry_run": {
+      "records_processed": 25484,
+      "duration_seconds": 15.9124,
+      "records_per_second": 1601.5183,
+      "physical_merge_statements": 0,
+      "measurement_source": "Cell 37 pipeline summary"
+    },
+    "idempotent_replay": {
+      "records_processed": 25484,
+      "duration_seconds": 11.8807,
+      "records_per_second": 2144.9915,
+      "physical_merge_statements": 0,
+      "measurement_source": "Cell 38 pipeline summary"
+    }
+  },
+  "execution_comparison": {
+    "initial_load_duration_seconds": 475.9848,
+    "replay_duration_seconds": 11.8807,
+    "observed_duration_difference_seconds": 464.1041,
+    "observed_duration_reduction_percentage": 97.504,
+    "observed_duration_ratio": 40.0637,
+    "comparison_limitation": "Initial load and no-change replay perform different workloads. Replay planning time is excluded. These are observed execution metrics, not a controlled end-to-end benchmark."
+  },
+  "deduplication_metrics": {
+    "test_scope": "Isolated synthetic incremental customer batch",
+    "incoming_records": 9,
+    "retained_records": 5,
+    "exact_duplicates": 1,
+    "superseded_records": 1,
+    "version_conflicts": 2,
+    "blocked_records": 0,
+    "invalid_records": 0,
+    "excluded_records": 4,
+    "retention_percentage": 55.5556,
+    "exclusion_percentage": 44.4444
+  },
+  "incremental_merge_metrics": {
+    "classified_records": 5,
+    "planned_inserts": 1,
+    "planned_updates": 1,
+    "stale_skips": 1,
+    "unchanged_skips": 1,
+    "target_conflicts": 1,
+    "write_eligible_records": 2,
+    "actual_inserts": 1,
+    "actual_updates": 1,
+    "actual_deletes": 0,
+    "maintenance_transactions": 1
+  },
+  "write_avoidance_metrics": {
+    "replayed_records": 25484,
+    "unchanged_records": 25484,
+    "actual_inserts": 0,
+    "actual_updates": 0,
+    "actual_deletes": 0,
+    "physical_merge_statements": 0,
+    "additional_delta_transactions": 0,
+    "uncertain_write_entities": 0,
+    "unchanged_record_percentage": 100.0
+  },
+  "operational_validation_coverage": {
+    "incremental_merge_validation": {
+      "passed_checks": 43,
+      "total_checks": 43
+    },
+    "idempotency_validation": {
+      "passed_checks": 578,
+      "total_checks": 578
+    },
+    "lifecycle_reconciliation": {
+      "passed_checks": 135,
+      "total_checks": 135
+    },
+    "financial_reconciliation": {
+      "passed_checks": 74,
+      "total_checks": 74
+    }
+  },
+  "operational_passed_checks": 830,
+  "operational_total_checks": 830,
+  "validation_checks": {
+    "customers.record_count_correct": true,
+    "customers.storage_size_correct": true,
+    "customers.positive_storage_size": true,
+    "customers.positive_active_file_count": true,
+    "customers.positive_bytes_per_record": true,
+    "customers.delta_version_preserved": true,
+    "products.record_count_correct": true,
+    "products.storage_size_correct": true,
+    "products.positive_storage_size": true,
+    "products.positive_active_file_count": true,
+    "products.positive_bytes_per_record": true,
+    "products.delta_version_preserved": true,
+    "orders.record_count_correct": true,
+    "orders.storage_size_correct": true,
+    "orders.positive_storage_size": true,
+    "orders.positive_active_file_count": true,
+    "orders.positive_bytes_per_record": true,
+    "orders.delta_version_preserved": true,
+    "order_items.record_count_correct": true,
+    "order_items.storage_size_correct": true,
+    "order_items.positive_storage_size": true,
+    "order_items.positive_active_file_count": true,
+    "order_items.positive_bytes_per_record": true,
+    "order_items.delta_version_preserved": true,
+    "payments.record_count_correct": true,
+    "payments.storage_size_correct": true,
+    "payments.positive_storage_size": true,
+    "payments.positive_active_file_count": true,
+    "payments.positive_bytes_per_record": true,
+    "payments.delta_version_preserved": true,
+    "protection.customers.table_identity_preserved": true,
+    "protection.customers.delta_version_preserved": true,
+    "protection.customers.storage_size_preserved": true,
+    "protection.products.table_identity_preserved": true,
+    "protection.products.delta_version_preserved": true,
+    "protection.products.storage_size_preserved": true,
+    "protection.orders.table_identity_preserved": true,
+    "protection.orders.delta_version_preserved": true,
+    "protection.orders.storage_size_preserved": true,
+    "protection.order_items.table_identity_preserved": true,
+    "protection.order_items.delta_version_preserved": true,
+    "protection.order_items.storage_size_preserved": true,
+    "protection.payments.table_identity_preserved": true,
+    "protection.payments.delta_version_preserved": true,
+    "protection.payments.storage_size_preserved": true,
+    "aggregate.five_silver_tables": true,
+    "aggregate.all_records_preserved": true,
+    "aggregate.storage_bytes_correct": true,
+    "aggregate.active_files_correct": true,
+    "aggregate.positive_initial_load_throughput": true,
+    "aggregate.positive_dry_run_throughput": true,
+    "aggregate.positive_replay_throughput": true,
+    "aggregate.initial_load_records_correct": true,
+    "aggregate.dry_run_records_correct": true,
+    "aggregate.replay_records_correct": true,
+    "aggregate.deduplication_input_correct": true,
+    "aggregate.deduplication_retained_correct": true,
+    "aggregate.deduplication_excluded_correct": true,
+    "aggregate.deduplication_counts_reconciled": true,
+    "aggregate.incremental_insert_correct": true,
+    "aggregate.incremental_update_correct": true,
+    "aggregate.incremental_delete_correct": true,
+    "aggregate.all_replay_records_unchanged": true,
+    "aggregate.zero_replay_merge_statements": true,
+    "aggregate.zero_additional_delta_transactions": true,
+    "aggregate.zero_uncertain_writes": true,
+    "aggregate.all_operational_validations_passed": true
+  },
+  "passed_checks": 67,
+  "total_checks": 67,
+  "duration_seconds": 8.6813,
+  "status": "SUCCESS"
+}

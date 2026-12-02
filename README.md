@@ -147,7 +147,7 @@ data quality validation.
 - [x] Step 8 - Ingestion audit logging and monitoring
 - [x] Step 9 - Schema definition and enforcement
 - [x] Step 10 - Data cleaning and normalization
-- [ ] Step 11 - Deduplication and Delta MERGE
+- [x] Step 11 - Deduplication and Delta MERGE
 - [ ] Step 12 - Data quality checks and quarantine
 - [ ] Step 13 - Star schema design
 - [ ] Step 14 - Fact and dimension tables
@@ -434,3 +434,206 @@ The cleaning framework contains 25 reusable functions across three Python module
 ### Implementation Scope
 
 The cleaning layer currently produces validated Silver DataFrames without physically writing Silver tables. Deterministic deduplication and incremental Delta MERGE operations are implemented in the subsequent project stage. Business-rule validation and quarantine handling follow in Step 12.
+
+---
+
+## Step 11 - Deterministic Deduplication and Delta MERGE
+
+CommerceLake implements a reusable, configuration-driven Silver
+persistence framework using PySpark, Delta Lake and Databricks
+Unity Catalog.
+
+### Implemented Capabilities
+
+- Business-key-based deterministic deduplication.
+- Exact duplicate detection and removal.
+- Version-aware record selection and conflict detection.
+- Persistent Silver Delta tables across five business entities.
+- Configuration-driven incremental Delta MERGE operations.
+- Insert, update, unchanged and stale-record classification.
+- Source and target version-conflict detection.
+- Dry-run MERGE planning before physical execution.
+- Idempotent replay with unnecessary write avoidance.
+- Delta transaction history and commit reconciliation.
+- Post-MERGE maintenance transaction verification.
+- Record-count, referential and financial reconciliation.
+- Reusable Python modules with explicit runtime configuration.
+- Machine-readable operational and validation reports.
+
+### Silver Processing Architecture
+
+    Bronze Delta Tables
+            |
+            v
+    Schema Enforcement
+            |
+            v
+    Data Cleaning
+            |
+            v
+    Deterministic Deduplication
+            |
+            v
+    Configuration-Driven MERGE Planner
+            |
+            +-- Insert / Update --> Delta MERGE
+            |
+            +-- Unchanged / Stale --> Skip Write
+            |
+            +-- Version Conflict --> Conflict Reporting
+            |
+            v
+    Persistent Silver Delta Tables
+            |
+            v
+    Transaction and Data Reconciliation
+            |
+            v
+    Operational and Validation Reports
+
+### Persistent Silver Dataset
+
+| Entity | Silver Records |
+|---|---:|
+| Customers | 1,210 |
+| Products | 250 |
+| Orders | 6,000 |
+| Order Items | 12,024 |
+| Payments | 6,000 |
+| **Total** | **25,484** |
+
+All five Silver tables were successfully populated and
+reconciled against the validated source dataset.
+
+### Silver Storage and Execution Metrics
+
+| Metric | Result |
+|---|---:|
+| Persistent Silver tables | 5 |
+| Total Silver records | 25,484 |
+| Record preservation | 100% |
+| Active Delta data files | 5 |
+| Active data file storage | 1.43 MiB |
+| Initial physical MERGE operations | 5 |
+| Initial load duration | 475.98 seconds |
+| Initial load throughput | 53.54 records/second |
+| Dry-run planning duration | 15.91 seconds |
+| No-change replay duration | 11.88 seconds |
+| Unchanged replay records | 25,484 |
+| Unchanged replay coverage | 100% |
+| Replay physical MERGE operations | 0 |
+| Additional replay Delta transactions | 0 |
+| Unresolved uncertain writes | 0 |
+
+The observed no-change replay duration was approximately
+97.50% lower than the initial load duration.
+
+These measurements represent different execution workloads
+and are not a controlled performance benchmark. Replay
+execution timing excludes separate planning overhead.
+
+### Incremental Processing Validation
+
+A controlled nine-record synthetic customer batch was used
+to validate incremental deduplication and MERGE behavior.
+
+| Deduplication Metric | Result |
+|---|---:|
+| Input records | 9 |
+| Retained candidates | 5 |
+| Exact duplicates | 1 |
+| Superseded records | 1 |
+| Source version conflicts | 2 |
+
+| MERGE Action | Result |
+|---|---:|
+| Inserted records | 1 |
+| Updated records | 1 |
+| Stale records skipped | 1 |
+| Unchanged records skipped | 1 |
+| Target version conflicts | 1 |
+| Deleted records | 0 |
+
+Incremental physical write testing was performed using an
+isolated test target rather than modifying the main Silver
+dataset.
+
+### Testing and Validation
+
+| Validation Category | Result |
+|---|---:|
+| Incremental MERGE validation | 43/43 |
+| Idempotency validation | 578/578 |
+| Lifecycle and referential validation | 135/135 |
+| Financial reconciliation | 74/74 |
+| Performance and operational validation | 67/67 |
+| Consolidated report validation | 56/56 |
+| Exported module runtime validation | 382/382 |
+| Exported module behavioral regression | 140/140 |
+| Local Python module syntax validation | 6/6 |
+| Local Python module checksum validation | 6/6 |
+
+Validation inventories may contain overlapping coverage
+and must not be interpreted as counts of independent
+unique test scenarios.
+
+### Reusable Python Modules
+
+| Module | Responsibility |
+|---|---|
+| [deduplication_utils.py](src/transformations/deduplication_utils.py) | Business-key deduplication and deterministic record selection |
+| [merge_registry.py](src/transformations/merge_registry.py) | Centralized deduplication and MERGE configuration |
+| [merge_utils.py](src/transformations/merge_utils.py) | MERGE planning, execution and transaction reconciliation |
+| [merge_pipeline.py](src/transformations/merge_pipeline.py) | Unified entity-level MERGE orchestration |
+| [silver_table_utils.py](src/transformations/silver_table_utils.py) | Silver table schema and storage utilities |
+| [merge_exceptions.py](src/transformations/merge_exceptions.py) | Structured pipeline exception classes |
+
+The exported framework contains:
+
+- 6 reusable Python modules.
+- 85 reusable functions.
+- 30 static configuration objects.
+- 6 structured exception classes.
+- 6,715 lines of Python source.
+
+The modules were extracted from the validated notebook,
+with explicit runtime configuration for Spark sessions
+and environment-specific MERGE target registration.
+
+Physical Delta table identifiers are not hardcoded into
+the reusable static registry.
+
+### Documentation and Validation Evidence
+
+- [Technical Documentation](docs/deduplication_merge/deduplication_merge.md)
+- [Consolidated Silver Report](docs/deduplication_merge/consolidated_silver_report.json)
+- [Incremental MERGE Report](docs/deduplication_merge/incremental_merge_report.json)
+- [Idempotency Validation Report](docs/deduplication_merge/idempotency_validation_report.json)
+- [Performance Validation Report](docs/deduplication_merge/performance_validation_report.json)
+- [Module Export Validation Report](docs/deduplication_merge/module_export_validation_report.json)
+- [Artifact Manifest](docs/deduplication_merge/artifact_manifest.json)
+- [Silver Deduplication and MERGE Notebook](notebooks/silver/11_silver_deduplication_merge.ipynb)
+
+### Implementation Scope and Limitations
+
+- Physical MERGE execution was validated in the original
+  Databricks notebook.
+- Exported modules passed independent import, configuration,
+  contract and unchanged-record dry-run regression checks.
+- Independent physical MERGE execution using the exported
+  modules remains pending.
+- Full independent deduplication algorithm regression
+  using the exported modules remains pending.
+- The main Silver dataset was preserved during module
+  validation and artifact export.
+- Historical notebooks contain persistent write operations
+  and must not be executed indiscriminately using Run All.
+- Validation was performed on synthetic development data
+  using Databricks Free Edition.
+- Production-scale performance and concurrent-writer
+  behavior have not been independently established.
+- Portfolio export directories must be excluded from
+  source ingestion discovery.
+
+Business-level data quality rules and persistent quarantine
+handling are addressed in Step 12.
