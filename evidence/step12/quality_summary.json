@@ -1,0 +1,25 @@
+{
+  "activation_blockers": [
+    "PAYMENT_LIFECYCLE_CONTRACT_ALIGNMENT",
+    "FINANCIAL_CALCULATION_POLICY_ALIGNMENT"
+  ],
+  "canonical_evaluations": 1136037,
+  "diagnostic_evaluations": 30000,
+  "enabled_quality_rules": 0,
+  "failed_regression_assertions": 0,
+  "outcomes": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "PASS": 1100669,
+    "SKIP": 35368
+  },
+  "persistent_tables_preserved": 11,
+  "production_enforcement_enabled": false,
+  "project": "CommerceLake",
+  "registered_quality_rules": 198,
+  "registered_rule_evaluations": 1106037,
+  "regression_assertions": 1195,
+  "roadmap_step": 12,
+  "silver_entities": 5,
+  "silver_records": 25484
+}

@@ -1,0 +1,479 @@
+{
+  "bindings": {
+    "CONSOLIDATED_FINANCIAL_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_PERSISTENCE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_PERSISTENCE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUALITY_GATE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUALITY_GATE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUALITY_GATE_REPORT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUALITY_GATE_REPORT_SHA256": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUARANTINE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUARANTINE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_QUARANTINE_TABLE_REGISTRY": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_REGRESSION_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_REGRESSION_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_REGRESSION_REPORT_JSON": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_REGRESSION_REPORT_SHA256": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_UNIFIED_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CONSOLIDATED_UNIFIED_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "CROSS_ENTITY_DISPATCH_CONTEXT_FIELDS": {
+      "python_type": "set",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "FINANCIAL_DISPATCH_CONTEXT_FIELDS": {
+      "python_type": "set",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "GATE_AUTHORITATIVE_ROUTES_DF": {
+      "python_type": "DataFrame",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "REBUILD_FROM_VALIDATED_ROUTE_REGISTRY"
+    },
+    "GATE_MERGE_CLASSIFICATION_RESULTS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_RUNTIME_DATAFRAME_STATE"
+    },
+    "GATE_MERGE_INITIAL_TARGET_STATES": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "GATE_MONITORING_AUDIT_EVENTS": {
+      "python_type": "list",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "GATE_MONITORING_ENTITY_REPORTS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "GATE_QUARANTINE_SYNTHETIC_WRITE_PLAN": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_RUNTIME_DATAFRAME_STATE"
+    },
+    "QUALITY_CONTEXT_REQUIRED_FIELDS": {
+      "python_type": "set",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_EVALUATION_CONTEXTS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_EVALUATION_REFERENCE_TIME": {
+      "python_type": "datetime",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_REFERENCE_TIME"
+    },
+    "QUALITY_GATE_BASELINE_ROUTING_REPORT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_CONTEXT_REGISTRY": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_DECISION_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_DECISION_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_INITIAL_SILVER": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_MERGE_PLANNING_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_MERGE_PLANNING_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_MONITORING_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_MONITORING_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_QUARANTINE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_QUARANTINE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_ROUTING_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_ROUTING_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_SHADOW_CONTEXT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_GATE_SHADOW_MERGE_PLANS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUALITY_RUN_ID": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_QUALITY_RUN_ID"
+    },
+    "QUARANTINE_APPROVED_PERSISTENCE_CONTEXTS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_CREATION_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_CREATION_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_CROSS_TABLE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_CROSS_TABLE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_DELTA_PERSISTENCE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_DELTA_PERSISTENCE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_DISCOVERY_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_DISCOVERY_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_IDENTITY_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_IDENTITY_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_INITIAL_WRITE_PLAN": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_RUNTIME_DATAFRAME_STATE"
+    },
+    "QUARANTINE_MODEL_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_MODEL_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PERSISTENCE_CONTEXT_FIELDS": {
+      "python_type": "set",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PERSISTENCE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PERSISTENCE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PERSISTENCE_TARGET_REGISTRY": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PERSISTENT_TABLE_REGISTRY": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PHYSICAL_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PHYSICAL_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PREPARATION_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_PREPARATION_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_STORAGE_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_STORAGE_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_STORAGE_REGISTRY": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_WRITE_PLANNING_INTEGRATION_CHECKSUM": {
+      "python_type": "str",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "QUARANTINE_WRITE_PLANNING_INTEGRATION_CONTRACT": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "RELATIONSHIP_CONTEXT_REQUIRED_FIELDS": {
+      "python_type": "set",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "RELATIONSHIP_EXECUTION_CONTEXTS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "SILVER_BASELINE_REPORTS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "SILVER_PROFILE_DFS": {
+      "python_type": "dict",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_RUNTIME_DATAFRAME_STATE"
+    },
+    "UNIFIED_CONTEXT_REQUIRED_FIELDS": {
+      "python_type": "set",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_VALIDATED_RUNTIME_STATE"
+    },
+    "spark": {
+      "python_type": "SparkSession",
+      "required": true,
+      "serialize_notebook_value": false,
+      "strategy": "INJECT_SPARK_SESSION"
+    }
+  },
+  "required_binding_count": 79
+}
