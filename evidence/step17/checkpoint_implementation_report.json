@@ -1,0 +1,1441 @@
+{
+    "checkpoint_contract": {
+        "completed_target_verification_required": true,
+        "concurrent_execution_supported": false,
+        "execution_policy": "SINGLE_WRITER",
+        "framework_version": "1.0.0",
+        "identity_algorithm": "SHA256",
+        "identity_columns": [
+            "pipeline_name",
+            "batch_id",
+            "stage_name"
+        ],
+        "input_fingerprint_required": true,
+        "production_execution_enabled": false,
+        "project": "CommerceLake",
+        "record_grain": [
+            "pipeline_name",
+            "batch_id",
+            "stage_name"
+        ],
+        "schema": {
+            "fields": [
+                {
+                    "metadata": {},
+                    "name": "checkpoint_id",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "pipeline_name",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "batch_id",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "stage_name",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "stage_sequence",
+                    "nullable": false,
+                    "type": "integer"
+                },
+                {
+                    "metadata": {},
+                    "name": "pipeline_run_id",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "input_fingerprint",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "checkpoint_status",
+                    "nullable": false,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "attempt_number",
+                    "nullable": false,
+                    "type": "integer"
+                },
+                {
+                    "metadata": {},
+                    "name": "is_test_run",
+                    "nullable": false,
+                    "type": "boolean"
+                },
+                {
+                    "metadata": {},
+                    "name": "started_at",
+                    "nullable": true,
+                    "type": "timestamp"
+                },
+                {
+                    "metadata": {},
+                    "name": "completed_at",
+                    "nullable": true,
+                    "type": "timestamp"
+                },
+                {
+                    "metadata": {},
+                    "name": "duration_seconds",
+                    "nullable": true,
+                    "type": "double"
+                },
+                {
+                    "metadata": {},
+                    "name": "input_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "output_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "inserted_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "updated_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "target_state_json",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "result_fingerprint",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "write_uncertain",
+                    "nullable": false,
+                    "type": "boolean"
+                },
+                {
+                    "metadata": {},
+                    "name": "error_message",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "created_at",
+                    "nullable": false,
+                    "type": "timestamp"
+                },
+                {
+                    "metadata": {},
+                    "name": "updated_at",
+                    "nullable": false,
+                    "type": "timestamp"
+                }
+            ],
+            "type": "struct"
+        },
+        "stable_batch_identity_required": true,
+        "stages": {
+            "BRONZE_INGESTION": {
+                "dependencies": [],
+                "sequence": 1,
+                "target_schema": "commercelake.bronze"
+            },
+            "GOLD_ANALYTICS": {
+                "dependencies": [
+                    "GOLD_FACTS"
+                ],
+                "sequence": 5,
+                "target_schema": "commercelake.gold"
+            },
+            "GOLD_DIMENSIONS": {
+                "dependencies": [
+                    "SILVER_TRANSFORMATION"
+                ],
+                "sequence": 3,
+                "target_schema": "commercelake.gold"
+            },
+            "GOLD_FACTS": {
+                "dependencies": [
+                    "SILVER_TRANSFORMATION",
+                    "GOLD_DIMENSIONS"
+                ],
+                "sequence": 4,
+                "target_schema": "commercelake.gold"
+            },
+            "SILVER_TRANSFORMATION": {
+                "dependencies": [
+                    "BRONZE_INGESTION"
+                ],
+                "sequence": 2,
+                "target_schema": "commercelake.silver"
+            }
+        },
+        "status_transitions": {
+            "COMPLETED": [],
+            "FAILED": [
+                "RUNNING"
+            ],
+            "PENDING": [
+                "RUNNING"
+            ],
+            "RUNNING": [
+                "COMPLETED",
+                "FAILED"
+            ]
+        },
+        "statuses": [
+            "PENDING",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED"
+        ],
+        "table_name": "commercelake.monitoring.pipeline_checkpoints",
+        "uncertain_write_reconciliation_required": true
+    },
+    "checkpoint_records": [
+        {
+            "attempt_number": 1,
+            "batch_id": "TEST-BATCH-013c2c99505f",
+            "checkpoint_id": "6fc5088780f68fd0c086798fe4343a7605bea54544bd0d02ccdf4442be07eea0",
+            "checkpoint_status": "COMPLETED",
+            "completed_at": "2026-12-07 12:44:25.739258",
+            "created_at": "2026-12-07 12:43:50.417889",
+            "duration_seconds": 13.153152,
+            "error_message": null,
+            "input_fingerprint": "dbd8f44061357653a383ecddd90a33662b4ad0e12bd8ff6fb1ca317e0e3f1364",
+            "input_records": 10,
+            "inserted_records": 10,
+            "is_test_run": true,
+            "output_records": 10,
+            "pipeline_name": "CommerceLake_Checkpoint_Test",
+            "pipeline_run_id": "85117195-1172-4868-9f5a-6a7b96c033ee",
+            "result_fingerprint": "8bcc805cb190f7b89294c96274180104c8772d544a9997a387ffee5d52bbbc97",
+            "stage_name": "BRONZE_INGESTION",
+            "stage_sequence": 1,
+            "started_at": "2026-12-07 12:44:12.586106",
+            "target_state_json": "{\"commercelake.bronze._checkpoint_test_bronze_ingestion_013c2c99505f\": {\"delta_version\": 1, \"records\": 10, \"table_id\": \"638ae47a-8fd7-4e0e-a149-64941fa51ed3\"}}",
+            "updated_at": "2026-12-07 12:44:25.739258",
+            "updated_records": 0,
+            "write_uncertain": false
+        },
+        {
+            "attempt_number": 1,
+            "batch_id": "TEST-BATCH-013c2c99505f",
+            "checkpoint_id": "904ec1705c1f2d3b984851f9dbca6fedcaa613946d315821cedc4f49140f5915",
+            "checkpoint_status": "COMPLETED",
+            "completed_at": "2026-12-07 12:44:46.511404",
+            "created_at": "2026-12-07 12:43:54.960964",
+            "duration_seconds": 12.889505,
+            "error_message": null,
+            "input_fingerprint": "e362b9aa399b5af9b81beb78c3a31f139e991b60530b6584809b4d78713ac28d",
+            "input_records": 10,
+            "inserted_records": 10,
+            "is_test_run": true,
+            "output_records": 10,
+            "pipeline_name": "CommerceLake_Checkpoint_Test",
+            "pipeline_run_id": "85117195-1172-4868-9f5a-6a7b96c033ee",
+            "result_fingerprint": "885216a008371e3f68f9ede23c8130066ea83210b3099ab2b62b435482dfab0b",
+            "stage_name": "SILVER_TRANSFORMATION",
+            "stage_sequence": 2,
+            "started_at": "2026-12-07 12:44:33.621899",
+            "target_state_json": "{\"commercelake.silver._checkpoint_test_silver_transformation_013c2c99505f\": {\"delta_version\": 1, \"records\": 10, \"table_id\": \"2da08999-216d-4723-9bc5-4554ef4abde3\"}}",
+            "updated_at": "2026-12-07 12:44:46.511404",
+            "updated_records": 0,
+            "write_uncertain": false
+        },
+        {
+            "attempt_number": 2,
+            "batch_id": "TEST-BATCH-013c2c99505f",
+            "checkpoint_id": "d0eb4836cfad886fcd3bbd3b4809aefc4bd4197fcafda66723330b9be9403e37",
+            "checkpoint_status": "COMPLETED",
+            "completed_at": "2026-12-07 12:45:28.859385",
+            "created_at": "2026-12-07 12:43:59.177421",
+            "duration_seconds": 11.868114,
+            "error_message": null,
+            "input_fingerprint": "ad765e076f4003af73a09b4d25946136b039aa3e39c20bd034f42805e81941dd",
+            "input_records": 10,
+            "inserted_records": 10,
+            "is_test_run": true,
+            "output_records": 10,
+            "pipeline_name": "CommerceLake_Checkpoint_Test",
+            "pipeline_run_id": "3c1895f8-a74c-4f69-949b-bd7d96b941e8",
+            "result_fingerprint": "7404ff05cfa3563a7e42c27af58b962c57f0ee680704e8953be46486554e47c0",
+            "stage_name": "GOLD_DIMENSIONS",
+            "stage_sequence": 3,
+            "started_at": "2026-12-07 12:45:16.991271",
+            "target_state_json": "{\"commercelake.gold._checkpoint_test_gold_dimensions_013c2c99505f\": {\"delta_version\": 1, \"records\": 10, \"table_id\": \"dc2fc9ca-9ffd-40ec-9b45-8bdb63f001e9\"}}",
+            "updated_at": "2026-12-07 12:45:28.859385",
+            "updated_records": 0,
+            "write_uncertain": false
+        },
+        {
+            "attempt_number": 1,
+            "batch_id": "TEST-BATCH-013c2c99505f",
+            "checkpoint_id": "545ccd1903f44a774122a22fff4bb1064c573b08ca9fe45d7caa0aa5f39ea1cc",
+            "checkpoint_status": "COMPLETED",
+            "completed_at": "2026-12-07 12:45:52.364741",
+            "created_at": "2026-12-07 12:44:03.270301",
+            "duration_seconds": 13.54079,
+            "error_message": null,
+            "input_fingerprint": "fa02207600e70c9f65bf6d314d11c471d46cce159b12850147f9dfa51856e1c8",
+            "input_records": 10,
+            "inserted_records": 10,
+            "is_test_run": true,
+            "output_records": 10,
+            "pipeline_name": "CommerceLake_Checkpoint_Test",
+            "pipeline_run_id": "3c1895f8-a74c-4f69-949b-bd7d96b941e8",
+            "result_fingerprint": "dfcee00f9013b15ecb9376e8452dbcce2922165a499547ecf0eced758b048026",
+            "stage_name": "GOLD_FACTS",
+            "stage_sequence": 4,
+            "started_at": "2026-12-07 12:45:38.823951",
+            "target_state_json": "{\"commercelake.gold._checkpoint_test_gold_facts_013c2c99505f\": {\"delta_version\": 1, \"records\": 10, \"table_id\": \"9a4c0f9f-371b-4682-956f-0d78d9e3d19e\"}}",
+            "updated_at": "2026-12-07 12:45:52.364741",
+            "updated_records": 0,
+            "write_uncertain": false
+        },
+        {
+            "attempt_number": 1,
+            "batch_id": "TEST-BATCH-013c2c99505f",
+            "checkpoint_id": "cc5201d613b2de33dd72961857d4a5586ece40216533dfcb3b7552c473626613",
+            "checkpoint_status": "COMPLETED",
+            "completed_at": "2026-12-07 12:46:12.715923",
+            "created_at": "2026-12-07 12:44:07.600729",
+            "duration_seconds": 12.371909,
+            "error_message": null,
+            "input_fingerprint": "fc9ec4a60615ddb09ae239e13692e983f621c660ea403a4f1b38df51126361e9",
+            "input_records": 10,
+            "inserted_records": 10,
+            "is_test_run": true,
+            "output_records": 10,
+            "pipeline_name": "CommerceLake_Checkpoint_Test",
+            "pipeline_run_id": "3c1895f8-a74c-4f69-949b-bd7d96b941e8",
+            "result_fingerprint": "eb02ddb0dd36ba8d70abcb0a4d4803593c0edc7ea918e3086ebe82bf83731b2f",
+            "stage_name": "GOLD_ANALYTICS",
+            "stage_sequence": 5,
+            "started_at": "2026-12-07 12:46:00.344014",
+            "target_state_json": "{\"commercelake.gold._checkpoint_test_gold_analytics_013c2c99505f\": {\"delta_version\": 1, \"records\": 10, \"table_id\": \"723ef73c-ecf3-40d6-8ae0-c34d2866ad1d\"}}",
+            "updated_at": "2026-12-07 12:46:12.715923",
+            "updated_records": 0,
+            "write_uncertain": false
+        },
+        {
+            "attempt_number": 1,
+            "batch_id": "TEST-BATCH-013c2c99505f-UNCERTAIN",
+            "checkpoint_id": "2feb0bf50873e2d6b3693a5abfec5486f71fca6bac3d60c8c62e4f4fff19e7d2",
+            "checkpoint_status": "FAILED",
+            "completed_at": "2026-12-07 12:47:09.774138",
+            "created_at": "2026-12-07 12:47:00.410025",
+            "duration_seconds": 5.189349,
+            "error_message": "Simulated uncertain target write",
+            "input_fingerprint": "35fd2538f3fbf01aa243bf57cc14cc554ed513fd94154c99435a4bde0ec2aca5",
+            "input_records": null,
+            "inserted_records": null,
+            "is_test_run": true,
+            "output_records": null,
+            "pipeline_name": "CommerceLake_Checkpoint_Test",
+            "pipeline_run_id": "85117195-1172-4868-9f5a-6a7b96c033ee",
+            "result_fingerprint": null,
+            "stage_name": "BRONZE_INGESTION",
+            "stage_sequence": 1,
+            "started_at": "2026-12-07 12:47:04.584789",
+            "target_state_json": null,
+            "updated_at": "2026-12-07 12:47:09.774138",
+            "updated_records": null,
+            "write_uncertain": true
+        }
+    ],
+    "checkpoint_table_baseline": {
+        "action": "CREATED",
+        "columns": 23,
+        "delta_version": 0,
+        "format": "delta",
+        "records": 0,
+        "schema_json": {
+            "fields": [
+                {
+                    "metadata": {},
+                    "name": "checkpoint_id",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "pipeline_name",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "batch_id",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "stage_name",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "stage_sequence",
+                    "nullable": true,
+                    "type": "integer"
+                },
+                {
+                    "metadata": {},
+                    "name": "pipeline_run_id",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "input_fingerprint",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "checkpoint_status",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "attempt_number",
+                    "nullable": true,
+                    "type": "integer"
+                },
+                {
+                    "metadata": {},
+                    "name": "is_test_run",
+                    "nullable": true,
+                    "type": "boolean"
+                },
+                {
+                    "metadata": {},
+                    "name": "started_at",
+                    "nullable": true,
+                    "type": "timestamp"
+                },
+                {
+                    "metadata": {},
+                    "name": "completed_at",
+                    "nullable": true,
+                    "type": "timestamp"
+                },
+                {
+                    "metadata": {},
+                    "name": "duration_seconds",
+                    "nullable": true,
+                    "type": "double"
+                },
+                {
+                    "metadata": {},
+                    "name": "input_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "output_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "inserted_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "updated_records",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "target_state_json",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "result_fingerprint",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "write_uncertain",
+                    "nullable": true,
+                    "type": "boolean"
+                },
+                {
+                    "metadata": {},
+                    "name": "error_message",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "created_at",
+                    "nullable": true,
+                    "type": "timestamp"
+                },
+                {
+                    "metadata": {},
+                    "name": "updated_at",
+                    "nullable": true,
+                    "type": "timestamp"
+                }
+            ],
+            "type": "struct"
+        },
+        "table_id": "d856b3f9-99ad-4000-b2f3-ea224994103b",
+        "table_name": "commercelake.monitoring.pipeline_checkpoints"
+    },
+    "cleanup": {
+        "permanent_monitoring_verification": {
+            "error_log": true,
+            "ingestion_log": true,
+            "pipeline_checkpoints": true,
+            "pipeline_runs": true
+        },
+        "removed_table_count": 6,
+        "removed_tables": [
+            "commercelake.bronze._checkpoint_test_bronze_ingestion_013c2c99505f",
+            "commercelake.silver._checkpoint_test_silver_transformation_013c2c99505f",
+            "commercelake.gold._checkpoint_test_gold_dimensions_013c2c99505f",
+            "commercelake.gold._checkpoint_test_gold_facts_013c2c99505f",
+            "commercelake.gold._checkpoint_test_gold_analytics_013c2c99505f",
+            "commercelake.monitoring._checkpoint_test_013c2c99505f"
+        ],
+        "status": "COMPLETED"
+    },
+    "completed_at": "2026-12-07T12:48:58.080990+00:00",
+    "contract_sha256": "98c1cbcfd7f03e15a174d1bb984966e98f6a4bdbb833c61eeeb7fa902b0b6eef",
+    "execution_results": {
+        "direct_writer_replay": {
+            "input_records": 10,
+            "inserted_records": 0,
+            "output_records": 10,
+            "updated_records": 0
+        },
+        "first_attempt": [
+            {
+                "action": "COMPLETED",
+                "attempt_number": 1,
+                "inserted_records": 10,
+                "stage": "BRONZE_INGESTION"
+            },
+            {
+                "action": "COMPLETED",
+                "attempt_number": 1,
+                "inserted_records": 10,
+                "stage": "SILVER_TRANSFORMATION"
+            },
+            {
+                "action": "FAILED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "GOLD_DIMENSIONS"
+            }
+        ],
+        "recovery_attempt": [
+            {
+                "action": "SKIPPED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "BRONZE_INGESTION"
+            },
+            {
+                "action": "SKIPPED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "SILVER_TRANSFORMATION"
+            },
+            {
+                "action": "RETRIED",
+                "attempt_number": 2,
+                "inserted_records": 10,
+                "stage": "GOLD_DIMENSIONS"
+            },
+            {
+                "action": "COMPLETED",
+                "attempt_number": 1,
+                "inserted_records": 10,
+                "stage": "GOLD_FACTS"
+            },
+            {
+                "action": "COMPLETED",
+                "attempt_number": 1,
+                "inserted_records": 10,
+                "stage": "GOLD_ANALYTICS"
+            }
+        ],
+        "replay_attempt": [
+            {
+                "action": "SKIPPED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "BRONZE_INGESTION"
+            },
+            {
+                "action": "SKIPPED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "SILVER_TRANSFORMATION"
+            },
+            {
+                "action": "SKIPPED",
+                "attempt_number": 2,
+                "inserted_records": 0,
+                "stage": "GOLD_DIMENSIONS"
+            },
+            {
+                "action": "SKIPPED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "GOLD_FACTS"
+            },
+            {
+                "action": "SKIPPED",
+                "attempt_number": 1,
+                "inserted_records": 0,
+                "stage": "GOLD_ANALYTICS"
+            }
+        ]
+    },
+    "final_test_target_state": {
+        "commercelake.bronze._checkpoint_test_bronze_ingestion_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "638ae47a-8fd7-4e0e-a149-64941fa51ed3"
+        },
+        "commercelake.gold._checkpoint_test_gold_analytics_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "723ef73c-ecf3-40d6-8ae0-c34d2866ad1d"
+        },
+        "commercelake.gold._checkpoint_test_gold_dimensions_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "dc2fc9ca-9ffd-40ec-9b45-8bdb63f001e9"
+        },
+        "commercelake.gold._checkpoint_test_gold_facts_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "9a4c0f9f-371b-4682-956f-0d78d9e3d19e"
+        },
+        "commercelake.monitoring._checkpoint_test_013c2c99505f": {
+            "delta_version": 20,
+            "records": 6,
+            "table_id": "5f326a2f-b300-477e-b62e-7d80a85e7dd9"
+        },
+        "commercelake.silver._checkpoint_test_silver_transformation_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "2da08999-216d-4723-9bc5-4554ef4abde3"
+        }
+    },
+    "framework_version": "1.0.0",
+    "limitations": [
+        "Validation uses isolated synthetic Delta targets.",
+        "Existing production transformations are not yet connected to the checkpoint executor.",
+        "The simulated failure occurs before a target write.",
+        "Uncertain writes are blocked rather than automatically reconciled.",
+        "Actual process crashes have not been tested.",
+        "Concurrent writers and distributed locking are not supported.",
+        "Target verification uses Delta identity, version and record count.",
+        "Subsequent Delta maintenance can conservatively invalidate completed checkpoint verification.",
+        "Checkpoint and target writes are separate Delta transactions.",
+        "Exactly-once production execution is not guaranteed."
+    ],
+    "project": "CommerceLake",
+    "protected_monitoring_baselines": {
+        "error_log": {
+            "columns": [
+                "error_id",
+                "pipeline_run_id",
+                "ingestion_log_id",
+                "is_backfilled",
+                "entity",
+                "batch_id",
+                "source_file_path",
+                "target_table",
+                "error_timestamp",
+                "error_stage",
+                "error_type",
+                "error_message",
+                "severity",
+                "is_retryable",
+                "created_at"
+            ],
+            "delta_version": 18,
+            "format": "delta",
+            "records": 1,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "error_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "ingestion_log_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_backfilled",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "entity",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "source_file_path",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "target_table",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "error_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "error_stage",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "error_type",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "error_message",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "severity",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_retryable",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "table_id": "0ab39d24-9013-4238-9720-fb191fecba3f",
+            "table_name": "commercelake.monitoring.error_log"
+        },
+        "ingestion_log": {
+            "columns": [
+                "ingestion_log_id",
+                "pipeline_run_id",
+                "entity",
+                "batch_id",
+                "is_backfilled",
+                "source_file_path",
+                "file_format",
+                "file_size_bytes",
+                "target_table",
+                "execution_sequence",
+                "attempt_number",
+                "start_timestamp",
+                "end_timestamp",
+                "duration_seconds",
+                "source_records",
+                "inserted_records",
+                "delta_version",
+                "write_uncertain",
+                "file_status",
+                "skip_stage",
+                "message",
+                "created_at",
+                "updated_at"
+            ],
+            "delta_version": 119,
+            "format": "delta",
+            "records": 68,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "ingestion_log_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "entity",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_backfilled",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "source_file_path",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "file_format",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "file_size_bytes",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "target_table",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "execution_sequence",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "attempt_number",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "start_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "end_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "duration_seconds",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "source_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "inserted_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delta_version",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "write_uncertain",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "file_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "skip_stage",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "message",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "table_id": "ef0b9284-3428-4894-aaa7-a79cba30e352",
+            "table_name": "commercelake.monitoring.ingestion_log"
+        },
+        "pipeline_checkpoints": {
+            "action": "CREATED",
+            "columns": 23,
+            "delta_version": 0,
+            "format": "delta",
+            "records": 0,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "checkpoint_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pipeline_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stage_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stage_sequence",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "input_fingerprint",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "checkpoint_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "attempt_number",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_test_run",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "started_at",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "completed_at",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "duration_seconds",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "input_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "output_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "inserted_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "target_state_json",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "result_fingerprint",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "write_uncertain",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "error_message",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "table_id": "d856b3f9-99ad-4000-b2f3-ea224994103b",
+            "table_name": "commercelake.monitoring.pipeline_checkpoints"
+        },
+        "pipeline_runs": {
+            "columns": [
+                "pipeline_run_id",
+                "pipeline_name",
+                "execution_type",
+                "environment",
+                "is_test_run",
+                "is_backfilled",
+                "start_timestamp",
+                "end_timestamp",
+                "duration_seconds",
+                "discovered_files",
+                "planned_files",
+                "processed_files",
+                "successful_files",
+                "planning_skipped_files",
+                "runtime_skipped_files",
+                "failed_files",
+                "unprocessed_files",
+                "uncertain_write_files",
+                "total_source_records",
+                "total_inserted_records",
+                "pipeline_status",
+                "error_message",
+                "created_at",
+                "updated_at"
+            ],
+            "delta_version": 52,
+            "format": "delta",
+            "records": 7,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pipeline_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "execution_type",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "environment",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_test_run",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_backfilled",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "start_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "end_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "duration_seconds",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discovered_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "planned_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "processed_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "successful_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "planning_skipped_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "runtime_skipped_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "failed_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unprocessed_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "uncertain_write_files",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_source_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_inserted_records",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pipeline_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "error_message",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    }
+                ],
+                "type": "struct"
+            },
+            "table_id": "79ebe244-c2a8-4a24-89d2-ec6fb432cadd",
+            "table_name": "commercelake.monitoring.pipeline_runs"
+        }
+    },
+    "roadmap_step": 17,
+    "stage_record_counts": {
+        "BRONZE_INGESTION": 10,
+        "GOLD_ANALYTICS": 10,
+        "GOLD_DIMENSIONS": 10,
+        "GOLD_FACTS": 10,
+        "SILVER_TRANSFORMATION": 10
+    },
+    "step_name": "Checkpointing and Idempotent Reruns",
+    "summary": {
+        "checkpoint_columns": 23,
+        "completed_checkpoints": 5,
+        "duplicate_checkpoint_identities": 0,
+        "isolated_test_tables_removed": 6,
+        "passed_checks": 28,
+        "permanent_checkpoint_records": 0,
+        "permanent_checkpoint_writes": 0,
+        "permanent_monitoring_tables_preserved": 4,
+        "pipeline_stages": 5,
+        "production_execution_enabled": false,
+        "recovery_skipped_stages": 2,
+        "replay_delta_state_preserved": true,
+        "replay_inserted_records": 0,
+        "replay_skipped_stages": 5,
+        "successfully_retried_stages": 1,
+        "synthetic_target_records": 50,
+        "total_checkpoint_records": 6,
+        "uncertain_checkpoints": 1,
+        "validation_checks": 28,
+        "validation_duration_seconds": 231.9994
+    },
+    "target_state_after_replay": {
+        "commercelake.bronze._checkpoint_test_bronze_ingestion_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "638ae47a-8fd7-4e0e-a149-64941fa51ed3"
+        },
+        "commercelake.gold._checkpoint_test_gold_analytics_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "723ef73c-ecf3-40d6-8ae0-c34d2866ad1d"
+        },
+        "commercelake.gold._checkpoint_test_gold_dimensions_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "dc2fc9ca-9ffd-40ec-9b45-8bdb63f001e9"
+        },
+        "commercelake.gold._checkpoint_test_gold_facts_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "9a4c0f9f-371b-4682-956f-0d78d9e3d19e"
+        },
+        "commercelake.monitoring._checkpoint_test_013c2c99505f": {
+            "delta_version": 17,
+            "records": 5,
+            "table_id": "5f326a2f-b300-477e-b62e-7d80a85e7dd9"
+        },
+        "commercelake.silver._checkpoint_test_silver_transformation_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "2da08999-216d-4723-9bc5-4554ef4abde3"
+        }
+    },
+    "target_state_before_replay": {
+        "commercelake.bronze._checkpoint_test_bronze_ingestion_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "638ae47a-8fd7-4e0e-a149-64941fa51ed3"
+        },
+        "commercelake.gold._checkpoint_test_gold_analytics_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "723ef73c-ecf3-40d6-8ae0-c34d2866ad1d"
+        },
+        "commercelake.gold._checkpoint_test_gold_dimensions_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "dc2fc9ca-9ffd-40ec-9b45-8bdb63f001e9"
+        },
+        "commercelake.gold._checkpoint_test_gold_facts_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "9a4c0f9f-371b-4682-956f-0d78d9e3d19e"
+        },
+        "commercelake.monitoring._checkpoint_test_013c2c99505f": {
+            "delta_version": 17,
+            "records": 5,
+            "table_id": "5f326a2f-b300-477e-b62e-7d80a85e7dd9"
+        },
+        "commercelake.silver._checkpoint_test_silver_transformation_013c2c99505f": {
+            "delta_version": 1,
+            "records": 10,
+            "table_id": "2da08999-216d-4723-9bc5-4554ef4abde3"
+        }
+    },
+    "test_run_id": "013c2c99505f",
+    "validation_results": {
+        "All five stages completed after recovery": true,
+        "BRONZE_INGESTION record reconciliation": true,
+        "Changed input under same batch identity blocked": true,
+        "Direct stage writer replay inserted zero records": true,
+        "Direct writer replay preserved Delta version": true,
+        "Failed Gold dimension stage retried": true,
+        "Failed stage attempt number incremented": true,
+        "Failed stage eligible for safe retry": true,
+        "First attempt completed Bronze and Silver": true,
+        "Five initial checkpoint records": true,
+        "GOLD_ANALYTICS record reconciliation": true,
+        "GOLD_DIMENSIONS record reconciliation": true,
+        "GOLD_FACTS record reconciliation": true,
+        "Incomplete upstream dependency blocks Gold facts": true,
+        "Interrupted RUNNING checkpoint blocks replay": true,
+        "Invalid completed target evidence blocks skipping": true,
+        "No duplicate checkpoint identities": true,
+        "Permanent error_log preserved": true,
+        "Permanent ingestion_log preserved": true,
+        "Permanent pipeline_checkpoints preserved": true,
+        "Permanent pipeline_runs preserved": true,
+        "Recovery skipped two completed stages": true,
+        "Replay preserved all six Delta table versions": true,
+        "Replay produced zero inserted records": true,
+        "Replay skipped all five stages": true,
+        "SILVER_TRANSFORMATION record reconciliation": true,
+        "Uncertain FAILED checkpoint requires reconciliation": true,
+        "Unsafe retry of uncertain checkpoint blocked": true
+    }
+}
