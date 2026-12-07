@@ -1,639 +1,767 @@
-# CommerceLake — Cloud Data Lakehouse Platform
+# CommerceLake
 
-A production-oriented data engineering portfolio project implementing Medallion Architecture using Databricks, PySpark and Delta Lake.
+### Cloud Data Lakehouse with Medallion Architecture
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=white)
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?logo=databricks&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta%20Lake-003366)
+![SQL](https://img.shields.io/badge/SQL-336791)
+![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-Governance-green)
+![Testing](https://img.shields.io/badge/Validation-Passed-brightgreen)
 
-CommerceLake processes synthetic e-commerce data through Bronze, Silver and Gold layers to deliver reliable, validated and analytics-ready datasets.
+## Overview
+
+CommerceLake is an end-to-end cloud data engineering
+portfolio project implementing Medallion Architecture
+using Databricks, Apache Spark, PySpark, Delta Lake,
+Python, SQL and Unity Catalog.
+
+The platform transforms synthetic e-commerce data into
+structured, validated and analytics-ready datasets
+through Bronze, Silver and Gold layers.
+
+Beyond basic ETL, CommerceLake demonstrates incremental
+processing, deterministic deduplication, data quality
+frameworks, dimensional modeling, SCD Type 2,
+checkpoint-based recovery, schema evolution,
+late-arriving data handling, orchestration,
+Delta optimization and automated validation.
+
+The project emphasizes data reliability, reproducibility,
+historical consistency and operational observability.
+
+---
+
+## Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Source business entities | 5 |
+| Managed Delta tables | 30 |
+| Bronze records | 25,484 |
+| Silver records | 25,484 |
+| Gold records | 28,894 |
+| Records across medallion layers | 79,862 |
+| Registered data quality rules | 198 |
+| Quality evaluations | 1,136,037 |
+| Dimension tables | 5 |
+| Fact tables | 3 |
+| Analytics datasets | 5 |
+| Registered business KPIs | 21 |
+| Declared lineage relationships | 43 |
+| Automated project and integration checks | 194/194 passed |
+| Incremental validation checks | 27/27 passed |
+| Additional incremental replay transactions | 0 |
+
+Record totals across layers represent physical
+record populations, not unique business records.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+
+    A["Synthetic E-commerce Data"]
+    B["Unity Catalog Landing Volume"]
+
+    A --> B
+
+    B --> C["BRONZE<br/>Raw Delta Tables<br/>25,484 Records"]
+
+    C --> D["SILVER<br/>Cleaned and Deduplicated Data<br/>25,484 Records"]
+
+    D --> E["GOLD<br/>Dimensions, Facts and KPIs<br/>28,894 Records"]
+
+    E --> F["Business Analytics"]
+
+    D -.-> G["Quality and Quarantine Framework"]
+
+    H["Databricks Jobs"] -.-> C
+    H -.-> D
+    H -.-> E
+
+    I["Checkpointing and Recovery"] -.-> H
+
+    J["Monitoring, Testing and Lineage"] -.-> C
+    J -.-> D
+    J -.-> E
+
+    classDef bronze fill:#F5DEB3,stroke:#A16207,color:#422006
+    classDef silver fill:#E2E8F0,stroke:#64748B,color:#0F172A
+    classDef gold fill:#FEF3C7,stroke:#D97706,color:#451A03
+    classDef source fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef ops fill:#DCFCE7,stroke:#16A34A,color:#052E16
+    classDef reject fill:#FEE2E2,stroke:#DC2626,color:#450A0A
+
+    class A,B source
+    class C bronze
+    class D silver
+    class E,F gold
+    class G reject
+    class H,I,J ops
+```
+
+Detailed architecture, dimensional model and orchestration
+diagrams are available in the
+[Architecture Documentation](docs/architecture/system_architecture.md).
+
+Dashed connections represent operational capabilities
+or designed integrations that were independently validated
+rather than fully activated in one production pipeline.
+
+---
 
 ## Technology Stack
 
-- Python
-- PySpark
-- Delta Lake
-- Databricks Free Edition
-- Unity Catalog
-- Databricks Lakeflow Jobs
-- SQL
-- Faker
-- Pytest
-- Git and GitHub
-
-## Planned Engineering Features
-
-- Medallion Architecture
-- Multi-format data ingestion (CSV, JSON, Parquet)
-- Incremental batch processing
-- Delta MERGE operations
-- Schema enforcement and evolution
-- Data quality and quarantine framework
-- Idempotent pipeline execution
-- Slowly Changing Dimensions (SCD Type 2)
-- Dimensional data modeling
-- Pipeline monitoring and audit logging
-- Automated testing and performance benchmarking
-
-## Architecture
-
-Source Systems → Landing Zone → Bronze → Silver → Gold → Analytics
-
-## Project Status
-
-Under development — following a structured 24-step implementation roadmap.
-
-
-## Ingestion Audit Logging and Operational Monitoring
-
-CommerceLake implements a production-oriented ingestion audit
-framework using Apache Spark, Delta Lake and Databricks Unity Catalog.
-
-### Key Capabilities
-
-- Pipeline-level and file-level execution tracking
-- Structured exception logging with sensitive information redaction
-- Deterministic SHA256 audit identifiers
-- File-level idempotency and duplicate ingestion prevention
-- Delta MERGE-based audit persistence
-- Delta transaction history and commit verification
-- Historical execution audit backfilling
-- Schema compatibility validation and failure isolation
-- Operational reconciliation and machine-readable reporting
-
-### Monitoring Infrastructure
-
-| Delta Table | Purpose |
+| Technology | Purpose |
 |---|---|
-| monitoring.pipeline_runs | Pipeline lifecycle and execution metrics |
-| monitoring.ingestion_log | File-level ingestion tracking |
-| monitoring.error_log | Structured exception logging |
+| Python | Data generation and pipeline development |
+| Apache Spark | Distributed data processing |
+| PySpark | Data transformations and validation |
+| Delta Lake | ACID storage, MERGE and version history |
+| Databricks Free Edition | Cloud lakehouse environment |
+| Unity Catalog | Data organization and governance |
+| Unity Catalog Volumes | Source file storage |
+| SQL | Analytical queries and Delta operations |
+| Databricks Jobs | Task orchestration and retries |
+| Pytest | Automated project contract checks |
+| Git and GitHub | Version control and documentation |
+| Mermaid | Architecture and data model diagrams |
 
-The monitoring infrastructure consists of three managed Delta
-tables, 62 columns and 42 CHECK constraints.
-
-### Validated Operational Metrics
-
-| Metric | Result |
-|---|---:|
-| Bronze records | 25,484 |
-| Source entities | 5 |
-| Active source files | 11 |
-| Pipeline executions | 7 |
-| Successful executions | 4 |
-| No-new-files executions | 2 |
-| Controlled failed executions | 1 |
-| File audit records | 68 |
-| Successful file ingestions | 11 |
-| Duplicate ingestion skip events | 56 |
-| Structured error records | 1 |
-| Total monitoring records | 76 |
-| Record-count audit coverage | 100% |
-| Pending source files | 0 |
-| Unresolved uncertain writes | 0 |
-| Failed reconciliation checks | 0 |
-
-Metrics include historical backfills and controlled test executions.
-
-### Validated Execution Scenarios
-
-| Scenario | Result |
-|---|---|
-| Historical audit backfill | PASS |
-| Incremental audit backfill | PASS |
-| Audit persistence idempotency | PASS |
-| No-new-files execution | PASS |
-| Controlled incremental ingestion | PASS |
-| Schema failure detection | PASS |
-| Structured error persistence | PASS |
-| Bronze record reconciliation | PASS |
-
-### Reusable Python Utilities
-
-- `src/utils/audit_logger.py`
-- `src/ingestion/ingestion_utils.py`
-
-The extracted modules preserve 116 original utility functions
-and provide two explicit runtime configuration functions.
-
-The modules are syntax-validated, with independent runtime
-testing pending. The validated Databricks pipeline currently
-uses reusable utility notebooks through `%run`.
-
-### Monitoring Documentation
-
-- [Ingestion Audit Framework](docs/monitoring/ingestion_audit_logging.md)
-- [Operational Monitoring Report](docs/monitoring/operational_monitoring_report.json)
-- [Monitoring Table DDL](sql/ddl/monitoring_tables.sql)
-
-### Execution Safety and Limitations
-
-The current implementation assumes a single-writer ingestion model.
-Bronze writes and audit writes are separate Delta transactions.
-
-Historical notebooks contain persistent write operations and
-must not be executed indiscriminately using Run All.
-
-Record-count reconciliation does not replace business-level
-data quality validation.
-
-## Implementation Progress
-
-- [x] Step 1 - Business requirements and source datasets
-- [x] Step 2 - Lakehouse architecture design
-- [x] Step 3 - Repository and environment setup
-- [x] Step 4 - Delta Lake and storage configuration
-- [x] Step 5 - Source data generation and ingestion
-- [x] Step 6 - Bronze Delta tables and ingestion metadata
-- [x] Step 7 - Incremental ingestion and file-level idempotency
-- [x] Step 8 - Ingestion audit logging and monitoring
-- [x] Step 9 - Schema definition and enforcement
-- [x] Step 10 - Data cleaning and normalization
-- [x] Step 11 - Deduplication and Delta MERGE
-- [ ] Step 12 - Data quality checks and quarantine
-- [ ] Step 13 - Star schema design
-- [ ] Step 14 - Fact and dimension tables
-- [ ] Step 15 - Slowly Changing Dimensions Type 2
-- [ ] Step 16 - Business KPIs and analytical aggregations
-- [ ] Step 17 - Checkpointing and idempotent reruns
-- [ ] Step 18 - Schema evolution and late-arriving data
-- [ ] Step 19 - Performance optimization and benchmarking
-- [ ] Step 20 - Pipeline orchestration and recovery
-- [ ] Step 21 - Unit and integration testing
-- [ ] Step 22 - Data lineage, logging and monitoring
-- [ ] Step 23 - End-to-end incremental testing
-- [ ] Step 24 - Final documentation and portfolio metrics
+AWS S3 is considered as a conceptual cloud storage
+extension. AWS infrastructure is not deployed in
+the current implementation.
 
 ---
 
-## Step 9 - Silver Schema Definition and Enforcement
+## Source Data
 
-CommerceLake implements a contract-driven schema enforcement
-framework between the Bronze and Silver layers.
+The project uses synthetic e-commerce data generated
+with Python and Faker.
 
-### Schema Enforcement Architecture
-
-```mermaid
-flowchart LR
-    A[Bronze Delta Tables] --> B[Schema Validation]
-    R[Schema Registry] --> B
-    R --> C[Safe Type Conversion]
-    B --> C
-    C --> D[Required Field Validation]
-    D --> E{Record Valid?}
-    E -->|Yes| F[Typed Valid Records]
-    E -->|No| G[Rejected Records]
-    F --> H[Record Reconciliation]
-    G --> H
-    H --> I[Execution Report]
-```
-
-### Implemented Capabilities
-
-- Centralized and versioned schema registry.
-- Explicit Bronze and Silver schema contracts.
-- Strict source schema validation.
-- Safe Boolean, integer, decimal and timestamp conversions.
-- Decimal overflow and precision-loss detection.
-- Context-aware missing-value normalization.
-- Required and optional field validation.
-- Structured record-level error reporting.
-- Valid and rejected record separation.
-- Exact record reconciliation.
-- Original Bronze metadata and record hash preservation.
-- Reusable standalone PySpark transformation modules.
-- SHA256-based schema and artifact integrity verification.
-
-### Schema Contract Statistics
-
-| Metric | Result |
-|---|---:|
-| Registered business entities | 5 |
-| Schema contract version | 1.0.0 |
-| Business columns | 64 |
-| Metadata columns | 25 |
-| Total Silver schema columns | 89 |
-| Required columns | 78 |
-| Optional columns | 11 |
-| Typed conversion columns | 31 |
-| Logical primary keys | 5 |
-| Logical foreign key relationships | 4 |
-
-### Full Bronze Dataset Validation
-
-| Entity | Input Records | Accepted | Rejected |
-|---|---:|---:|---:|
-| Customers | 1,210 | 1,210 | 0 |
-| Products | 250 | 250 | 0 |
-| Orders | 6,000 | 6,000 | 0 |
-| Order Items | 12,024 | 12,024 | 0 |
-| Payments | 6,000 | 6,000 | 0 |
-| Total | 25,484 | 25,484 | 0 |
-
-The schema enforcement engine evaluated 203,394 conversion
-values and normalized 5,684 contextually valid missing
-refund dates without invalid conversions.
-
-All 25,484 Bronze records were preserved during schema
-validation. Financial aggregate reconciliation confirmed
-that monetary values remained unchanged.
-
-### Testing and Validation
-
-| Validation Category | Result |
-|---|---:|
-| Full Bronze enforcement checks | 144/144 |
-| Regression scenarios | 88/88 |
-| Regression execution checks | 996/996 |
-| Standalone conversion checks | 200/200 |
-| Standalone enforcement checks | 189/189 |
-| External runtime checks | 389/389 |
-| Internal runtime reconciliation | 49/49 |
-| Final runtime reconciliation | 13/13 |
-| Schema registry validation | 83/83 |
-| Notebook-to-module AST parity | 47/47 |
-| Artifact integrity checks | 194/194 |
-| Dependency and Git checks | 96/96 |
-| Final readiness checks | 46/46 |
-
-Regression testing included 89 synthetic records,
-40 valid records, 49 rejected records and 64 structured
-validation errors.
-
-Validation categories may contain overlapping checks
-and should not be summed as independent unique tests.
-
-### Reusable Transformation Modules
-
-| Module | Responsibility |
-|---|---|
-| [schema_registry.py](src/transformations/schema_registry.py) | Versioned schema contracts and registry validation |
-| [type_conversions.py](src/transformations/type_conversions.py) | Safe and reusable Spark type conversion expressions |
-| [schema_enforcement.py](src/transformations/schema_enforcement.py) | Unified schema enforcement and record reconciliation |
-
-### Development Environment
-
-Local development:
-
-- Python 3.12.10
-- Java 17
-- PySpark 4.0.1
-- Windows 11
-
-Databricks validation:
-
-- Databricks Free Edition
-- Python 3.12.3
-- Spark 4.2.0
-- PySpark 4.3.0.dev0
-- Delta Lake and Unity Catalog
-
-Install local development dependencies:
-
-```bash
-python -m pip install -r requirements-local.txt
-```
-
-Install the tested local package version snapshot:
-
-```bash
-python -m pip install -r requirements-lock.txt
-```
-
-Do not install local PySpark dependencies over
-Databricks-managed Spark.
-
-### Documentation and Validation Evidence
-
-- [Schema Enforcement Documentation](docs/schema_enforcement/schema_enforcement.md)
-- [Centralized Schema Registry](docs/schema_enforcement/schema_registry.json)
-- [Schema Regression Report](docs/schema_enforcement/schema_regression_report.json)
-- [Standalone Runtime Validation Report](docs/schema_enforcement/runtime_validation_report.json)
-- [Artifact Manifest](docs/schema_enforcement/artifact_manifest.json)
-- [Schema Enforcement Notebook](notebooks/silver/07_silver_schema_enforcement.ipynb)
-- [Runtime Validation Notebook](notebooks/silver/08_schema_runtime_validation.ipynb)
-
-### Implementation Scope and Limitations
-
-Step 9 validates schemas and produces typed valid records,
-rejected records and execution reports.
-
-Physical Silver and quarantine table persistence,
-business-level data quality, deduplication and incremental
-MERGE processing are implemented in subsequent steps.
-
-Standalone runtime validation was completed across local
-and Databricks environments due to Windows Spark worker
-and JVM memory limitations.
-
-The dependency lock file records tested package versions,
-but fresh-environment reproduction has not been independently
-verified.
-
-The current validation demonstrates correctness on the
-tested datasets, not production-scale performance.
-
-
-## Silver Data Cleaning and Normalization
-
-CommerceLake implements a reusable, configuration-driven Silver cleaning layer using PySpark, versioned cleaning rules and schema-enforced DataFrames.
-
-### Key Features
-
-- Versioned cleaning registry covering five entities and 89 column definitions.
-- Eight supported cleaning operations across 23 active cleaning columns.
-- Context-aware phone and postal code normalization.
-- Email, whitespace, currency and categorical standardization.
-- Native Spark transformations without Python row-by-row UDFs.
-- Preservation of primary keys, foreign keys, financial values and ingestion metadata.
-- Idempotent cleaning transformations.
-- Unified pipeline orchestration with entity-level metrics and fail-fast processing.
-- Independent runtime validation of extracted Python modules.
-- Exact decimal financial reconciliation and Bronze snapshot integrity verification.
-
-### Cleaning Architecture
-
-```text
-Bronze Delta Tables
-        |
-        v
-Schema Enforcement
-        |
-        v
-Typed DataFrames
-        |
-        v
-Versioned Cleaning Registry
-        |
-        v
-Reusable PySpark Cleaning Utilities
-        |
-        v
-Unified Cleaning Pipeline
-        |
-        v
-Cleaned Silver DataFrames
-```
-
-### Cleaning Results
-
-| Entity | Source Records | Cleaned Records | Changed Records |
-|---|---:|---:|---:|
-| Customers | 1,210 | 1,210 | 1,009 |
-| Products | 250 | 250 | 0 |
-| Orders | 6,000 | 6,000 | 0 |
-| Order Items | 12,024 | 12,024 | 0 |
-| Payments | 6,000 | 6,000 | 0 |
-| **Total** | **25,484** | **25,484** | **1,009** |
-
-### Data Integrity and Validation
-
-| Metric | Result |
-|---|---:|
-| Record preservation | 100% |
-| Normalized records | 1,009 |
-| Unchanged records | 24,475 |
-| Protected column definitions | 66 |
-| Protected value changes | 0 |
-| New null values | 0 |
-| Numeric totals preserved | 16/16 |
-| Financial reconciliation difference | $0.00 |
-| Bronze tables preserved | 5/5 |
-| Original notebook validation checks | 628/628 |
-| Independent module validation checks | 481/481 |
-| Regression scenarios | 13/13 |
-| Physical database writes | 0 |
-
-The validation inventories include overlapping coverage and are not counts of distinct test scenarios.
-
-### Financial Integrity
-
-The cleaning pipeline preserved $7,097,515.66 in aggregate order item net amounts and corresponding payment order amounts with zero aggregate reconciliation discrepancy.
-
-All financial figures represent synthetic development data.
-
-### Reusable Python Modules
-
-| Module | Responsibility |
-|---|---|
-| `cleaning_registry.py` | Versioned cleaning contracts and rule management |
-| `cleaning_utils.py` | Reusable PySpark normalization expressions |
-| `cleaning_pipeline.py` | Unified execution, metrics and reconciliation |
-
-The cleaning framework contains 25 reusable functions across three Python modules.
-
-### Documentation and Validation Evidence
-
-- [Technical Documentation](docs/data_cleaning/data_cleaning.md)
-- [Cleaning Registry](docs/data_cleaning/cleaning_registry.json)
-- [Cleaning Validation Report](docs/data_cleaning/cleaning_validation_report.json)
-- [Regression Test Report](docs/data_cleaning/cleaning_regression_report.json)
-- [Independent Runtime Validation Report](docs/data_cleaning/cleaning_runtime_validation_report.json)
-- [Artifact Manifest](docs/data_cleaning/artifact_manifest.json)
-- [Silver Cleaning Notebook](notebooks/silver/09_silver_data_cleaning.ipynb)
-- [Independent Runtime Validation Notebook](notebooks/silver/10_cleaning_runtime_validation.ipynb)
-
-### Implementation Scope
-
-The cleaning layer currently produces validated Silver DataFrames without physically writing Silver tables. Deterministic deduplication and incremental Delta MERGE operations are implemented in the subsequent project stage. Business-rule validation and quarantine handling follow in Step 12.
-
----
-
-## Step 11 - Deterministic Deduplication and Delta MERGE
-
-CommerceLake implements a reusable, configuration-driven Silver
-persistence framework using PySpark, Delta Lake and Databricks
-Unity Catalog.
-
-### Implemented Capabilities
-
-- Business-key-based deterministic deduplication.
-- Exact duplicate detection and removal.
-- Version-aware record selection and conflict detection.
-- Persistent Silver Delta tables across five business entities.
-- Configuration-driven incremental Delta MERGE operations.
-- Insert, update, unchanged and stale-record classification.
-- Source and target version-conflict detection.
-- Dry-run MERGE planning before physical execution.
-- Idempotent replay with unnecessary write avoidance.
-- Delta transaction history and commit reconciliation.
-- Post-MERGE maintenance transaction verification.
-- Record-count, referential and financial reconciliation.
-- Reusable Python modules with explicit runtime configuration.
-- Machine-readable operational and validation reports.
-
-### Silver Processing Architecture
-
-    Bronze Delta Tables
-            |
-            v
-    Schema Enforcement
-            |
-            v
-    Data Cleaning
-            |
-            v
-    Deterministic Deduplication
-            |
-            v
-    Configuration-Driven MERGE Planner
-            |
-            +-- Insert / Update --> Delta MERGE
-            |
-            +-- Unchanged / Stale --> Skip Write
-            |
-            +-- Version Conflict --> Conflict Reporting
-            |
-            v
-    Persistent Silver Delta Tables
-            |
-            v
-    Transaction and Data Reconciliation
-            |
-            v
-    Operational and Validation Reports
-
-### Persistent Silver Dataset
-
-| Entity | Silver Records |
+| Entity | Baseline Records |
 |---|---:|
 | Customers | 1,210 |
 | Products | 250 |
 | Orders | 6,000 |
 | Order Items | 12,024 |
 | Payments | 6,000 |
-| **Total** | **25,484** |
+| Total | 25,484 |
 
-All five Silver tables were successfully populated and
-reconciled against the validated source dataset.
+The datasets represent customer profiles, product
+catalogs, purchasing activity, order line items,
+payment transactions and refund information.
 
-### Silver Storage and Execution Metrics
+---
+
+## Medallion Architecture
+
+### Bronze Layer â€” Raw Data
+
+The Bronze layer preserves source records and ingestion
+metadata for traceability and downstream processing.
+
+Key capabilities:
+
+- Source file ingestion
+- Incremental batch processing
+- Delta table persistence
+- Ingestion metadata enrichment
+- Batch and pipeline run identification
+- Ingestion audit logging
+- Duplicate file processing prevention
+
+| Table | Records |
+|---|---:|
+| raw_customers | 1,210 |
+| raw_products | 250 |
+| raw_orders | 6,000 |
+| raw_order_items | 12,024 |
+| raw_payments | 6,000 |
+
+### Silver Layer â€” Refined Data
+
+The Silver layer provides standardized and validated
+business entities.
+
+Key capabilities:
+
+- Explicit schema enforcement
+- Data type conversions
+- String normalization
+- Null and domain validation
+- Deterministic deduplication
+- Business key validation
+- Referential integrity checks
+- Financial consistency checks
+- Delta MERGE-based upserts
+- Stale record and conflict detection
+- Data quality gate and quarantine framework
+
+| Table | Records |
+|---|---:|
+| customers | 1,210 |
+| products | 250 |
+| orders | 6,000 |
+| order_items | 12,024 |
+| payments | 6,000 |
+
+### Gold Layer â€” Business Analytics
+
+The Gold layer implements a dimensional fact
+constellation model with shared dimensions,
+multiple fact grains and business analytics datasets.
+
+#### Dimension Tables
+
+| Table | Records |
+|---|---:|
+| dim_customer | 1,210 |
+| dim_product | 250 |
+| dim_date | 1,110 |
+| dim_channel | 3 |
+| dim_payment_method | 4 |
+
+Customer and product dimensions support Slowly
+Changing Dimension Type 2 historical versioning.
+
+#### Fact Tables
+
+| Table | Grain | Records |
+|---|---|---:|
+| fact_sales | Order item | 12,024 |
+| fact_orders | Order | 6,000 |
+| fact_payments | Payment | 6,000 |
+
+#### Analytics Datasets
+
+| Table | Records |
+|---|---:|
+| agg_daily_sales | 940 |
+| agg_monthly_sales | 37 |
+| agg_customer_performance | 1,066 |
+| agg_product_performance | 246 |
+| agg_payment_performance | 4 |
+
+---
+
+## Data Quality Framework
+
+CommerceLake includes a configurable data quality
+framework covering record-level, dataset-level
+and cross-entity validation.
+
+### Validation Dimensions
+
+- Completeness
+- Validity
+- Uniqueness
+- Consistency
+- Accuracy
+- Referential integrity
+- Timeliness
+
+### Validation Results
 
 | Metric | Result |
 |---|---:|
-| Persistent Silver tables | 5 |
-| Total Silver records | 25,484 |
-| Record preservation | 100% |
-| Active Delta data files | 5 |
-| Active data file storage | 1.43 MiB |
-| Initial physical MERGE operations | 5 |
-| Initial load duration | 475.98 seconds |
-| Initial load throughput | 53.54 records/second |
-| Dry-run planning duration | 15.91 seconds |
-| No-change replay duration | 11.88 seconds |
-| Unchanged replay records | 25,484 |
-| Unchanged replay coverage | 100% |
-| Replay physical MERGE operations | 0 |
-| Additional replay Delta transactions | 0 |
-| Unresolved uncertain writes | 0 |
+| Registered rules | 198 |
+| Diagnostic evaluations | 30,000 |
+| Total rule and diagnostic evaluations | 1,136,037 |
+| Passed evaluations | 1,100,669 |
+| Skipped evaluations | 35,368 |
+| Failed evaluations | 0 |
+| Evaluation errors | 0 |
 
-The observed no-change replay duration was approximately
-97.50% lower than the initial load duration.
+These results represent the baseline shadow
+validation execution. Negative test scenarios
+were evaluated separately.
 
-These measurements represent different execution workloads
-and are not a controlled performance benchmark. Replay
-execution timing excludes separate planning overhead.
+The framework supports quality decisions,
+rejection planning, quarantine records,
+rule violation tracking and reprocessing history.
 
-### Incremental Processing Validation
+Permanent quarantine tables:
 
-A controlled nine-record synthetic customer batch was used
-to validate incremental deduplication and MERGE behavior.
+- quarantine_records
+- quarantine_violations
+- quarantine_reprocessing_history
 
-| Deduplication Metric | Result |
-|---|---:|
-| Input records | 9 |
-| Retained candidates | 5 |
-| Exact duplicates | 1 |
-| Superseded records | 1 |
-| Source version conflicts | 2 |
+Production quality enforcement remains disabled
+pending contract alignment and activation requirements.
 
-| MERGE Action | Result |
-|---|---:|
-| Inserted records | 1 |
-| Updated records | 1 |
-| Stale records skipped | 1 |
-| Unchanged records skipped | 1 |
-| Target version conflicts | 1 |
-| Deleted records | 0 |
+See the [Quality Framework Documentation](docs/quality/README.md).
 
-Incremental physical write testing was performed using an
-isolated test target rather than modifying the main Silver
-dataset.
+---
 
-### Testing and Validation
+## Incremental Processing and Delta MERGE
 
-| Validation Category | Result |
-|---|---:|
-| Incremental MERGE validation | 43/43 |
-| Idempotency validation | 578/578 |
-| Lifecycle and referential validation | 135/135 |
-| Financial reconciliation | 74/74 |
-| Performance and operational validation | 67/67 |
-| Consolidated report validation | 56/56 |
-| Exported module runtime validation | 382/382 |
-| Exported module behavioral regression | 140/140 |
-| Local Python module syntax validation | 6/6 |
-| Local Python module checksum validation | 6/6 |
+Incremental processing distinguishes between:
 
-Validation inventories may contain overlapping coverage
-and must not be interpreted as counts of independent
-unique test scenarios.
-
-### Reusable Python Modules
-
-| Module | Responsibility |
+| Incoming Record Condition | Decision |
 |---|---|
-| [deduplication_utils.py](src/transformations/deduplication_utils.py) | Business-key deduplication and deterministic record selection |
-| [merge_registry.py](src/transformations/merge_registry.py) | Centralized deduplication and MERGE configuration |
-| [merge_utils.py](src/transformations/merge_utils.py) | MERGE planning, execution and transaction reconciliation |
-| [merge_pipeline.py](src/transformations/merge_pipeline.py) | Unified entity-level MERGE orchestration |
-| [silver_table_utils.py](src/transformations/silver_table_utils.py) | Silver table schema and storage utilities |
-| [merge_exceptions.py](src/transformations/merge_exceptions.py) | Structured pipeline exception classes |
+| New business key | INSERT |
+| Newer record version | UPDATE |
+| Identical version and payload | SKIP_UNCHANGED |
+| Older record version | SKIP_STALE |
+| Same version with different payload | BLOCK_CONFLICT |
+| Invalid business record | REJECT |
+| Exact duplicate | DEDUPLICATE |
 
-The exported framework contains:
+A focused incremental customer integration test
+validated these scenarios across Bronze, Silver
+and Gold using isolated Delta tables.
 
-- 6 reusable Python modules.
-- 85 reusable functions.
-- 30 static configuration objects.
-- 6 structured exception classes.
-- 6,715 lines of Python source.
+| Layer | Before | After |
+|---|---:|---:|
+| Bronze customers | 1,210 | 1,218 |
+| Silver customers | 1,210 | 1,211 |
+| Gold customer dimension | 1,210 | 1,212 |
 
-The modules were extracted from the validated notebook,
-with explicit runtime configuration for Spark sessions
-and environment-specific MERGE target registration.
+The test processed eight incoming records,
+inserted one new customer, updated one existing
+customer and preserved the previous Gold dimension
+version.
 
-Physical Delta table identifiers are not hardcoded into
-the reusable static registry.
+All 27 consolidated validation checks passed.
 
-### Documentation and Validation Evidence
+Replaying the identical batch resulted in:
 
-- [Technical Documentation](docs/deduplication_merge/deduplication_merge.md)
-- [Consolidated Silver Report](docs/deduplication_merge/consolidated_silver_report.json)
-- [Incremental MERGE Report](docs/deduplication_merge/incremental_merge_report.json)
-- [Idempotency Validation Report](docs/deduplication_merge/idempotency_validation_report.json)
-- [Performance Validation Report](docs/deduplication_merge/performance_validation_report.json)
-- [Module Export Validation Report](docs/deduplication_merge/module_export_validation_report.json)
-- [Artifact Manifest](docs/deduplication_merge/artifact_manifest.json)
-- [Silver Deduplication and MERGE Notebook](notebooks/silver/11_silver_deduplication_merge.ipynb)
+- Zero additional Bronze inserts
+- Zero additional Silver MERGE executions
+- Zero additional Gold MERGE executions
+- Zero additional Delta transactions
 
-### Implementation Scope and Limitations
+All 30 permanent tables remained unchanged
+throughout the isolated test.
 
-- Physical MERGE execution was validated in the original
-  Databricks notebook.
-- Exported modules passed independent import, configuration,
-  contract and unchanged-record dry-run regression checks.
-- Independent physical MERGE execution using the exported
-  modules remains pending.
-- Full independent deduplication algorithm regression
-  using the exported modules remains pending.
-- The main Silver dataset was preserved during module
-  validation and artifact export.
-- Historical notebooks contain persistent write operations
-  and must not be executed indiscriminately using Run All.
-- Validation was performed on synthetic development data
-  using Databricks Free Edition.
-- Production-scale performance and concurrent-writer
-  behavior have not been independently established.
-- Portfolio export directories must be excluded from
-  source ingestion discovery.
+[Incremental Validation Evidence](evidence/step23/incremental_pipeline_validation_report.json)
 
-Business-level data quality rules and persistent quarantine
-handling are addressed in Step 12.
+---
+
+## Slowly Changing Dimensions â€” SCD Type 2
+
+The customer and product dimension frameworks
+preserve historical changes using:
+
+- Deterministic surrogate keys
+- Tracked attribute hashes
+- Effective start and end timestamps
+- Current version indicators
+- Sequential version numbers
+
+```mermaid
+flowchart LR
+
+    A["Current Dimension Record"]
+    B{"Tracked Attributes Changed?"}
+
+    A --> B
+
+    B -->|No| C["Retain Existing Version"]
+
+    B -->|Yes| D["Expire Previous Version"]
+
+    D --> E["Insert New Current Version"]
+
+    E --> F["Preserve Historical Fact References"]
+```
+
+SCD Type 2 behavior was validated through isolated
+Delta MERGE operations, historical lookups,
+version interval checks and replay tests.
+
+Historical data before the initial dimension
+bootstrap is not available.
+
+---
+
+## Schema Evolution and Late-Arriving Data
+
+The schema evolution framework supports
+explicitly approved nullable column additions.
+
+Incompatible schema changes are blocked,
+including unsupported type changes,
+column removal and nullability changes.
+
+Late-arriving data processing distinguishes
+event time from record version time.
+
+Older record versions are prevented from
+overwriting newer records, while newer valid
+versions remain eligible for processing even
+when the underlying business event occurred earlier.
+
+Schema evolution and late-data MERGE behavior
+were validated using isolated Delta tables.
+
+[Schema Evolution Evidence](evidence/step18/schema_evolution_late_data_report.json)
+
+---
+
+## Pipeline Orchestration and Recovery
+
+An actual five-task Databricks Job was created
+and executed to validate orchestration,
+dependency management, controlled failure
+recovery and checkpoint-based replay.
+
+```mermaid
+flowchart TD
+
+    A["Bronze Ingestion"]
+    B["Silver Transformation"]
+    C["Gold Dimensions"]
+    D["Gold Facts"]
+    E["Gold Analytics"]
+
+    A --> B
+    B --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+The orchestration test demonstrated:
+
+- Five dependent pipeline stages
+- Native Databricks task retries
+- Controlled pre-write failure injection
+- Successful failed-stage retry
+- Checkpoint-based stage completion
+- Replay skipping all completed stages
+- Zero additional replay transactions
+
+The orchestration job used isolated synthetic
+workloads rather than the complete production
+transformation pipeline.
+
+[Orchestration Evidence](evidence/step20/job_orchestration_report.json)
+
+---
+
+## Delta Lake Optimization
+
+An isolated benchmark containing 200,000
+synthetic records was used to evaluate
+Delta Lake file compaction.
+
+### OPTIMIZE Benchmark
+
+| Metric | Before | After |
+|---|---:|---:|
+| Active data files | 32 | 1 |
+| Active storage bytes | 6,385,941 | 3,610,325 |
+| Filtered query median | 457.44 ms | 376.74 ms |
+| Grouped query median | 446.61 ms | 401.83 ms |
+
+### Observed Results
+
+- 96.88% reduction in active file count
+- 43.46% reduction in active storage size
+- 17.64% lower filtered-query median latency
+- 10.03% lower grouped-query median latency
+- Zero record loss or modification
+
+Z-ORDER was also evaluated, but the command
+did not produce a physical rewrite in the
+tested single-file state.
+
+These are environment-specific benchmark
+observations, not guaranteed production
+performance improvements.
+
+[Optimization Evidence](evidence/step19/delta_optimization_report.json)
+
+---
+
+## Testing and Validation
+
+The project combines local automated contract
+checks with Databricks integration validation.
+
+| Test Suite | Passed |
+|---|---:|
+| Local project contract checks | 69/69 |
+| Databricks integration checks | 125/125 |
+| Combined automated checks | 194/194 |
+| Incremental integration checks | 27/27 |
+
+Validation covers:
+
+- Python syntax and project contracts
+- Schema and primary key consistency
+- Referential integrity
+- Bronze-to-Silver reconciliation
+- Silver-to-Gold reconciliation
+- Financial measure consistency
+- SCD Type 2 invariants
+- Selected synthetic behavioral scenarios
+- Delta table state preservation
+- Sequential idempotent replay
+
+Passing checks do not represent exhaustive
+code coverage or production certification.
+
+[Integration Test Evidence](evidence/step21/integration_test_report.json)
+
+---
+
+## Monitoring and Data Lineage
+
+Operational observability is supported through
+audit tables, checkpoint records, health metrics
+and declared data lineage.
+
+### Monitoring Tables
+
+| Table | Purpose |
+|---|---|
+| pipeline_runs | Pipeline execution history |
+| ingestion_log | Source ingestion audit |
+| error_log | Error tracking |
+| pipeline_checkpoints | Stage-level execution state |
+
+The observability implementation includes:
+
+- 43 declared lineage relationships
+- 22 operational health metrics
+- 4 health indicators
+- Pipeline status distributions
+- Upstream and downstream dependency analysis
+- Session-level monitoring views
+
+Lineage is explicitly modeled rather than
+automatically extracted at column level.
+
+[Observability Evidence](evidence/step22/observability_implementation_report.json)
+
+---
+
+## Business Analytics
+
+The Gold layer contains 21 registered business
+KPIs across sales, customer activity,
+product performance and payments.
+
+Selected baseline results from the synthetic data:
+
+| Business Metric | Value |
+|---|---:|
+| Delivered-order net sales | $4,950,698.49 |
+| Delivered-order profit | $1,709,838.96 |
+| Delivered-order profit margin | 34.54% |
+| Delivered-order average value | $1,174.82 |
+| Order delivery rate | 70.23% |
+| Order cancellation rate | 7.02% |
+| Order return rate | 5.27% |
+| Total payment collections | $6,395,496.18 |
+| Total refunds | $371,387.12 |
+| Net payment collections | $6,024,109.06 |
+
+Sales metrics use delivered orders under the
+project's defined business policy.
+
+These figures represent synthetic data,
+not actual company financial performance.
+
+Profit measures exclude operating expenses
+and should not be interpreted as accounting
+net profit.
+
+[Business KPI Evidence](evidence/step16/gold_kpi_implementation_report.json)
+
+---
+
+## Repository Organization
+
+The repository separates transformation logic,
+notebooks, configuration, tests, documentation
+and execution evidence.
+
+```text
+CommerceLake/
+|
+|-- config/
+|
+|-- src/
+|   `-- transformations/
+|
+|-- notebooks/
+|   |-- silver/
+|   |-- gold/
+|   `-- monitoring/
+|
+|-- tests/
+|   `-- unit/
+|
+|-- docs/
+|   |-- architecture/
+|   `-- quality/
+|
+|-- evidence/
+|
+|-- pytest.ini
+`-- README.md
+```
+
+This is a simplified view of the principal
+repository components.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python
+- Git
+- Databricks workspace with Unity Catalog
+- Access to serverless notebook compute
+- Required Python dependencies
+
+### Clone Repository
+
+```bash
+git clone https://github.com/Ritiika16/CommerceLake.git
+cd CommerceLake
+```
+
+### Create Local Python Environment
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the repository dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Run local project contract checks:
+
+```bash
+python -m pytest -q
+```
+
+### Databricks Execution
+
+The project notebooks require a configured
+Databricks environment, Unity Catalog schemas,
+source data and managed Delta tables.
+
+The notebooks document the staged implementation
+and validation sequence.
+
+The repository is not currently packaged as a
+single-command deployment. Some exported
+transformation modules require runtime bindings
+provided by their associated notebooks.
+
+Review notebook prerequisites and execution
+boundaries before running write operations.
+
+---
+
+## Implementation Roadmap
+
+| Phase | Steps | Status |
+|---|---|---|
+| Foundation | 1-4 | Completed |
+| Bronze Layer | 5-8 | Completed |
+| Silver Layer | 9-12 | Completed |
+| Gold Layer | 13-16 | Completed |
+| Production Engineering | 17-20 | Completed |
+| Portfolio Delivery | 21-24 | Completed |
+
+---
+
+## Design Principles
+
+- Preserve raw data for traceability.
+- Enforce explicit schemas and business contracts.
+- Separate ingestion, transformation and analytics.
+- Use deterministic keys and record identities.
+- Prevent stale records from overwriting newer data.
+- Preserve historical dimension versions.
+- Validate financial measures across layers.
+- Avoid unnecessary writes during replay.
+- Maintain operational audit evidence.
+- Isolate destructive and negative test scenarios.
+- Document implementation limitations explicitly.
+
+---
+
+## Current Limitations
+
+CommerceLake is a production-oriented portfolio
+project, not a production-deployed enterprise system.
+
+- All business datasets are synthetic.
+- AWS infrastructure is not deployed.
+- Production quality enforcement remains disabled.
+- Permanent quarantine persistence is not activated.
+- Incremental integration testing covers customers.
+- Full incremental fact and KPI refresh is not established.
+- Orchestration tests use isolated synthetic workloads.
+- Concurrent execution safety is not established.
+- Exactly-once processing is not guaranteed.
+- Some transformation modules require notebook runtime bindings.
+- Performance benchmarks are environment-specific.
+- Monitoring does not include live alert delivery.
+
+These boundaries distinguish implemented and
+validated engineering capabilities from future
+production deployment requirements.
+
+---
+
+## Future Enhancements
+
+- Full incremental processing across all entities
+- Production quality rule activation
+- Automated quarantine persistence and recovery
+- Incremental Gold fact and KPI refresh
+- Cloud object storage integration
+- Deployment automation and CI/CD
+- Concurrent execution and crash-recovery testing
+- Automated operational alerting
+- Business intelligence dashboard integration
+
+---
+
+## Author
+
+**Ritika Maheshwari**
+
+Data Engineering | Backend Development
+
+GitHub: [Ritiika16](https://github.com/Ritiika16)
+
+---
+
+CommerceLake demonstrates the design, implementation
+and validation of a modern cloud lakehouse through
+practical data engineering concepts, with an emphasis
+on correctness, reliability and maintainability.
+
+## Project Documentation
+
+| Document | Description |
+|---|---|
+| [System Architecture](docs/architecture/system_architecture.md) | Architecture, dimensional model and orchestration diagrams |
+| [Technical Engineering Report](docs/technical/engineering_report.md) | Engineering capabilities, metrics and validation evidence |
+| [Data Quality Framework](docs/quality/README.md) | Quality rules, validation and quarantine framework |
+
+---
