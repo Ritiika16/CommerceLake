@@ -1,0 +1,454 @@
+{
+    "aggregation_policies": {
+        "fact_orders": {
+            "additive_measures": [
+                "order_count",
+                "total_items",
+                "total_quantity",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ]
+        },
+        "fact_payments": {
+            "additive_measures": [
+                "paid_amount",
+                "refund_amount",
+                "net_payment_amount"
+            ],
+            "grain_sensitive_measures": [
+                "order_amount"
+            ]
+        },
+        "fact_sales": {
+            "additive_measures": [
+                "quantity",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "non_additive_measures": [
+                "unit_price",
+                "cost_price",
+                "discount_percentage"
+            ]
+        }
+    },
+    "architecture": "FACT_CONSTELLATION",
+    "catalog": "commercelake",
+    "date_dimension_policy": {
+        "calendar_end": "MAX_SOURCE_DATE",
+        "calendar_start": "MIN_SOURCE_DATE",
+        "key_format": "yyyyMMdd",
+        "missing_optional_date": null,
+        "source_date_columns": {
+            "orders": [
+                "order_date"
+            ],
+            "payments": [
+                "payment_date",
+                "refund_date"
+            ]
+        },
+        "timezone": "UTC"
+    },
+    "dimensions": {
+        "dim_channel": {
+            "attributes": [
+                "sales_channel"
+            ],
+            "business_key": "sales_channel",
+            "grain": "One row per sales channel",
+            "scd_type": 1,
+            "source": "orders",
+            "surrogate_key": "channel_key"
+        },
+        "dim_customer": {
+            "attributes": [
+                "first_name",
+                "last_name",
+                "city",
+                "state",
+                "country",
+                "postal_code",
+                "customer_segment",
+                "is_active"
+            ],
+            "business_key": "customer_id",
+            "grain": "One row per customer version",
+            "scd_type": 2,
+            "source": "customers",
+            "surrogate_key": "customer_key",
+            "tracked_attributes": [
+                "city",
+                "state",
+                "country",
+                "postal_code",
+                "customer_segment",
+                "is_active"
+            ]
+        },
+        "dim_date": {
+            "attributes": [
+                "full_date",
+                "day",
+                "day_name",
+                "week_of_year",
+                "month",
+                "month_name",
+                "quarter",
+                "year",
+                "is_weekend"
+            ],
+            "business_key": "full_date",
+            "grain": "One row per calendar date",
+            "scd_type": 0,
+            "source": "generated_calendar",
+            "surrogate_key": "date_key"
+        },
+        "dim_payment_method": {
+            "attributes": [
+                "payment_method"
+            ],
+            "business_key": "payment_method",
+            "grain": "One row per payment method",
+            "scd_type": 1,
+            "source": "payments",
+            "surrogate_key": "payment_method_key"
+        },
+        "dim_product": {
+            "attributes": [
+                "sku",
+                "product_name",
+                "category",
+                "brand",
+                "unit_price",
+                "cost_price",
+                "currency",
+                "is_active"
+            ],
+            "business_key": "product_id",
+            "grain": "One row per product version",
+            "scd_type": 2,
+            "source": "products",
+            "surrogate_key": "product_key",
+            "tracked_attributes": [
+                "category",
+                "brand",
+                "unit_price",
+                "cost_price",
+                "currency",
+                "is_active"
+            ]
+        }
+    },
+    "facts": {
+        "fact_orders": {
+            "attributes": [
+                "order_status",
+                "currency",
+                "shipping_city",
+                "shipping_state",
+                "shipping_country"
+            ],
+            "business_key": "order_id",
+            "expected_records": 6000,
+            "foreign_keys": {
+                "channel_key": "dim_channel",
+                "customer_key": "dim_customer",
+                "order_date_key": "dim_date"
+            },
+            "grain": "One row per order",
+            "measures": [
+                "order_count",
+                "total_items",
+                "total_quantity",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "source": "orders",
+            "supporting_sources": [
+                "order_items"
+            ]
+        },
+        "fact_payments": {
+            "attributes": [
+                "order_id",
+                "payment_status",
+                "currency"
+            ],
+            "business_key": "payment_id",
+            "expected_records": 6000,
+            "foreign_keys": {
+                "channel_key": "dim_channel",
+                "customer_key": "dim_customer",
+                "order_date_key": "dim_date",
+                "payment_date_key": "dim_date",
+                "payment_method_key": "dim_payment_method",
+                "refund_date_key": "dim_date"
+            },
+            "grain": "One row per payment",
+            "measures": [
+                "order_amount",
+                "paid_amount",
+                "refund_amount",
+                "net_payment_amount"
+            ],
+            "source": "payments",
+            "supporting_sources": [
+                "orders"
+            ]
+        },
+        "fact_sales": {
+            "attributes": [
+                "order_id",
+                "order_status",
+                "currency"
+            ],
+            "business_key": "order_item_id",
+            "expected_records": 12024,
+            "foreign_keys": {
+                "channel_key": "dim_channel",
+                "customer_key": "dim_customer",
+                "order_date_key": "dim_date",
+                "product_key": "dim_product"
+            },
+            "grain": "One row per order item",
+            "measures": [
+                "quantity",
+                "unit_price",
+                "cost_price",
+                "discount_percentage",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "source": "order_items",
+            "supporting_sources": [
+                "orders"
+            ]
+        }
+    },
+    "implementation_policy": {
+        "business_kpi_step": 16,
+        "currency_aware_aggregation": true,
+        "customer_email_excluded": true,
+        "customer_phone_excluded": true,
+        "dimension_build_step": 14,
+        "direct_fact_to_fact_join": false,
+        "fact_build_step": 14,
+        "historical_bootstrap_policy": "Initial dimensions represent the available Silver snapshot. Pre-snapshot fact attribution must be explicitly handled without claiming verified historical attributes.",
+        "production_quality_enforcement_enabled": false,
+        "scd2_implementation_step": 15
+    },
+    "key_strategies": {
+        "dim_channel": {
+            "algorithm": "SHA256",
+            "input_columns": [
+                "sales_channel"
+            ],
+            "key_type": "string",
+            "unknown_key": "UNKNOWN"
+        },
+        "dim_customer": {
+            "algorithm": "SHA256",
+            "input_columns": [
+                "customer_id",
+                "effective_from"
+            ],
+            "key_type": "string",
+            "unknown_key": "UNKNOWN"
+        },
+        "dim_date": {
+            "algorithm": "YYYYMMDD",
+            "input_columns": [
+                "full_date"
+            ],
+            "key_type": "integer",
+            "unknown_key": 0
+        },
+        "dim_payment_method": {
+            "algorithm": "SHA256",
+            "input_columns": [
+                "payment_method"
+            ],
+            "key_type": "string",
+            "unknown_key": "UNKNOWN"
+        },
+        "dim_product": {
+            "algorithm": "SHA256",
+            "input_columns": [
+                "product_id",
+                "effective_from"
+            ],
+            "key_type": "string",
+            "unknown_key": "UNKNOWN"
+        }
+    },
+    "model_version": "1.0.0",
+    "project": "CommerceLake",
+    "relationships": [
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "customer_key",
+            "dimension_table": "dim_customer",
+            "fact_table": "fact_sales",
+            "foreign_key": "customer_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "product_key",
+            "dimension_table": "dim_product",
+            "fact_table": "fact_sales",
+            "foreign_key": "product_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "date_key",
+            "dimension_table": "dim_date",
+            "fact_table": "fact_sales",
+            "foreign_key": "order_date_key",
+            "key_type": "integer",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "channel_key",
+            "dimension_table": "dim_channel",
+            "fact_table": "fact_sales",
+            "foreign_key": "channel_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "customer_key",
+            "dimension_table": "dim_customer",
+            "fact_table": "fact_orders",
+            "foreign_key": "customer_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "date_key",
+            "dimension_table": "dim_date",
+            "fact_table": "fact_orders",
+            "foreign_key": "order_date_key",
+            "key_type": "integer",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "channel_key",
+            "dimension_table": "dim_channel",
+            "fact_table": "fact_orders",
+            "foreign_key": "channel_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "customer_key",
+            "dimension_table": "dim_customer",
+            "fact_table": "fact_payments",
+            "foreign_key": "customer_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "channel_key",
+            "dimension_table": "dim_channel",
+            "fact_table": "fact_payments",
+            "foreign_key": "channel_key",
+            "key_type": "string",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "date_key",
+            "dimension_table": "dim_date",
+            "fact_table": "fact_payments",
+            "foreign_key": "order_date_key",
+            "key_type": "integer",
+            "nullable": false
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "date_key",
+            "dimension_table": "dim_date",
+            "fact_table": "fact_payments",
+            "foreign_key": "payment_date_key",
+            "key_type": "integer",
+            "nullable": true
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "date_key",
+            "dimension_table": "dim_date",
+            "fact_table": "fact_payments",
+            "foreign_key": "refund_date_key",
+            "key_type": "integer",
+            "nullable": true
+        },
+        {
+            "cardinality": "MANY_TO_ONE",
+            "dimension_key": "payment_method_key",
+            "dimension_table": "dim_payment_method",
+            "fact_table": "fact_payments",
+            "foreign_key": "payment_method_key",
+            "key_type": "string",
+            "nullable": false
+        }
+    ],
+    "scd2_metadata": {
+        "attribute_hash": "string",
+        "effective_from": "timestamp",
+        "effective_to": "timestamp",
+        "is_current": "boolean",
+        "version_number": "integer"
+    },
+    "scd2_policy": {
+        "current_effective_to": null,
+        "dimensions": [
+            "dim_customer",
+            "dim_product"
+        ],
+        "fact_lookup_timestamp": "order_date",
+        "historical_lookup_condition": "event_timestamp >= effective_from AND (event_timestamp < effective_to OR effective_to IS NULL)",
+        "initial_history_policy": "Bootstrap from current Silver snapshot. Earlier attribute history is unavailable.",
+        "initial_version_number": 1,
+        "interval_type": "HALF_OPEN"
+    },
+    "source_record_counts": {
+        "customers": 1210,
+        "order_items": 12024,
+        "orders": 6000,
+        "payments": 6000,
+        "products": 250
+    },
+    "source_schema": "silver",
+    "summary": {
+        "dimension_tables": 5,
+        "expected_initial_fact_records": 24024,
+        "fact_tables": 3,
+        "foreign_key_relationships": 13,
+        "scd2_dimensions": 2,
+        "total_gold_tables": 8
+    },
+    "target_schema": "gold"
+}
