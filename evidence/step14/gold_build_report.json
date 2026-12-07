@@ -1,0 +1,555 @@
+{
+    "build_started_at": "2026-12-07T11:37:48.253351+00:00",
+    "build_version": "1.0.0",
+    "financial_reconciliation": [
+        {
+            "label": "Silver order_items -> Gold fact_sales",
+            "measures": [
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "source_totals": [
+                {
+                    "currency": "USD",
+                    "discount_amount": "380285.32",
+                    "gross_amount": "7477800.98",
+                    "net_amount": "7097515.66",
+                    "profit_amount": "2434944.62",
+                    "total_cost": "4662571.04"
+                }
+            ],
+            "status": "PASSED",
+            "target_totals": [
+                {
+                    "currency": "USD",
+                    "discount_amount": "380285.32",
+                    "gross_amount": "7477800.98",
+                    "net_amount": "7097515.66",
+                    "profit_amount": "2434944.62",
+                    "total_cost": "4662571.04"
+                }
+            ]
+        },
+        {
+            "label": "Silver order_items -> Gold fact_orders",
+            "measures": [
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "source_totals": [
+                {
+                    "currency": "USD",
+                    "discount_amount": "380285.32",
+                    "gross_amount": "7477800.98",
+                    "net_amount": "7097515.66",
+                    "profit_amount": "2434944.62",
+                    "total_cost": "4662571.04"
+                }
+            ],
+            "status": "PASSED",
+            "target_totals": [
+                {
+                    "currency": "USD",
+                    "discount_amount": "380285.32",
+                    "gross_amount": "7477800.98",
+                    "net_amount": "7097515.66",
+                    "profit_amount": "2434944.62",
+                    "total_cost": "4662571.04"
+                }
+            ]
+        },
+        {
+            "label": "Gold fact_sales -> Gold fact_orders",
+            "measures": [
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "source_totals": [
+                {
+                    "currency": "USD",
+                    "discount_amount": "380285.32",
+                    "gross_amount": "7477800.98",
+                    "net_amount": "7097515.66",
+                    "profit_amount": "2434944.62",
+                    "total_cost": "4662571.04"
+                }
+            ],
+            "status": "PASSED",
+            "target_totals": [
+                {
+                    "currency": "USD",
+                    "discount_amount": "380285.32",
+                    "gross_amount": "7477800.98",
+                    "net_amount": "7097515.66",
+                    "profit_amount": "2434944.62",
+                    "total_cost": "4662571.04"
+                }
+            ]
+        },
+        {
+            "label": "Silver payments -> Gold fact_payments",
+            "measures": [
+                "order_amount",
+                "paid_amount",
+                "refund_amount",
+                "net_payment_amount"
+            ],
+            "source_totals": [
+                {
+                    "currency": "USD",
+                    "net_payment_amount": "6024109.06",
+                    "order_amount": "7097515.66",
+                    "paid_amount": "6395496.18",
+                    "refund_amount": "371387.12"
+                }
+            ],
+            "status": "PASSED",
+            "target_totals": [
+                {
+                    "currency": "USD",
+                    "net_payment_amount": "6024109.06",
+                    "order_amount": "7097515.66",
+                    "paid_amount": "6395496.18",
+                    "refund_amount": "371387.12"
+                }
+            ]
+        }
+    ],
+    "gold_tables": {
+        "dim_channel": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 3,
+            "size_bytes": 1515,
+            "table_id": "fc005900-bac1-4690-934d-7ba1bf92b389",
+            "table_name": "commercelake.gold.dim_channel"
+        },
+        "dim_customer": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 1210,
+            "size_bytes": 102631,
+            "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+            "table_name": "commercelake.gold.dim_customer"
+        },
+        "dim_date": {
+            "action": "CREATED",
+            "active_files": 2,
+            "format": "delta",
+            "records": 1110,
+            "size_bytes": 7651,
+            "table_id": "c25095a4-7c6a-42be-8498-e1d53ffc7c3e",
+            "table_name": "commercelake.gold.dim_date"
+        },
+        "dim_payment_method": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 4,
+            "size_bytes": 1617,
+            "table_id": "495f5f7e-4fd3-4bd5-969c-ce57360fe902",
+            "table_name": "commercelake.gold.dim_payment_method"
+        },
+        "dim_product": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 250,
+            "size_bytes": 24954,
+            "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+            "table_name": "commercelake.gold.dim_product"
+        },
+        "fact_orders": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 6000,
+            "size_bytes": 171822,
+            "table_id": "8cd0e4bc-f528-411b-aea7-f432e72f54ce",
+            "table_name": "commercelake.gold.fact_orders"
+        },
+        "fact_payments": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 6000,
+            "size_bytes": 161606,
+            "table_id": "2cc53b04-6626-4baf-a3e6-b8e15e0e8028",
+            "table_name": "commercelake.gold.fact_payments"
+        },
+        "fact_sales": {
+            "action": "CREATED",
+            "active_files": 1,
+            "format": "delta",
+            "records": 12024,
+            "size_bytes": 296622,
+            "table_id": "3a87c4cc-1e3a-4217-994b-ecdcb71c9177",
+            "table_name": "commercelake.gold.fact_sales"
+        }
+    },
+    "gold_versions": {
+        "dim_channel": 0,
+        "dim_customer": 0,
+        "dim_date": 0,
+        "dim_payment_method": 0,
+        "dim_product": 0,
+        "fact_orders": 0,
+        "fact_payments": 0,
+        "fact_sales": 0
+    },
+    "limitations": [
+        "Initial customer and product dimensions represent the available Silver snapshot.",
+        "Historical fact attribution is snapshot-based.",
+        "Full SCD Type 2 change processing is pending Step 15.",
+        "Restart-safe checkpointing is pending Step 17.",
+        "Production quality enforcement remains disabled.",
+        "Financial totals include all source statuses and do not represent approved realized revenue KPIs."
+    ],
+    "model_checksum": "cfbee328ebe34b9300fe7ed9f3dec8366301e103ec1e794bdfdd092fae399313",
+    "project": "CommerceLake",
+    "relationship_validation": [
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_customer",
+            "fact_table": "fact_sales",
+            "foreign_key": "customer_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_product",
+            "fact_table": "fact_sales",
+            "foreign_key": "product_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_date",
+            "fact_table": "fact_sales",
+            "foreign_key": "order_date_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_channel",
+            "fact_table": "fact_sales",
+            "foreign_key": "channel_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_customer",
+            "fact_table": "fact_orders",
+            "foreign_key": "customer_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_date",
+            "fact_table": "fact_orders",
+            "foreign_key": "order_date_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_channel",
+            "fact_table": "fact_orders",
+            "foreign_key": "channel_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_customer",
+            "fact_table": "fact_payments",
+            "foreign_key": "customer_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_channel",
+            "fact_table": "fact_payments",
+            "foreign_key": "channel_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_date",
+            "fact_table": "fact_payments",
+            "foreign_key": "order_date_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_date",
+            "fact_table": "fact_payments",
+            "foreign_key": "payment_date_key",
+            "null_records": 0,
+            "nullable": true,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_date",
+            "fact_table": "fact_payments",
+            "foreign_key": "refund_date_key",
+            "null_records": 5684,
+            "nullable": true,
+            "orphan_records": 0,
+            "status": "PASSED"
+        },
+        {
+            "dimension_keys_unique": true,
+            "dimension_table": "dim_payment_method",
+            "fact_table": "fact_payments",
+            "foreign_key": "payment_method_key",
+            "null_records": 0,
+            "nullable": false,
+            "orphan_records": 0,
+            "status": "PASSED"
+        }
+    ],
+    "roadmap_step": 14,
+    "silver_counts": {
+        "customers": 1210,
+        "order_items": 12024,
+        "orders": 6000,
+        "payments": 6000,
+        "products": 250
+    },
+    "silver_versions": {
+        "customers": 1,
+        "order_items": 1,
+        "orders": 1,
+        "payments": 1,
+        "products": 1
+    },
+    "summary": {
+        "active_delta_files": 9,
+        "dimension_records": 2577,
+        "dimension_tables": 5,
+        "fact_records": 24024,
+        "fact_tables": 3,
+        "failed_checks": 0,
+        "orphan_relationships": 0,
+        "passed_checks": 34,
+        "relationships_validated": 13,
+        "storage_bytes": 768418,
+        "total_gold_records": 26601,
+        "total_gold_tables": 8,
+        "validation_checks": 34
+    },
+    "validation_results": [
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_customer: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_customer: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_product: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_product: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_date: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_date: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_channel: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_channel: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_payment_method: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "dim_payment_method: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "fact_sales: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "fact_sales: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "fact_orders: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "fact_orders: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "fact_payments: record count",
+            "status": "PASSED"
+        },
+        {
+            "category": "TABLE_INTEGRITY",
+            "check": "fact_payments: persisted content",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_sales.customer_key -> dim_customer",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_sales.product_key -> dim_product",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_sales.order_date_key -> dim_date",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_sales.channel_key -> dim_channel",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_orders.customer_key -> dim_customer",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_orders.order_date_key -> dim_date",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_orders.channel_key -> dim_channel",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_payments.customer_key -> dim_customer",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_payments.channel_key -> dim_channel",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_payments.order_date_key -> dim_date",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_payments.payment_date_key -> dim_date",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_payments.refund_date_key -> dim_date",
+            "status": "PASSED"
+        },
+        {
+            "category": "REFERENTIAL_INTEGRITY",
+            "check": "fact_payments.payment_method_key -> dim_payment_method",
+            "status": "PASSED"
+        },
+        {
+            "category": "FINANCIAL_RECONCILIATION",
+            "check": "Silver order_items -> Gold fact_sales",
+            "status": "PASSED"
+        },
+        {
+            "category": "FINANCIAL_RECONCILIATION",
+            "check": "Silver order_items -> Gold fact_orders",
+            "status": "PASSED"
+        },
+        {
+            "category": "FINANCIAL_RECONCILIATION",
+            "check": "Gold fact_sales -> Gold fact_orders",
+            "status": "PASSED"
+        },
+        {
+            "category": "FINANCIAL_RECONCILIATION",
+            "check": "Silver payments -> Gold fact_payments",
+            "status": "PASSED"
+        },
+        {
+            "category": "FINANCIAL_RECONCILIATION",
+            "check": "Order-level quantity and monetary reconciliation",
+            "status": "PASSED"
+        }
+    ]
+}
