@@ -1,0 +1,1346 @@
+{
+  "project": "CommerceLake",
+  "roadmap_step": 22,
+  "title": "Data Lineage, Logging and Monitoring",
+  "generated_at": "2026-12-07T16:01:57.613502+00:00",
+  "monitoring_started_at": "2026-12-07T15:55:17.985718+00:00",
+  "summary": {
+    "roadmap_step": 22,
+    "monitoring_run_id": "08b854db-34a1-41b0-ada1-189e2d4fae43",
+    "lineage_relationships": 43,
+    "unique_lineage_relationships": 43,
+    "lineage_data_tables": 23,
+    "lineage_graph_acyclic": true,
+    "monitoring_source_tables": 4,
+    "audit_records_represented": 76,
+    "operational_metrics": 22,
+    "health_indicators": 4,
+    "monitoring_views": 4,
+    "health_validation_checks_passed": 9,
+    "view_population_checks_passed": 4,
+    "view_content_checks_passed": 5,
+    "total_validation_checks": 18,
+    "total_validation_checks_passed": 18,
+    "permanent_tables_protected": 27,
+    "permanent_tables_preserved": 27,
+    "permanent_delta_writes_requested": 0,
+    "lineage_type": "DECLARED_TABLE_LEVEL",
+    "monitoring_view_type": "SESSION_TEMPORARY"
+  },
+  "lineage": {
+    "contract": {
+      "project": "CommerceLake",
+      "lineage_type": "DECLARED_TABLE_LEVEL",
+      "edges": [
+        {
+          "lineage_id": "136e89f4f47849cbd68fdf25a64866b072b915d616b4db59a8a073adfc5557fd",
+          "source": "commercelake.gold.dim_customer",
+          "target": "commercelake.gold.fact_payments",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "13b678cf37a47f84e54b31a108bc40a96123a4d1ef8c1f024dfa0ae8566eec69",
+          "source": "commercelake.gold.fact_orders",
+          "target": "commercelake.gold.agg_monthly_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "145f512c4fad8d991db264baf0579f4ab66e18019b4f80766c60ad92ca0b9353",
+          "source": "commercelake.gold.fact_orders",
+          "target": "commercelake.gold.agg_daily_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "14cc9b57c5dfcef2e9112e227507e2eaee14410d74e0895a1a93c2f200d515e4",
+          "source": "commercelake.gold.dim_channel",
+          "target": "commercelake.gold.fact_orders",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "2ae1879cbbac91d8950885c42069c10b21b7ce6063a3ad738426f88cc17595ed",
+          "source": "commercelake.silver.orders",
+          "target": "commercelake.gold.fact_sales",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "382d438ee9257fb35c51e3cacd7039d244860b3e2916286a2ce640bf7b30b8a0",
+          "source": "commercelake.silver.order_items",
+          "target": "commercelake.gold.fact_sales",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "383d5b208339d4b28b4be29ba651a770ad829ef3c8c25df46560a81b7e383cd1",
+          "source": "commercelake.gold.fact_sales",
+          "target": "commercelake.gold.agg_product_performance",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "40bc827cecf2c1dcddaf6dd6a770900ad34b19e79043c591f5944870ff94786d",
+          "source": "commercelake.silver.orders",
+          "target": "commercelake.gold.dim_date",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Dimension construction",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "4448a9165ce2d3b72631fad50e1a5ebc3bbf062a7fcaefff26dd88b8dd0f469d",
+          "source": "commercelake.silver.orders",
+          "target": "commercelake.gold.fact_orders",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "46e3062e46414391c3e81ed22b1f79517dded5188b8d3e0b923fd72ab0cdcab2",
+          "source": "commercelake.gold.dim_customer",
+          "target": "commercelake.gold.fact_orders",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "52b791df9848aefaf5e496702e3a7685bd40a4aefc04b1b55ef119bbeb12f5d4",
+          "source": "commercelake.bronze.raw_orders",
+          "target": "commercelake.silver.orders",
+          "source_layer": "bronze",
+          "target_layer": "silver",
+          "transformation": "Schema enforcement, cleaning, deduplication and Delta MERGE",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "55beaa666593b56883cecf876efb533fa31b451ba4573aec6a0060b01cca0227",
+          "source": "commercelake.gold.dim_date",
+          "target": "commercelake.gold.fact_payments",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "5b19e00c6bc3b881c3f56a2284af696b5892f2e3b1551d15648809ede2e809e4",
+          "source": "commercelake.gold.dim_channel",
+          "target": "commercelake.gold.fact_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "64a5d44ce13accd00fc34b9bfb1bd567cfc0677cffae8e3ef272000b7956d839",
+          "source": "/Volumes/commercelake/landing/source_data/order_items/",
+          "target": "commercelake.bronze.raw_order_items",
+          "source_layer": "landing",
+          "target_layer": "bronze",
+          "transformation": "Incremental file ingestion",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "660ebf442acdee1ce7096fe522e4877244fbe0019d773658785340b4898e4fa3",
+          "source": "commercelake.silver.payments",
+          "target": "commercelake.gold.dim_date",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Dimension construction",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "6a235e832a3b75f4a8641c339fa3d6ec2748a5a3f75f8611ac11cd3db98de935",
+          "source": "/Volumes/commercelake/landing/source_data/customers/",
+          "target": "commercelake.bronze.raw_customers",
+          "source_layer": "landing",
+          "target_layer": "bronze",
+          "transformation": "Incremental file ingestion",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "717dbda7cb7c652d57206a7fef5b021071901c85442640957211733849248652",
+          "source": "commercelake.silver.orders",
+          "target": "commercelake.gold.fact_payments",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "74f67229ee94ebe46784a5b0fa75494195a9dca0c746895b79a350d4d1689022",
+          "source": "commercelake.bronze.raw_order_items",
+          "target": "commercelake.silver.order_items",
+          "source_layer": "bronze",
+          "target_layer": "silver",
+          "transformation": "Schema enforcement, cleaning, deduplication and Delta MERGE",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "78ad3164049e6df9ee6800b35eca9b582e5f62a3e68cca579a267dccc2389db5",
+          "source": "commercelake.silver.payments",
+          "target": "commercelake.gold.fact_payments",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "8360846f6fe84aec6c0686112529e1c3c20067622b9d07770a6c714cfcdd068f",
+          "source": "commercelake.silver.payments",
+          "target": "commercelake.gold.dim_payment_method",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Dimension construction",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "88bcdf3b2b6661b2fe48476c617c1eb6af4095a46102340ed172b3db56e1d75f",
+          "source": "commercelake.gold.dim_payment_method",
+          "target": "commercelake.gold.agg_payment_performance",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "88f9a20f0166c097bf557f5ba27b39345a424043277f5bbe2023641696a17590",
+          "source": "commercelake.bronze.raw_payments",
+          "target": "commercelake.silver.payments",
+          "source_layer": "bronze",
+          "target_layer": "silver",
+          "transformation": "Schema enforcement, cleaning, deduplication and Delta MERGE",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "8b5b6e988314f7a1c6174f73c9a949b563c51cd504a08fa118822ae39dc5b649",
+          "source": "commercelake.gold.dim_customer",
+          "target": "commercelake.gold.fact_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "8df52835216dd32406ba0e06057b8bc794f235e91cbca3ecd79a08dfefff3706",
+          "source": "commercelake.silver.orders",
+          "target": "commercelake.gold.dim_channel",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Dimension construction",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "939707a46dd127cbe8ed559eb10f8b1a9ebda79c12634ecee05e48db8658615e",
+          "source": "/Volumes/commercelake/landing/source_data/products/",
+          "target": "commercelake.bronze.raw_products",
+          "source_layer": "landing",
+          "target_layer": "bronze",
+          "transformation": "Incremental file ingestion",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "960c00e52e51dbb126bf5d82142dbb45a12741f9d408a6a0fdb3a9d29b1deec7",
+          "source": "commercelake.gold.dim_customer",
+          "target": "commercelake.gold.agg_customer_performance",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "999a7a97436c995b5ac2cd8c595340d5771098b9b58187de16c662a63c01c2e6",
+          "source": "commercelake.silver.order_items",
+          "target": "commercelake.gold.fact_orders",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "9c2b2628b7553b77a1b72a67d9d40e60b48a0afd641fa50c9c390c8012ee81f8",
+          "source": "/Volumes/commercelake/landing/source_data/orders/",
+          "target": "commercelake.bronze.raw_orders",
+          "source_layer": "landing",
+          "target_layer": "bronze",
+          "transformation": "Incremental file ingestion",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "9f32008790d386a93ef448b354a836e2c25b2b318e3f5546192b4821e9e629b7",
+          "source": "commercelake.bronze.raw_customers",
+          "target": "commercelake.silver.customers",
+          "source_layer": "bronze",
+          "target_layer": "silver",
+          "transformation": "Schema enforcement, cleaning, deduplication and Delta MERGE",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "a32b19ead603fd120e33abfcb45a29f8cc1aca3c6e152837c70ca5acca02bff0",
+          "source": "commercelake.gold.fact_orders",
+          "target": "commercelake.gold.agg_customer_performance",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "a507b0d617cb77da2b6c8cbaa2456537400b55a45b13684a3bdf4789ca073cde",
+          "source": "commercelake.gold.dim_product",
+          "target": "commercelake.gold.fact_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "accc8f739092ebe8e6ed089d5bfb8a69b68965bfea45368d7bb86776842190b3",
+          "source": "commercelake.silver.products",
+          "target": "commercelake.gold.dim_product",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Dimension construction",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "b7d10a2f7fa971808d8e080e138a81012ce7af4af860b840d0c74d896e2017b9",
+          "source": "commercelake.gold.dim_payment_method",
+          "target": "commercelake.gold.fact_payments",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "c0a72fc9078782a69877729eea008da3fff5c523519bf6ce38ec5145d2ae0941",
+          "source": "commercelake.gold.dim_date",
+          "target": "commercelake.gold.agg_monthly_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "c1fed51e539c6354389d2d3bde64f7cb1ee9c971902433dff49b9d8c7b6fe22f",
+          "source": "commercelake.gold.dim_date",
+          "target": "commercelake.gold.agg_daily_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "c20c0e97eee60dc36f175daaebf97048e0aeb30cef9322014039602407a8a27b",
+          "source": "commercelake.gold.dim_date",
+          "target": "commercelake.gold.fact_sales",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "c92dbf5b69033d8090c72d47d0a03a264c9734940b8a54dd666030713f08ef45",
+          "source": "commercelake.gold.dim_product",
+          "target": "commercelake.gold.agg_product_performance",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "cacfc39495611d833ea4020133b0117ad0d5aaa0cd21120086764f34bd63a649",
+          "source": "commercelake.bronze.raw_products",
+          "target": "commercelake.silver.products",
+          "source_layer": "bronze",
+          "target_layer": "silver",
+          "transformation": "Schema enforcement, cleaning, deduplication and Delta MERGE",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "cc6e11588981ec257678544468fcbd5be40a15d55d9f550ca61e6a134b63c313",
+          "source": "commercelake.silver.customers",
+          "target": "commercelake.gold.dim_customer",
+          "source_layer": "silver",
+          "target_layer": "gold",
+          "transformation": "Dimension construction",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "d534fda4ba781733916e2bb52fcaec1b71854bbe8bfa8b10b15618644a83d85c",
+          "source": "commercelake.gold.dim_date",
+          "target": "commercelake.gold.fact_orders",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "e6f6e8b429aea5be77bc1e34395898ae4aaf79dbca32a4982e9fc2fae6fe44fa",
+          "source": "/Volumes/commercelake/landing/source_data/payments/",
+          "target": "commercelake.bronze.raw_payments",
+          "source_layer": "landing",
+          "target_layer": "bronze",
+          "transformation": "Incremental file ingestion",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "e855309189a0a290d5f92413a4ac894b4c71d79f5abe0bf4549528321385f84e",
+          "source": "commercelake.gold.fact_payments",
+          "target": "commercelake.gold.agg_payment_performance",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Business KPI aggregation",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        },
+        {
+          "lineage_id": "ea02fba30c1b71174a3fcaba58bf8da742f6d5d705df1705326423c2e23e2908",
+          "source": "commercelake.gold.dim_channel",
+          "target": "commercelake.gold.fact_payments",
+          "source_layer": "gold",
+          "target_layer": "gold",
+          "transformation": "Fact construction and key resolution",
+          "lineage_type": "DECLARED_TABLE_LEVEL"
+        }
+      ]
+    },
+    "contract_sha256": "ea56be8c05382ce66ef48700eefbf0e9e9e839531fd12acb06d23fd6dfde0ff1",
+    "table_metadata": {
+      "commercelake.bronze.raw_customers": {
+        "table_id": "44e52731-55dc-402f-967f-c36fb96fa404",
+        "delta_version": 7,
+        "format": "delta",
+        "active_files": 3,
+        "size_bytes": 107907
+      },
+      "commercelake.bronze.raw_order_items": {
+        "table_id": "a2787f23-62d6-46af-baa8-4cb9415b6d67",
+        "delta_version": 4,
+        "format": "delta",
+        "active_files": 2,
+        "size_bytes": 696716
+      },
+      "commercelake.bronze.raw_orders": {
+        "table_id": "76ff827d-bebc-458b-990a-2bf2fe3a4fc6",
+        "delta_version": 4,
+        "format": "delta",
+        "active_files": 2,
+        "size_bytes": 366231
+      },
+      "commercelake.bronze.raw_payments": {
+        "table_id": "23d8ee18-0c6c-4aaf-bae0-58a4a556d381",
+        "delta_version": 4,
+        "format": "delta",
+        "active_files": 2,
+        "size_bytes": 414890
+      },
+      "commercelake.bronze.raw_products": {
+        "table_id": "e77a6454-d739-4888-a4f7-c8e210996a73",
+        "delta_version": 4,
+        "format": "delta",
+        "active_files": 2,
+        "size_bytes": 28360
+      },
+      "commercelake.gold.agg_customer_performance": {
+        "table_id": "e8b038fb-06d6-4cba-aa68-7ee0d9ec103d",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 83882
+      },
+      "commercelake.gold.agg_daily_sales": {
+        "table_id": "06b64441-b653-41fb-8551-394e3902b7dc",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 40002
+      },
+      "commercelake.gold.agg_monthly_sales": {
+        "table_id": "a77aa139-f451-4e15-94b7-1f1c584b82a0",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 9859
+      },
+      "commercelake.gold.agg_payment_performance": {
+        "table_id": "871dc52e-2d45-4cf0-848c-3571b3762f83",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 4905
+      },
+      "commercelake.gold.agg_product_performance": {
+        "table_id": "34577a56-7a4d-47ff-8bdd-199231d077ca",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 25569
+      },
+      "commercelake.gold.dim_channel": {
+        "table_id": "fc005900-bac1-4690-934d-7ba1bf92b389",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 1515
+      },
+      "commercelake.gold.dim_customer": {
+        "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 102631
+      },
+      "commercelake.gold.dim_date": {
+        "table_id": "c25095a4-7c6a-42be-8498-e1d53ffc7c3e",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 2,
+        "size_bytes": 7651
+      },
+      "commercelake.gold.dim_payment_method": {
+        "table_id": "495f5f7e-4fd3-4bd5-969c-ce57360fe902",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 1617
+      },
+      "commercelake.gold.dim_product": {
+        "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 24954
+      },
+      "commercelake.gold.fact_orders": {
+        "table_id": "8cd0e4bc-f528-411b-aea7-f432e72f54ce",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 171822
+      },
+      "commercelake.gold.fact_payments": {
+        "table_id": "2cc53b04-6626-4baf-a3e6-b8e15e0e8028",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 161606
+      },
+      "commercelake.gold.fact_sales": {
+        "table_id": "3a87c4cc-1e3a-4217-994b-ecdcb71c9177",
+        "delta_version": 0,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 296622
+      },
+      "commercelake.silver.customers": {
+        "table_id": "5c8446d1-30a9-406a-869b-6b14f7d07e61",
+        "delta_version": 1,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 90192
+      },
+      "commercelake.silver.order_items": {
+        "table_id": "045cfc6a-dcf2-4f4f-b295-ce05727e6d12",
+        "delta_version": 1,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 680843
+      },
+      "commercelake.silver.orders": {
+        "table_id": "ef25fe11-36ac-4f58-a65b-e043f5cd6f17",
+        "delta_version": 1,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 337005
+      },
+      "commercelake.silver.payments": {
+        "table_id": "6a48c5ce-1689-4296-bae4-f792bc8f640c",
+        "delta_version": 1,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 371437
+      },
+      "commercelake.silver.products": {
+        "table_id": "8e828da8-3708-4bd4-85a0-eddc279be086",
+        "delta_version": 1,
+        "format": "delta",
+        "active_files": 1,
+        "size_bytes": 20920
+      }
+    },
+    "upstream_dependencies": {
+      "commercelake.bronze.raw_customers": [
+        "/Volumes/commercelake/landing/source_data/customers/"
+      ],
+      "commercelake.bronze.raw_order_items": [
+        "/Volumes/commercelake/landing/source_data/order_items/"
+      ],
+      "commercelake.bronze.raw_orders": [
+        "/Volumes/commercelake/landing/source_data/orders/"
+      ],
+      "commercelake.bronze.raw_payments": [
+        "/Volumes/commercelake/landing/source_data/payments/"
+      ],
+      "commercelake.bronze.raw_products": [
+        "/Volumes/commercelake/landing/source_data/products/"
+      ],
+      "commercelake.gold.agg_customer_performance": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_order_items",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.fact_orders",
+        "commercelake.silver.customers",
+        "commercelake.silver.order_items",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.agg_daily_sales": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_order_items",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.fact_orders",
+        "commercelake.silver.customers",
+        "commercelake.silver.order_items",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.agg_monthly_sales": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_order_items",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.fact_orders",
+        "commercelake.silver.customers",
+        "commercelake.silver.order_items",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.agg_payment_performance": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.dim_payment_method",
+        "commercelake.gold.fact_payments",
+        "commercelake.silver.customers",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.agg_product_performance": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "/Volumes/commercelake/landing/source_data/products/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_order_items",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.bronze.raw_products",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.dim_product",
+        "commercelake.gold.fact_sales",
+        "commercelake.silver.customers",
+        "commercelake.silver.order_items",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments",
+        "commercelake.silver.products"
+      ],
+      "commercelake.gold.dim_channel": [
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "commercelake.bronze.raw_orders",
+        "commercelake.silver.orders"
+      ],
+      "commercelake.gold.dim_customer": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.silver.customers"
+      ],
+      "commercelake.gold.dim_date": [
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.dim_payment_method": [
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_payments",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.dim_product": [
+        "/Volumes/commercelake/landing/source_data/products/",
+        "commercelake.bronze.raw_products",
+        "commercelake.silver.products"
+      ],
+      "commercelake.gold.fact_orders": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_order_items",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.silver.customers",
+        "commercelake.silver.order_items",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.fact_payments": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.dim_payment_method",
+        "commercelake.silver.customers",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.gold.fact_sales": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "/Volumes/commercelake/landing/source_data/products/",
+        "commercelake.bronze.raw_customers",
+        "commercelake.bronze.raw_order_items",
+        "commercelake.bronze.raw_orders",
+        "commercelake.bronze.raw_payments",
+        "commercelake.bronze.raw_products",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.dim_product",
+        "commercelake.silver.customers",
+        "commercelake.silver.order_items",
+        "commercelake.silver.orders",
+        "commercelake.silver.payments",
+        "commercelake.silver.products"
+      ],
+      "commercelake.silver.customers": [
+        "/Volumes/commercelake/landing/source_data/customers/",
+        "commercelake.bronze.raw_customers"
+      ],
+      "commercelake.silver.order_items": [
+        "/Volumes/commercelake/landing/source_data/order_items/",
+        "commercelake.bronze.raw_order_items"
+      ],
+      "commercelake.silver.orders": [
+        "/Volumes/commercelake/landing/source_data/orders/",
+        "commercelake.bronze.raw_orders"
+      ],
+      "commercelake.silver.payments": [
+        "/Volumes/commercelake/landing/source_data/payments/",
+        "commercelake.bronze.raw_payments"
+      ],
+      "commercelake.silver.products": [
+        "/Volumes/commercelake/landing/source_data/products/",
+        "commercelake.bronze.raw_products"
+      ]
+    },
+    "downstream_dependencies": {
+      "commercelake.bronze.raw_customers": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales",
+        "commercelake.silver.customers"
+      ],
+      "commercelake.bronze.raw_order_items": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_sales",
+        "commercelake.silver.order_items"
+      ],
+      "commercelake.bronze.raw_orders": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales",
+        "commercelake.silver.orders"
+      ],
+      "commercelake.bronze.raw_payments": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.dim_payment_method",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales",
+        "commercelake.silver.payments"
+      ],
+      "commercelake.bronze.raw_products": [
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_product",
+        "commercelake.gold.fact_sales",
+        "commercelake.silver.products"
+      ],
+      "commercelake.gold.agg_customer_performance": [],
+      "commercelake.gold.agg_daily_sales": [],
+      "commercelake.gold.agg_monthly_sales": [],
+      "commercelake.gold.agg_payment_performance": [],
+      "commercelake.gold.agg_product_performance": [],
+      "commercelake.gold.dim_channel": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.gold.dim_customer": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.gold.dim_date": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.gold.dim_payment_method": [
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.fact_payments"
+      ],
+      "commercelake.gold.dim_product": [
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.gold.fact_orders": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales"
+      ],
+      "commercelake.gold.fact_payments": [
+        "commercelake.gold.agg_payment_performance"
+      ],
+      "commercelake.gold.fact_sales": [
+        "commercelake.gold.agg_product_performance"
+      ],
+      "commercelake.silver.customers": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_customer",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.silver.order_items": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.silver.orders": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_channel",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.silver.payments": [
+        "commercelake.gold.agg_customer_performance",
+        "commercelake.gold.agg_daily_sales",
+        "commercelake.gold.agg_monthly_sales",
+        "commercelake.gold.agg_payment_performance",
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_date",
+        "commercelake.gold.dim_payment_method",
+        "commercelake.gold.fact_orders",
+        "commercelake.gold.fact_payments",
+        "commercelake.gold.fact_sales"
+      ],
+      "commercelake.silver.products": [
+        "commercelake.gold.agg_product_performance",
+        "commercelake.gold.dim_product",
+        "commercelake.gold.fact_sales"
+      ]
+    }
+  },
+  "monitoring": {
+    "source_baselines": {
+      "pipeline_runs": {
+        "table_name": "commercelake.monitoring.pipeline_runs",
+        "table_id": "79ebe244-c2a8-4a24-89d2-ec6fb432cadd",
+        "delta_version": 52,
+        "records": 7,
+        "columns": [
+          "pipeline_run_id",
+          "pipeline_name",
+          "execution_type",
+          "environment",
+          "is_test_run",
+          "is_backfilled",
+          "start_timestamp",
+          "end_timestamp",
+          "duration_seconds",
+          "discovered_files",
+          "planned_files",
+          "processed_files",
+          "successful_files",
+          "planning_skipped_files",
+          "runtime_skipped_files",
+          "failed_files",
+          "unprocessed_files",
+          "uncertain_write_files",
+          "total_source_records",
+          "total_inserted_records",
+          "pipeline_status",
+          "error_message",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ingestion_log": {
+        "table_name": "commercelake.monitoring.ingestion_log",
+        "table_id": "ef0b9284-3428-4894-aaa7-a79cba30e352",
+        "delta_version": 119,
+        "records": 68,
+        "columns": [
+          "ingestion_log_id",
+          "pipeline_run_id",
+          "entity",
+          "batch_id",
+          "is_backfilled",
+          "source_file_path",
+          "file_format",
+          "file_size_bytes",
+          "target_table",
+          "execution_sequence",
+          "attempt_number",
+          "start_timestamp",
+          "end_timestamp",
+          "duration_seconds",
+          "source_records",
+          "inserted_records",
+          "delta_version",
+          "write_uncertain",
+          "file_status",
+          "skip_stage",
+          "message",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "error_log": {
+        "table_name": "commercelake.monitoring.error_log",
+        "table_id": "0ab39d24-9013-4238-9720-fb191fecba3f",
+        "delta_version": 18,
+        "records": 1,
+        "columns": [
+          "error_id",
+          "pipeline_run_id",
+          "ingestion_log_id",
+          "is_backfilled",
+          "entity",
+          "batch_id",
+          "source_file_path",
+          "target_table",
+          "error_timestamp",
+          "error_stage",
+          "error_type",
+          "error_message",
+          "severity",
+          "is_retryable",
+          "created_at"
+        ]
+      },
+      "pipeline_checkpoints": {
+        "table_name": "commercelake.monitoring.pipeline_checkpoints",
+        "table_id": "d856b3f9-99ad-4000-b2f3-ea224994103b",
+        "delta_version": 0,
+        "records": 0,
+        "columns": [
+          "checkpoint_id",
+          "pipeline_name",
+          "batch_id",
+          "stage_name",
+          "stage_sequence",
+          "pipeline_run_id",
+          "input_fingerprint",
+          "checkpoint_status",
+          "attempt_number",
+          "is_test_run",
+          "started_at",
+          "completed_at",
+          "duration_seconds",
+          "input_records",
+          "output_records",
+          "inserted_records",
+          "updated_records",
+          "target_state_json",
+          "result_fingerprint",
+          "write_uncertain",
+          "error_message",
+          "created_at",
+          "updated_at"
+        ]
+      }
+    },
+    "health_metrics": {
+      "pipeline_runs": 7,
+      "successful_pipeline_runs": 4,
+      "failed_pipeline_runs": 1,
+      "other_pipeline_runs": 2,
+      "pipeline_success_rate_percentage": 80.0,
+      "average_pipeline_duration_seconds": 54.6507,
+      "maximum_pipeline_duration_seconds": 108.2291,
+      "ingestion_log_records": 68,
+      "successful_ingestion_attempts": 11,
+      "failed_ingestion_attempts": 1,
+      "skipped_ingestion_attempts": 56,
+      "other_ingestion_attempts": 0,
+      "ingestion_success_rate_percentage": 91.67,
+      "error_log_records": 1,
+      "critical_error_records": 0,
+      "checkpoint_records": 0,
+      "completed_checkpoints": 0,
+      "failed_checkpoints": 0,
+      "running_checkpoints": 0,
+      "uncertain_checkpoints": 0,
+      "lineage_relationships": 43,
+      "lineage_data_tables": 23
+    },
+    "status_distributions": {
+      "pipeline_runs": {
+        "FAILED": 1,
+        "NO_NEW_FILES": 2,
+        "SUCCESS": 4
+      },
+      "ingestion_log": {
+        "FAILED": 1,
+        "SKIPPED": 56,
+        "SUCCESS": 11
+      },
+      "error_log": {
+        "ERROR": 1
+      },
+      "pipeline_checkpoints": {}
+    },
+    "health_indicators": {
+      "lineage_status": "VALIDATED",
+      "pipeline_execution_status": "HISTORICAL_FAILURES_PRESENT",
+      "checkpoint_status": "NO_CHECKPOINT_EVIDENCE",
+      "error_history_status": "ERROR_HISTORY_PRESENT"
+    }
+  },
+  "validation": {
+    "health_checks": {
+      "pipeline_population_reconciled": true,
+      "pipeline_statuses_reconciled": true,
+      "ingestion_population_reconciled": true,
+      "ingestion_statuses_reconciled": true,
+      "error_population_reconciled": true,
+      "checkpoint_population_reconciled": true,
+      "pipeline_rate_valid": true,
+      "ingestion_rate_valid": true,
+      "lineage_available": true
+    },
+    "view_reports": {
+      "vw_data_lineage": {
+        "view_type": "SESSION_TEMPORARY",
+        "expected_records": 43,
+        "actual_records": 43,
+        "passed": true
+      },
+      "vw_pipeline_health_metrics": {
+        "view_type": "SESSION_TEMPORARY",
+        "expected_records": 22,
+        "actual_records": 22,
+        "passed": true
+      },
+      "vw_operational_status_distribution": {
+        "view_type": "SESSION_TEMPORARY",
+        "expected_records": 7,
+        "actual_records": 7,
+        "passed": true
+      },
+      "vw_pipeline_health_indicators": {
+        "view_type": "SESSION_TEMPORARY",
+        "expected_records": 4,
+        "actual_records": 4,
+        "passed": true
+      }
+    },
+    "view_content_checks": {
+      "metrics_exact_match": true,
+      "status_distribution_exact_match": true,
+      "health_indicators_exact_match": true,
+      "lineage_unique_relationships": true,
+      "audit_population_reconciled": true
+    },
+    "table_protection": {
+      "commercelake.bronze.raw_customers": {
+        "table_id": "44e52731-55dc-402f-967f-c36fb96fa404",
+        "version_before": 7,
+        "version_after": 7,
+        "state_preserved": true
+      },
+      "commercelake.bronze.raw_order_items": {
+        "table_id": "a2787f23-62d6-46af-baa8-4cb9415b6d67",
+        "version_before": 4,
+        "version_after": 4,
+        "state_preserved": true
+      },
+      "commercelake.bronze.raw_orders": {
+        "table_id": "76ff827d-bebc-458b-990a-2bf2fe3a4fc6",
+        "version_before": 4,
+        "version_after": 4,
+        "state_preserved": true
+      },
+      "commercelake.bronze.raw_payments": {
+        "table_id": "23d8ee18-0c6c-4aaf-bae0-58a4a556d381",
+        "version_before": 4,
+        "version_after": 4,
+        "state_preserved": true
+      },
+      "commercelake.bronze.raw_products": {
+        "table_id": "e77a6454-d739-4888-a4f7-c8e210996a73",
+        "version_before": 4,
+        "version_after": 4,
+        "state_preserved": true
+      },
+      "commercelake.gold.agg_customer_performance": {
+        "table_id": "e8b038fb-06d6-4cba-aa68-7ee0d9ec103d",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.agg_daily_sales": {
+        "table_id": "06b64441-b653-41fb-8551-394e3902b7dc",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.agg_monthly_sales": {
+        "table_id": "a77aa139-f451-4e15-94b7-1f1c584b82a0",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.agg_payment_performance": {
+        "table_id": "871dc52e-2d45-4cf0-848c-3571b3762f83",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.agg_product_performance": {
+        "table_id": "34577a56-7a4d-47ff-8bdd-199231d077ca",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.dim_channel": {
+        "table_id": "fc005900-bac1-4690-934d-7ba1bf92b389",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.dim_customer": {
+        "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.dim_date": {
+        "table_id": "c25095a4-7c6a-42be-8498-e1d53ffc7c3e",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.dim_payment_method": {
+        "table_id": "495f5f7e-4fd3-4bd5-969c-ce57360fe902",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.dim_product": {
+        "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.fact_orders": {
+        "table_id": "8cd0e4bc-f528-411b-aea7-f432e72f54ce",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.fact_payments": {
+        "table_id": "2cc53b04-6626-4baf-a3e6-b8e15e0e8028",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.gold.fact_sales": {
+        "table_id": "3a87c4cc-1e3a-4217-994b-ecdcb71c9177",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      },
+      "commercelake.silver.customers": {
+        "table_id": "5c8446d1-30a9-406a-869b-6b14f7d07e61",
+        "version_before": 1,
+        "version_after": 1,
+        "state_preserved": true
+      },
+      "commercelake.silver.order_items": {
+        "table_id": "045cfc6a-dcf2-4f4f-b295-ce05727e6d12",
+        "version_before": 1,
+        "version_after": 1,
+        "state_preserved": true
+      },
+      "commercelake.silver.orders": {
+        "table_id": "ef25fe11-36ac-4f58-a65b-e043f5cd6f17",
+        "version_before": 1,
+        "version_after": 1,
+        "state_preserved": true
+      },
+      "commercelake.silver.payments": {
+        "table_id": "6a48c5ce-1689-4296-bae4-f792bc8f640c",
+        "version_before": 1,
+        "version_after": 1,
+        "state_preserved": true
+      },
+      "commercelake.silver.products": {
+        "table_id": "8e828da8-3708-4bd4-85a0-eddc279be086",
+        "version_before": 1,
+        "version_after": 1,
+        "state_preserved": true
+      },
+      "commercelake.monitoring.pipeline_runs": {
+        "table_id": "79ebe244-c2a8-4a24-89d2-ec6fb432cadd",
+        "version_before": 52,
+        "version_after": 52,
+        "state_preserved": true
+      },
+      "commercelake.monitoring.ingestion_log": {
+        "table_id": "ef0b9284-3428-4894-aaa7-a79cba30e352",
+        "version_before": 119,
+        "version_after": 119,
+        "state_preserved": true
+      },
+      "commercelake.monitoring.error_log": {
+        "table_id": "0ab39d24-9013-4238-9720-fb191fecba3f",
+        "version_before": 18,
+        "version_after": 18,
+        "state_preserved": true
+      },
+      "commercelake.monitoring.pipeline_checkpoints": {
+        "table_id": "d856b3f9-99ad-4000-b2f3-ea224994103b",
+        "version_before": 0,
+        "version_after": 0,
+        "state_preserved": true
+      }
+    }
+  },
+  "limitations": [
+    "Lineage is declared rather than automatically captured.",
+    "Column-level lineage is not implemented.",
+    "Declared dependencies are not independently verified against executed transformations.",
+    "Monitoring metrics describe historical audit records.",
+    "Historical audit records may include test executions.",
+    "Success rates exclude skipped and unclassified statuses.",
+    "Monitoring views are session-scoped snapshots.",
+    "An empty checkpoint table does not demonstrate production recovery health.",
+    "Automated alert delivery is not implemented.",
+    "Protection checks cover 23 data tables and four monitoring tables.",
+    "Quarantine tables are outside the protection verification scope."
+  ]
+}
