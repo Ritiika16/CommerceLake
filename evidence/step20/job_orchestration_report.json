@@ -1,0 +1,722 @@
+{
+  "project": "CommerceLake",
+  "roadmap_step": 20,
+  "title": "Job Orchestration and Failure Recovery",
+  "generated_at": "2026-12-07T13:51:53.198494+00:00",
+  "execution_mode": "ISOLATED_TEST_ONLY",
+  "summary": {
+    "roadmap_step": 20,
+    "job_id": 286539128630129,
+    "first_run_id": 230224059724115,
+    "replay_run_id": 255152271411539,
+    "pipeline_tasks": 5,
+    "dependency_relationships": 5,
+    "successful_job_runs": 2,
+    "completed_stages": 5,
+    "total_checkpoint_attempts": 6,
+    "automatic_recoveries": 1,
+    "synthetic_target_records": 50,
+    "persistent_checkpoints": 5,
+    "replay_skipped_stages": 5,
+    "replay_new_records": 0,
+    "replay_new_delta_transactions": 0,
+    "replay_modified_checkpoints": 0,
+    "duplicate_record_ids": 0,
+    "uncertain_checkpoints": 0,
+    "permanent_tables_preserved": 30,
+    "production_writes": 0,
+    "production_execution_enabled": false,
+    "isolated_tables_removed": 6,
+    "temporary_jobs_removed": 1,
+    "permanent_tables_preserved_after_cleanup": 30
+  },
+  "job_definition": {
+    "name": "CommerceLake_Orchestration_Test",
+    "max_concurrent_runs": 1,
+    "schedule_enabled": false,
+    "execution_mode": "ISOLATED_TEST_ONLY",
+    "tasks": [
+      {
+        "stage_name": "BRONZE_INGESTION",
+        "task_key": "bronze_ingestion",
+        "notebook": "20_pipeline_task_runner",
+        "depends_on": [],
+        "max_retries": 1,
+        "min_retry_interval_millis": 10000,
+        "timeout_seconds": 600
+      },
+      {
+        "stage_name": "SILVER_TRANSFORMATION",
+        "task_key": "silver_transformation",
+        "notebook": "20_pipeline_task_runner",
+        "depends_on": [
+          "bronze_ingestion"
+        ],
+        "max_retries": 1,
+        "min_retry_interval_millis": 10000,
+        "timeout_seconds": 600
+      },
+      {
+        "stage_name": "GOLD_DIMENSIONS",
+        "task_key": "gold_dimensions",
+        "notebook": "20_pipeline_task_runner",
+        "depends_on": [
+          "silver_transformation"
+        ],
+        "max_retries": 1,
+        "min_retry_interval_millis": 10000,
+        "timeout_seconds": 600
+      },
+      {
+        "stage_name": "GOLD_FACTS",
+        "task_key": "gold_facts",
+        "notebook": "20_pipeline_task_runner",
+        "depends_on": [
+          "silver_transformation",
+          "gold_dimensions"
+        ],
+        "max_retries": 1,
+        "min_retry_interval_millis": 10000,
+        "timeout_seconds": 600
+      },
+      {
+        "stage_name": "GOLD_ANALYTICS",
+        "task_key": "gold_analytics",
+        "notebook": "20_pipeline_task_runner",
+        "depends_on": [
+          "gold_facts"
+        ],
+        "max_retries": 1,
+        "min_retry_interval_millis": 10000,
+        "timeout_seconds": 600
+      }
+    ]
+  },
+  "first_execution": {
+    "run_id": 230224059724115,
+    "result": "SUCCESS",
+    "task_results": [
+      {
+        "task_key": "gold_analytics",
+        "run_id": 293462034744351,
+        "lifecycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "attempt_number": 0,
+        "state_message": ""
+      },
+      {
+        "task_key": "gold_facts",
+        "run_id": 991927337946725,
+        "lifecycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "attempt_number": 0,
+        "state_message": ""
+      },
+      {
+        "task_key": "gold_dimensions",
+        "run_id": 963463087650976,
+        "lifecycle_state": "TERMINATED",
+        "result_state": "FAILED",
+        "attempt_number": 0,
+        "state_message": "Workload failed, see run output for details"
+      },
+      {
+        "task_key": "gold_dimensions",
+        "run_id": 84815884945072,
+        "lifecycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "attempt_number": 1,
+        "state_message": ""
+      },
+      {
+        "task_key": "bronze_ingestion",
+        "run_id": 189950853994958,
+        "lifecycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "attempt_number": 0,
+        "state_message": ""
+      },
+      {
+        "task_key": "silver_transformation",
+        "run_id": 516602987782883,
+        "lifecycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "attempt_number": 0,
+        "state_message": ""
+      }
+    ],
+    "checkpoints": {
+      "SILVER_TRANSFORMATION": {
+        "checkpoint_id": "d43fb657a22cb0e13a0e45bac89732bf2800002b2efaed74aa091797c79a777a",
+        "pipeline_name": "CommerceLake",
+        "batch_id": "TEST-BATCH-0307d6444dcc",
+        "stage_name": "SILVER_TRANSFORMATION",
+        "stage_sequence": 2,
+        "pipeline_run_id": "230224059724115",
+        "input_fingerprint": "db4483c495c6652ede9e4e7a3996eab0bf4f4b7ca90e3759e53be1d44773ee94",
+        "checkpoint_status": "COMPLETED",
+        "attempt_number": 1,
+        "is_test_run": true,
+        "started_at": "2026-12-07 13:36:23.878342",
+        "completed_at": "2026-12-07 13:36:41.069432",
+        "duration_seconds": 17.19109,
+        "input_records": 10,
+        "output_records": 10,
+        "inserted_records": 10,
+        "updated_records": 0,
+        "target_state_json": "{\"table_name\": \"commercelake.silver._job_silver_transformation_0307d6444dcc\", \"table_id\": \"d8a8cca1-75e6-4542-b82b-fdb34666770f\", \"delta_version\": 1, \"records\": 10}",
+        "result_fingerprint": "e698bb7aadae8bc43107f05a5924a71d36ef5df1454050d834e3c9ec7c656cf5",
+        "write_uncertain": false,
+        "error_message": null,
+        "created_at": "2026-12-07 13:36:23.878342",
+        "updated_at": "2026-12-07 13:36:41.069432"
+      },
+      "BRONZE_INGESTION": {
+        "checkpoint_id": "f838c1eb413eac870c60ae190401e009d1a2d6afcf866dcba00e285a80512061",
+        "pipeline_name": "CommerceLake",
+        "batch_id": "TEST-BATCH-0307d6444dcc",
+        "stage_name": "BRONZE_INGESTION",
+        "stage_sequence": 1,
+        "pipeline_run_id": "230224059724115",
+        "input_fingerprint": "45faa9d015a744ac2435a4b50b28b58bc61ebcd7bc77fdddf0d2ea39e5540dc1",
+        "checkpoint_status": "COMPLETED",
+        "attempt_number": 1,
+        "is_test_run": true,
+        "started_at": "2026-12-07 13:35:10.644246",
+        "completed_at": "2026-12-07 13:35:35.662008",
+        "duration_seconds": 25.017762,
+        "input_records": 10,
+        "output_records": 10,
+        "inserted_records": 10,
+        "updated_records": 0,
+        "target_state_json": "{\"table_name\": \"commercelake.bronze._job_bronze_ingestion_0307d6444dcc\", \"table_id\": \"d8e81147-1689-4a69-a20d-c4d6722a8c7f\", \"delta_version\": 1, \"records\": 10}",
+        "result_fingerprint": "80f166d477a5c205a8ef4f3a57be873d04ed9fb75c9302d10e371bead9dd7f1c",
+        "write_uncertain": false,
+        "error_message": null,
+        "created_at": "2026-12-07 13:35:10.644246",
+        "updated_at": "2026-12-07 13:35:35.662008"
+      },
+      "GOLD_DIMENSIONS": {
+        "checkpoint_id": "ed9ff30cbd21a46d89b90c9edcec99cb18137aea3feaffad5309a299d5bfed7c",
+        "pipeline_name": "CommerceLake",
+        "batch_id": "TEST-BATCH-0307d6444dcc",
+        "stage_name": "GOLD_DIMENSIONS",
+        "stage_sequence": 3,
+        "pipeline_run_id": "230224059724115",
+        "input_fingerprint": "449d86ff5591c8dc59783fa873add9ed101d069d6fc8d8894d67e844bfff3653",
+        "checkpoint_status": "COMPLETED",
+        "attempt_number": 2,
+        "is_test_run": true,
+        "started_at": "2026-12-07 13:38:27.326944",
+        "completed_at": "2026-12-07 13:38:46.360197",
+        "duration_seconds": 19.033253,
+        "input_records": 10,
+        "output_records": 10,
+        "inserted_records": 10,
+        "updated_records": 0,
+        "target_state_json": "{\"table_name\": \"commercelake.gold._job_gold_dimensions_0307d6444dcc\", \"table_id\": \"02d4ac65-922a-468c-99e1-0edeb20e6bc1\", \"delta_version\": 1, \"records\": 10}",
+        "result_fingerprint": "55eba26e2e0dc869b15945dca4254daa572c0d766e3355a2fb54805c4ce4fceb",
+        "write_uncertain": false,
+        "error_message": null,
+        "created_at": "2026-12-07 13:37:25.105795",
+        "updated_at": "2026-12-07 13:38:46.360197"
+      },
+      "GOLD_ANALYTICS": {
+        "checkpoint_id": "37133422c5df881e2f87f15c5596b952785b49e49ea8b81bb0252d4852caa8dc",
+        "pipeline_name": "CommerceLake",
+        "batch_id": "TEST-BATCH-0307d6444dcc",
+        "stage_name": "GOLD_ANALYTICS",
+        "stage_sequence": 5,
+        "pipeline_run_id": "230224059724115",
+        "input_fingerprint": "23ca527b34c085cf53be72ff566f491da699058c9ad69dcafad72b3170f218f6",
+        "checkpoint_status": "COMPLETED",
+        "attempt_number": 1,
+        "is_test_run": true,
+        "started_at": "2026-12-07 13:40:40.163299",
+        "completed_at": "2026-12-07 13:40:57.493601",
+        "duration_seconds": 17.330302,
+        "input_records": 10,
+        "output_records": 10,
+        "inserted_records": 10,
+        "updated_records": 0,
+        "target_state_json": "{\"table_name\": \"commercelake.gold._job_gold_analytics_0307d6444dcc\", \"table_id\": \"b1fb5941-5439-43c2-86db-864f4c83d372\", \"delta_version\": 1, \"records\": 10}",
+        "result_fingerprint": "2cc922b76a0d289c50f5d414ec3241464e231f4afab3eb490e4e7c7c40c21728",
+        "write_uncertain": false,
+        "error_message": null,
+        "created_at": "2026-12-07 13:40:40.163299",
+        "updated_at": "2026-12-07 13:40:57.493601"
+      },
+      "GOLD_FACTS": {
+        "checkpoint_id": "a0f8a8d1ea32686606d1f8b0aa3c6cdad8c5c75c7cf61b2bb140c125bfb0d528",
+        "pipeline_name": "CommerceLake",
+        "batch_id": "TEST-BATCH-0307d6444dcc",
+        "stage_name": "GOLD_FACTS",
+        "stage_sequence": 4,
+        "pipeline_run_id": "230224059724115",
+        "input_fingerprint": "ac8638274c70b14adbb76f0efb63af200a9accdfad79eee1767a7f99c9b94db9",
+        "checkpoint_status": "COMPLETED",
+        "attempt_number": 1,
+        "is_test_run": true,
+        "started_at": "2026-12-07 13:39:41.318580",
+        "completed_at": "2026-12-07 13:39:57.296377",
+        "duration_seconds": 15.977797,
+        "input_records": 10,
+        "output_records": 10,
+        "inserted_records": 10,
+        "updated_records": 0,
+        "target_state_json": "{\"table_name\": \"commercelake.gold._job_gold_facts_0307d6444dcc\", \"table_id\": \"a9eb8e93-22c9-413f-a507-cd17ae7c1424\", \"delta_version\": 1, \"records\": 10}",
+        "result_fingerprint": "8d1c6ad0c38ab59d7860e64467f724e1f26d6265e6331f7e329619431788fce1",
+        "write_uncertain": false,
+        "error_message": null,
+        "created_at": "2026-12-07 13:39:41.318580",
+        "updated_at": "2026-12-07 13:39:57.296377"
+      }
+    },
+    "target_states": {
+      "BRONZE_INGESTION": {
+        "table_name": "commercelake.bronze._job_bronze_ingestion_0307d6444dcc",
+        "table_id": "d8e81147-1689-4a69-a20d-c4d6722a8c7f",
+        "delta_version": 1,
+        "records": 10
+      },
+      "SILVER_TRANSFORMATION": {
+        "table_name": "commercelake.silver._job_silver_transformation_0307d6444dcc",
+        "table_id": "d8a8cca1-75e6-4542-b82b-fdb34666770f",
+        "delta_version": 1,
+        "records": 10
+      },
+      "GOLD_DIMENSIONS": {
+        "table_name": "commercelake.gold._job_gold_dimensions_0307d6444dcc",
+        "table_id": "02d4ac65-922a-468c-99e1-0edeb20e6bc1",
+        "delta_version": 1,
+        "records": 10
+      },
+      "GOLD_FACTS": {
+        "table_name": "commercelake.gold._job_gold_facts_0307d6444dcc",
+        "table_id": "a9eb8e93-22c9-413f-a507-cd17ae7c1424",
+        "delta_version": 1,
+        "records": 10
+      },
+      "GOLD_ANALYTICS": {
+        "table_name": "commercelake.gold._job_gold_analytics_0307d6444dcc",
+        "table_id": "b1fb5941-5439-43c2-86db-864f4c83d372",
+        "delta_version": 1,
+        "records": 10
+      }
+    }
+  },
+  "replay_execution": {
+    "run_id": 255152271411539,
+    "result": "SUCCESS",
+    "task_results": [
+      {
+        "task_key": "gold_analytics",
+        "run_id": 624041722569479,
+        "stage": "GOLD_ANALYTICS",
+        "action": "SKIP_COMPLETED",
+        "attempt": 1,
+        "records": 10
+      },
+      {
+        "task_key": "gold_facts",
+        "run_id": 318252770887542,
+        "stage": "GOLD_FACTS",
+        "action": "SKIP_COMPLETED",
+        "attempt": 1,
+        "records": 10
+      },
+      {
+        "task_key": "gold_dimensions",
+        "run_id": 900669590435457,
+        "stage": "GOLD_DIMENSIONS",
+        "action": "SKIP_COMPLETED",
+        "attempt": 2,
+        "records": 10
+      },
+      {
+        "task_key": "bronze_ingestion",
+        "run_id": 624042367781128,
+        "stage": "BRONZE_INGESTION",
+        "action": "SKIP_COMPLETED",
+        "attempt": 1,
+        "records": 10
+      },
+      {
+        "task_key": "silver_transformation",
+        "run_id": 363621674997325,
+        "stage": "SILVER_TRANSFORMATION",
+        "action": "SKIP_COMPLETED",
+        "attempt": 1,
+        "records": 10
+      }
+    ],
+    "before_states": {
+      "commercelake.monitoring._job_checkpoints_0307d6444dcc": {
+        "table_name": "commercelake.monitoring._job_checkpoints_0307d6444dcc",
+        "table_id": "f3a6cb0d-19e8-4e1f-8bad-4ad8740b6d45",
+        "delta_version": 12,
+        "records": 5
+      },
+      "commercelake.bronze._job_bronze_ingestion_0307d6444dcc": {
+        "table_name": "commercelake.bronze._job_bronze_ingestion_0307d6444dcc",
+        "table_id": "d8e81147-1689-4a69-a20d-c4d6722a8c7f",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.silver._job_silver_transformation_0307d6444dcc": {
+        "table_name": "commercelake.silver._job_silver_transformation_0307d6444dcc",
+        "table_id": "d8a8cca1-75e6-4542-b82b-fdb34666770f",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.gold._job_gold_dimensions_0307d6444dcc": {
+        "table_name": "commercelake.gold._job_gold_dimensions_0307d6444dcc",
+        "table_id": "02d4ac65-922a-468c-99e1-0edeb20e6bc1",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.gold._job_gold_facts_0307d6444dcc": {
+        "table_name": "commercelake.gold._job_gold_facts_0307d6444dcc",
+        "table_id": "a9eb8e93-22c9-413f-a507-cd17ae7c1424",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.gold._job_gold_analytics_0307d6444dcc": {
+        "table_name": "commercelake.gold._job_gold_analytics_0307d6444dcc",
+        "table_id": "b1fb5941-5439-43c2-86db-864f4c83d372",
+        "delta_version": 1,
+        "records": 10
+      }
+    },
+    "after_states": {
+      "commercelake.monitoring._job_checkpoints_0307d6444dcc": {
+        "table_name": "commercelake.monitoring._job_checkpoints_0307d6444dcc",
+        "table_id": "f3a6cb0d-19e8-4e1f-8bad-4ad8740b6d45",
+        "delta_version": 12,
+        "records": 5
+      },
+      "commercelake.bronze._job_bronze_ingestion_0307d6444dcc": {
+        "table_name": "commercelake.bronze._job_bronze_ingestion_0307d6444dcc",
+        "table_id": "d8e81147-1689-4a69-a20d-c4d6722a8c7f",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.silver._job_silver_transformation_0307d6444dcc": {
+        "table_name": "commercelake.silver._job_silver_transformation_0307d6444dcc",
+        "table_id": "d8a8cca1-75e6-4542-b82b-fdb34666770f",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.gold._job_gold_dimensions_0307d6444dcc": {
+        "table_name": "commercelake.gold._job_gold_dimensions_0307d6444dcc",
+        "table_id": "02d4ac65-922a-468c-99e1-0edeb20e6bc1",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.gold._job_gold_facts_0307d6444dcc": {
+        "table_name": "commercelake.gold._job_gold_facts_0307d6444dcc",
+        "table_id": "a9eb8e93-22c9-413f-a507-cd17ae7c1424",
+        "delta_version": 1,
+        "records": 10
+      },
+      "commercelake.gold._job_gold_analytics_0307d6444dcc": {
+        "table_name": "commercelake.gold._job_gold_analytics_0307d6444dcc",
+        "table_id": "b1fb5941-5439-43c2-86db-864f4c83d372",
+        "delta_version": 1,
+        "records": 10
+      }
+    },
+    "state_comparison": [
+      {
+        "table_name": "commercelake.monitoring._job_checkpoints_0307d6444dcc",
+        "version_before": 12,
+        "version_after": 12,
+        "records_before": 5,
+        "records_after": 5,
+        "state_preserved": true
+      },
+      {
+        "table_name": "commercelake.bronze._job_bronze_ingestion_0307d6444dcc",
+        "version_before": 1,
+        "version_after": 1,
+        "records_before": 10,
+        "records_after": 10,
+        "state_preserved": true
+      },
+      {
+        "table_name": "commercelake.silver._job_silver_transformation_0307d6444dcc",
+        "version_before": 1,
+        "version_after": 1,
+        "records_before": 10,
+        "records_after": 10,
+        "state_preserved": true
+      },
+      {
+        "table_name": "commercelake.gold._job_gold_dimensions_0307d6444dcc",
+        "version_before": 1,
+        "version_after": 1,
+        "records_before": 10,
+        "records_after": 10,
+        "state_preserved": true
+      },
+      {
+        "table_name": "commercelake.gold._job_gold_facts_0307d6444dcc",
+        "version_before": 1,
+        "version_after": 1,
+        "records_before": 10,
+        "records_after": 10,
+        "state_preserved": true
+      },
+      {
+        "table_name": "commercelake.gold._job_gold_analytics_0307d6444dcc",
+        "version_before": 1,
+        "version_after": 1,
+        "records_before": 10,
+        "records_after": 10,
+        "state_preserved": true
+      }
+    ]
+  },
+  "permanent_table_protection": {
+    "baseline": {
+      "commercelake.bronze.raw_customers": {
+        "table_id": "44e52731-55dc-402f-967f-c36fb96fa404",
+        "delta_version": 7
+      },
+      "commercelake.bronze.raw_order_items": {
+        "table_id": "a2787f23-62d6-46af-baa8-4cb9415b6d67",
+        "delta_version": 4
+      },
+      "commercelake.bronze.raw_orders": {
+        "table_id": "76ff827d-bebc-458b-990a-2bf2fe3a4fc6",
+        "delta_version": 4
+      },
+      "commercelake.bronze.raw_payments": {
+        "table_id": "23d8ee18-0c6c-4aaf-bae0-58a4a556d381",
+        "delta_version": 4
+      },
+      "commercelake.bronze.raw_products": {
+        "table_id": "e77a6454-d739-4888-a4f7-c8e210996a73",
+        "delta_version": 4
+      },
+      "commercelake.silver.customers": {
+        "table_id": "5c8446d1-30a9-406a-869b-6b14f7d07e61",
+        "delta_version": 1
+      },
+      "commercelake.silver.order_items": {
+        "table_id": "045cfc6a-dcf2-4f4f-b295-ce05727e6d12",
+        "delta_version": 1
+      },
+      "commercelake.silver.orders": {
+        "table_id": "ef25fe11-36ac-4f58-a65b-e043f5cd6f17",
+        "delta_version": 1
+      },
+      "commercelake.silver.payments": {
+        "table_id": "6a48c5ce-1689-4296-bae4-f792bc8f640c",
+        "delta_version": 1
+      },
+      "commercelake.silver.products": {
+        "table_id": "8e828da8-3708-4bd4-85a0-eddc279be086",
+        "delta_version": 1
+      },
+      "commercelake.gold.agg_customer_performance": {
+        "table_id": "e8b038fb-06d6-4cba-aa68-7ee0d9ec103d",
+        "delta_version": 0
+      },
+      "commercelake.gold.agg_daily_sales": {
+        "table_id": "06b64441-b653-41fb-8551-394e3902b7dc",
+        "delta_version": 0
+      },
+      "commercelake.gold.agg_monthly_sales": {
+        "table_id": "a77aa139-f451-4e15-94b7-1f1c584b82a0",
+        "delta_version": 0
+      },
+      "commercelake.gold.agg_payment_performance": {
+        "table_id": "871dc52e-2d45-4cf0-848c-3571b3762f83",
+        "delta_version": 0
+      },
+      "commercelake.gold.agg_product_performance": {
+        "table_id": "34577a56-7a4d-47ff-8bdd-199231d077ca",
+        "delta_version": 0
+      },
+      "commercelake.gold.dim_channel": {
+        "table_id": "fc005900-bac1-4690-934d-7ba1bf92b389",
+        "delta_version": 0
+      },
+      "commercelake.gold.dim_customer": {
+        "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+        "delta_version": 0
+      },
+      "commercelake.gold.dim_date": {
+        "table_id": "c25095a4-7c6a-42be-8498-e1d53ffc7c3e",
+        "delta_version": 0
+      },
+      "commercelake.gold.dim_payment_method": {
+        "table_id": "495f5f7e-4fd3-4bd5-969c-ce57360fe902",
+        "delta_version": 0
+      },
+      "commercelake.gold.dim_product": {
+        "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+        "delta_version": 0
+      },
+      "commercelake.gold.fact_orders": {
+        "table_id": "8cd0e4bc-f528-411b-aea7-f432e72f54ce",
+        "delta_version": 0
+      },
+      "commercelake.gold.fact_payments": {
+        "table_id": "2cc53b04-6626-4baf-a3e6-b8e15e0e8028",
+        "delta_version": 0
+      },
+      "commercelake.gold.fact_sales": {
+        "table_id": "3a87c4cc-1e3a-4217-994b-ecdcb71c9177",
+        "delta_version": 0
+      },
+      "commercelake.monitoring.error_log": {
+        "table_id": "0ab39d24-9013-4238-9720-fb191fecba3f",
+        "delta_version": 18
+      },
+      "commercelake.monitoring.ingestion_log": {
+        "table_id": "ef0b9284-3428-4894-aaa7-a79cba30e352",
+        "delta_version": 119
+      },
+      "commercelake.monitoring.pipeline_checkpoints": {
+        "table_id": "d856b3f9-99ad-4000-b2f3-ea224994103b",
+        "delta_version": 0
+      },
+      "commercelake.monitoring.pipeline_runs": {
+        "table_id": "79ebe244-c2a8-4a24-89d2-ec6fb432cadd",
+        "delta_version": 52
+      },
+      "commercelake.quarantine.quarantine_records": {
+        "table_id": "298c216a-66c5-45cd-ae35-2b5c097d31d2",
+        "delta_version": 0
+      },
+      "commercelake.quarantine.quarantine_reprocessing_history": {
+        "table_id": "557c2727-3925-4962-999d-688d3840c55c",
+        "delta_version": 0
+      },
+      "commercelake.quarantine.quarantine_violations": {
+        "table_id": "e3f2e88c-e56a-4e2f-b512-9e7cd38118bb",
+        "delta_version": 0
+      }
+    },
+    "first_run": {
+      "commercelake.bronze.raw_customers": true,
+      "commercelake.bronze.raw_order_items": true,
+      "commercelake.bronze.raw_orders": true,
+      "commercelake.bronze.raw_payments": true,
+      "commercelake.bronze.raw_products": true,
+      "commercelake.silver.customers": true,
+      "commercelake.silver.order_items": true,
+      "commercelake.silver.orders": true,
+      "commercelake.silver.payments": true,
+      "commercelake.silver.products": true,
+      "commercelake.gold.agg_customer_performance": true,
+      "commercelake.gold.agg_daily_sales": true,
+      "commercelake.gold.agg_monthly_sales": true,
+      "commercelake.gold.agg_payment_performance": true,
+      "commercelake.gold.agg_product_performance": true,
+      "commercelake.gold.dim_channel": true,
+      "commercelake.gold.dim_customer": true,
+      "commercelake.gold.dim_date": true,
+      "commercelake.gold.dim_payment_method": true,
+      "commercelake.gold.dim_product": true,
+      "commercelake.gold.fact_orders": true,
+      "commercelake.gold.fact_payments": true,
+      "commercelake.gold.fact_sales": true,
+      "commercelake.monitoring.error_log": true,
+      "commercelake.monitoring.ingestion_log": true,
+      "commercelake.monitoring.pipeline_checkpoints": true,
+      "commercelake.monitoring.pipeline_runs": true,
+      "commercelake.quarantine.quarantine_records": true,
+      "commercelake.quarantine.quarantine_reprocessing_history": true,
+      "commercelake.quarantine.quarantine_violations": true
+    },
+    "replay": {
+      "commercelake.bronze.raw_customers": true,
+      "commercelake.bronze.raw_order_items": true,
+      "commercelake.bronze.raw_orders": true,
+      "commercelake.bronze.raw_payments": true,
+      "commercelake.bronze.raw_products": true,
+      "commercelake.silver.customers": true,
+      "commercelake.silver.order_items": true,
+      "commercelake.silver.orders": true,
+      "commercelake.silver.payments": true,
+      "commercelake.silver.products": true,
+      "commercelake.gold.agg_customer_performance": true,
+      "commercelake.gold.agg_daily_sales": true,
+      "commercelake.gold.agg_monthly_sales": true,
+      "commercelake.gold.agg_payment_performance": true,
+      "commercelake.gold.agg_product_performance": true,
+      "commercelake.gold.dim_channel": true,
+      "commercelake.gold.dim_customer": true,
+      "commercelake.gold.dim_date": true,
+      "commercelake.gold.dim_payment_method": true,
+      "commercelake.gold.dim_product": true,
+      "commercelake.gold.fact_orders": true,
+      "commercelake.gold.fact_payments": true,
+      "commercelake.gold.fact_sales": true,
+      "commercelake.monitoring.error_log": true,
+      "commercelake.monitoring.ingestion_log": true,
+      "commercelake.monitoring.pipeline_checkpoints": true,
+      "commercelake.monitoring.pipeline_runs": true,
+      "commercelake.quarantine.quarantine_records": true,
+      "commercelake.quarantine.quarantine_reprocessing_history": true,
+      "commercelake.quarantine.quarantine_violations": true
+    },
+    "after_cleanup": {
+      "commercelake.bronze.raw_customers": true,
+      "commercelake.bronze.raw_order_items": true,
+      "commercelake.bronze.raw_orders": true,
+      "commercelake.bronze.raw_payments": true,
+      "commercelake.bronze.raw_products": true,
+      "commercelake.silver.customers": true,
+      "commercelake.silver.order_items": true,
+      "commercelake.silver.orders": true,
+      "commercelake.silver.payments": true,
+      "commercelake.silver.products": true,
+      "commercelake.gold.agg_customer_performance": true,
+      "commercelake.gold.agg_daily_sales": true,
+      "commercelake.gold.agg_monthly_sales": true,
+      "commercelake.gold.agg_payment_performance": true,
+      "commercelake.gold.agg_product_performance": true,
+      "commercelake.gold.dim_channel": true,
+      "commercelake.gold.dim_customer": true,
+      "commercelake.gold.dim_date": true,
+      "commercelake.gold.dim_payment_method": true,
+      "commercelake.gold.dim_product": true,
+      "commercelake.gold.fact_orders": true,
+      "commercelake.gold.fact_payments": true,
+      "commercelake.gold.fact_sales": true,
+      "commercelake.monitoring.error_log": true,
+      "commercelake.monitoring.ingestion_log": true,
+      "commercelake.monitoring.pipeline_checkpoints": true,
+      "commercelake.monitoring.pipeline_runs": true,
+      "commercelake.quarantine.quarantine_records": true,
+      "commercelake.quarantine.quarantine_reprocessing_history": true,
+      "commercelake.quarantine.quarantine_violations": true
+    }
+  },
+  "limitations": [
+    "Stage workloads use deterministic synthetic data.",
+    "Production Bronze Silver and Gold transformations are not connected to this job.",
+    "Automatic recovery tested for a controlled pre-write failure.",
+    "Concurrent writers were not tested.",
+    "Automatic reconciliation after uncertain writes was not demonstrated.",
+    "Checkpoint and target writes are separate Delta transactions.",
+    "Checkpoint records preserve the latest attempt rather than complete attempt history.",
+    "No exactly-once production guarantee is claimed."
+  ],
+  "cleanup": {
+    "status": "COMPLETED",
+    "removed_tables": [
+      "commercelake.monitoring._job_checkpoints_0307d6444dcc",
+      "commercelake.bronze._job_bronze_ingestion_0307d6444dcc",
+      "commercelake.silver._job_silver_transformation_0307d6444dcc",
+      "commercelake.gold._job_gold_dimensions_0307d6444dcc",
+      "commercelake.gold._job_gold_facts_0307d6444dcc",
+      "commercelake.gold._job_gold_analytics_0307d6444dcc"
+    ],
+    "temporary_job_removed": true
+  }
+}
