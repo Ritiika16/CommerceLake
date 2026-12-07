@@ -1,0 +1,218 @@
+{
+    "baseline_reports": {
+        "dim_customer": {
+            "current_records": 1210,
+            "delta_version": 0,
+            "format": "delta",
+            "historical_records": 0,
+            "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+            "table_name": "commercelake.gold.dim_customer",
+            "total_records": 1210,
+            "tracked_attributes": [
+                "city",
+                "state",
+                "country",
+                "postal_code",
+                "customer_segment",
+                "is_active"
+            ]
+        },
+        "dim_product": {
+            "current_records": 250,
+            "delta_version": 0,
+            "format": "delta",
+            "historical_records": 0,
+            "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+            "table_name": "commercelake.gold.dim_product",
+            "total_records": 250,
+            "tracked_attributes": [
+                "category",
+                "brand",
+                "unit_price",
+                "cost_price",
+                "currency",
+                "is_active"
+            ]
+        }
+    },
+    "change_detection_reports": {
+        "dim_customer": {
+            "INSERT": 0,
+            "TOTAL": 1210,
+            "UNCHANGED": 1210,
+            "UPDATE": 0
+        },
+        "dim_product": {
+            "INSERT": 0,
+            "TOTAL": 250,
+            "UNCHANGED": 250,
+            "UPDATE": 0
+        }
+    },
+    "cleanup": {
+        "permanent_dimensions_preserved": true,
+        "removed_tables": [
+            {
+                "status": "REMOVED",
+                "table_name": "commercelake.gold._scd2_test_dim_customer_dfbb386875c7"
+            },
+            {
+                "status": "REMOVED",
+                "table_name": "commercelake.gold._scd2_test_dim_product_dfbb386875c7"
+            }
+        ],
+        "test_tables_removed": 2
+    },
+    "completed_at": "2026-12-07T12:09:45.894301+00:00",
+    "configuration": {
+        "attribute_hash_algorithm": "SHA256",
+        "dimensions": [
+            "dim_customer",
+            "dim_product"
+        ],
+        "execution_scope": "ISOLATED_SYNTHETIC_TESTS",
+        "interval_type": "HALF_OPEN",
+        "surrogate_key_algorithm": "SHA256"
+    },
+    "framework_version": "1.0.0",
+    "limitations": [
+        "Actual MERGE execution validated on isolated test tables.",
+        "Historical attributes before initial bootstrap are unavailable.",
+        "Late-arriving historical changes are not implemented.",
+        "Concurrent writer safety has not been validated.",
+        "Untracked attribute changes do not create new versions.",
+        "Production incremental dimension updates are not activated."
+    ],
+    "merge_reports": {
+        "dim_customer": {
+            "classification": {
+                "INSERT": 1,
+                "TOTAL": 3,
+                "UNCHANGED": 1,
+                "UPDATE": 1
+            },
+            "dimension": "dim_customer",
+            "expired_versions": 1,
+            "inserted_versions": 2,
+            "status": "MERGED",
+            "version_after": 1,
+            "version_before": 0
+        },
+        "dim_product": {
+            "classification": {
+                "INSERT": 1,
+                "TOTAL": 3,
+                "UNCHANGED": 1,
+                "UPDATE": 1
+            },
+            "dimension": "dim_product",
+            "expired_versions": 1,
+            "inserted_versions": 2,
+            "status": "MERGED",
+            "version_after": 1,
+            "version_before": 0
+        }
+    },
+    "project": "CommerceLake",
+    "roadmap_step": 15,
+    "step_name": "Slowly Changing Dimension Type 2",
+    "summary": {
+        "baseline_records": 1460,
+        "changed_business_keys": 2,
+        "dimensions_processed": 2,
+        "expired_versions": 2,
+        "historical_lookup_cases": 14,
+        "inserted_versions": 4,
+        "new_business_keys": 2,
+        "passed_checks": 28,
+        "permanent_dimension_writes": 0,
+        "permanent_dimensions_preserved": true,
+        "replay_delta_writes": 0,
+        "validation_checks": 28
+    },
+    "test_run_id": "dfbb386875c7",
+    "validation_reports": {
+        "dim_customer": {
+            "checks": {
+                "attribute_hash_integrity": true,
+                "current_record_count": true,
+                "current_source_reconciliation": true,
+                "historical_attributes_preserved": true,
+                "historical_lookup": true,
+                "historical_record_count": true,
+                "idempotent_replay": true,
+                "one_current_version": true,
+                "surrogate_key_integrity": true,
+                "total_record_count": true,
+                "unaffected_records_preserved": true,
+                "unique_surrogate_keys": true,
+                "valid_historical_intervals": true,
+                "version_sequence": true
+            },
+            "current_records": 1211,
+            "historical_lookup_cases": 7,
+            "historical_records": 1,
+            "passed_checks": 14,
+            "replay_report": {
+                "classification": {
+                    "INSERT": 0,
+                    "TOTAL": 3,
+                    "UNCHANGED": 3,
+                    "UPDATE": 0
+                },
+                "dimension": "dim_customer",
+                "expired_versions": 0,
+                "inserted_versions": 0,
+                "status": "NO_CHANGES",
+                "version_after": 1,
+                "version_before": 1
+            },
+            "table_name": "commercelake.gold._scd2_test_dim_customer_dfbb386875c7",
+            "total_checks": 14,
+            "total_records": 1212,
+            "version_after_replay": 1,
+            "version_before_replay": 1
+        },
+        "dim_product": {
+            "checks": {
+                "attribute_hash_integrity": true,
+                "current_record_count": true,
+                "current_source_reconciliation": true,
+                "historical_attributes_preserved": true,
+                "historical_lookup": true,
+                "historical_record_count": true,
+                "idempotent_replay": true,
+                "one_current_version": true,
+                "surrogate_key_integrity": true,
+                "total_record_count": true,
+                "unaffected_records_preserved": true,
+                "unique_surrogate_keys": true,
+                "valid_historical_intervals": true,
+                "version_sequence": true
+            },
+            "current_records": 251,
+            "historical_lookup_cases": 7,
+            "historical_records": 1,
+            "passed_checks": 14,
+            "replay_report": {
+                "classification": {
+                    "INSERT": 0,
+                    "TOTAL": 3,
+                    "UNCHANGED": 3,
+                    "UPDATE": 0
+                },
+                "dimension": "dim_product",
+                "expired_versions": 0,
+                "inserted_versions": 0,
+                "status": "NO_CHANGES",
+                "version_after": 1,
+                "version_before": 1
+            },
+            "table_name": "commercelake.gold._scd2_test_dim_product_dfbb386875c7",
+            "total_checks": 14,
+            "total_records": 252,
+            "version_after_replay": 1,
+            "version_before_replay": 1
+        }
+    }
+}
