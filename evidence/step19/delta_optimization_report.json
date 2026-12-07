@@ -1,0 +1,4186 @@
+{
+    "additional_protected_tables": {
+        "commercelake.monitoring.error_log": {
+            "delta_version": 18,
+            "table_id": "0ab39d24-9013-4238-9720-fb191fecba3f"
+        },
+        "commercelake.monitoring.ingestion_log": {
+            "delta_version": 119,
+            "table_id": "ef0b9284-3428-4894-aaa7-a79cba30e352"
+        },
+        "commercelake.monitoring.pipeline_checkpoints": {
+            "delta_version": 0,
+            "table_id": "d856b3f9-99ad-4000-b2f3-ea224994103b"
+        },
+        "commercelake.monitoring.pipeline_runs": {
+            "delta_version": 52,
+            "table_id": "79ebe244-c2a8-4a24-89d2-ec6fb432cadd"
+        },
+        "commercelake.quarantine.quarantine_records": {
+            "delta_version": 0,
+            "table_id": "298c216a-66c5-45cd-ae35-2b5c097d31d2"
+        },
+        "commercelake.quarantine.quarantine_reprocessing_history": {
+            "delta_version": 0,
+            "table_id": "557c2727-3925-4962-999d-688d3840c55c"
+        },
+        "commercelake.quarantine.quarantine_violations": {
+            "delta_version": 0,
+            "table_id": "e3f2e88c-e56a-4e2f-b512-9e7cd38118bb"
+        }
+    },
+    "benchmark_configuration": {
+        "aggregation_column": "net_amount",
+        "benchmark_table": "commercelake.gold._optimization_test_c84658b2f37d",
+        "benchmark_table_id": "9936d87b-1652-4c8a-848c-adbaf6a3812c",
+        "execution_mode": "ISOLATED_TEST_ONLY",
+        "filter_column": "product_key",
+        "filter_value": "746c18982d779c2ce4574b2f92e96fb66f4cdce94bb352ad7bdd45a93e7100e0",
+        "measured_runs": 5,
+        "requested_initial_write_partitions": 32,
+        "source_records": 12024,
+        "source_table": "commercelake.gold.fact_sales",
+        "source_version": 0,
+        "synthetic_target_records": 200000,
+        "warmup_runs": 2
+    },
+    "cleanup": {
+        "permanent_table_verification": {
+            "commercelake.bronze.raw_customers": true,
+            "commercelake.bronze.raw_order_items": true,
+            "commercelake.bronze.raw_orders": true,
+            "commercelake.bronze.raw_payments": true,
+            "commercelake.bronze.raw_products": true,
+            "commercelake.gold.agg_customer_performance": true,
+            "commercelake.gold.agg_daily_sales": true,
+            "commercelake.gold.agg_monthly_sales": true,
+            "commercelake.gold.agg_payment_performance": true,
+            "commercelake.gold.agg_product_performance": true,
+            "commercelake.gold.dim_channel": true,
+            "commercelake.gold.dim_customer": true,
+            "commercelake.gold.dim_date": true,
+            "commercelake.gold.dim_payment_method": true,
+            "commercelake.gold.dim_product": true,
+            "commercelake.gold.fact_orders": true,
+            "commercelake.gold.fact_payments": true,
+            "commercelake.gold.fact_sales": true,
+            "commercelake.monitoring.error_log": true,
+            "commercelake.monitoring.ingestion_log": true,
+            "commercelake.monitoring.pipeline_checkpoints": true,
+            "commercelake.monitoring.pipeline_runs": true,
+            "commercelake.quarantine.quarantine_records": true,
+            "commercelake.quarantine.quarantine_reprocessing_history": true,
+            "commercelake.quarantine.quarantine_violations": true,
+            "commercelake.silver.customers": true,
+            "commercelake.silver.order_items": true,
+            "commercelake.silver.orders": true,
+            "commercelake.silver.payments": true,
+            "commercelake.silver.products": true
+        },
+        "removed_table_count": 1,
+        "removed_tables": [
+            "commercelake.gold._optimization_test_c84658b2f37d"
+        ],
+        "status": "COMPLETED"
+    },
+    "compaction": {
+        "after_state": {
+            "active_files": 1,
+            "average_file_bytes": 3610325.0,
+            "average_file_kib": 3525.708,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 1,
+            "format": "delta",
+            "partition_columns": [],
+            "records": 200000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "benchmark_id",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 3610325,
+            "size_mib": 3.443074,
+            "table_id": "9936d87b-1652-4c8a-848c-adbaf6a3812c",
+            "table_name": "commercelake.gold._optimization_test_c84658b2f37d"
+        },
+        "before_state": {
+            "active_files": 32,
+            "average_file_bytes": 199560.66,
+            "average_file_kib": 194.8835,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 0,
+            "format": "delta",
+            "partition_columns": [],
+            "records": 200000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "benchmark_id",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 6385941,
+            "size_mib": 6.090108,
+            "table_id": "9936d87b-1652-4c8a-848c-adbaf6a3812c",
+            "table_name": "commercelake.gold._optimization_test_c84658b2f37d"
+        },
+        "operation_duration_seconds": 4.041580168999985,
+        "operation_results": [
+            {
+                "metrics": {
+                    "autoCompactParallelismStats": null,
+                    "clusteringMetrics": null,
+                    "clusteringStats": null,
+                    "deletionVectorStats": {
+                        "numDeletionVectorRowsRemoved": 0,
+                        "numDeletionVectorsRemoved": 0
+                    },
+                    "endTimeMs": 1796649195936,
+                    "fileAgeHistogram": null,
+                    "filesAdded": {
+                        "avg": 3610325.0,
+                        "max": 3610325,
+                        "min": 3610325,
+                        "totalFiles": 1,
+                        "totalSize": 3610325
+                    },
+                    "filesRemoved": {
+                        "avg": 199560.65625,
+                        "max": 203802,
+                        "min": 194852,
+                        "totalFiles": 32,
+                        "totalSize": 6385941
+                    },
+                    "numBatches": 1,
+                    "numBins": 0,
+                    "numBytesSkippedToReduceWriteAmplification": 0,
+                    "numFilesAdded": 1,
+                    "numFilesRemoved": 32,
+                    "numFilesSkippedToReduceWriteAmplification": 0,
+                    "numFilesSortedWithinFiles": 0,
+                    "numTableColumns": 18,
+                    "numTableColumnsWithStats": 18,
+                    "partitionsOptimized": 0,
+                    "preserveInsertionOrder": true,
+                    "recompressionCodec": null,
+                    "skippedArchivedFiles": 0,
+                    "startTimeMs": 1796649193298,
+                    "totalClusterParallelism": 8,
+                    "totalConsideredFiles": 32,
+                    "totalFilesSkipped": 0,
+                    "totalScheduledTasks": 1,
+                    "totalTaskExecutionTimeMs": 619,
+                    "zOrderStats": null
+                },
+                "path": ""
+            }
+        ],
+        "performance_report": {
+            "FILTERED_AGGREGATION": {
+                "after_median_ms": 376.7353,
+                "before_median_ms": 457.4417,
+                "latency_reduction_percentage": 17.643,
+                "speedup": 1.2142
+            },
+            "GROUPED_AGGREGATION": {
+                "after_median_ms": 401.8299,
+                "before_median_ms": 446.607,
+                "latency_reduction_percentage": 10.0261,
+                "speedup": 1.1114
+            }
+        },
+        "permanent_table_protection": {
+            "commercelake.bronze.raw_customers": true,
+            "commercelake.bronze.raw_order_items": true,
+            "commercelake.bronze.raw_orders": true,
+            "commercelake.bronze.raw_payments": true,
+            "commercelake.bronze.raw_products": true,
+            "commercelake.gold.agg_customer_performance": true,
+            "commercelake.gold.agg_daily_sales": true,
+            "commercelake.gold.agg_monthly_sales": true,
+            "commercelake.gold.agg_payment_performance": true,
+            "commercelake.gold.agg_product_performance": true,
+            "commercelake.gold.dim_channel": true,
+            "commercelake.gold.dim_customer": true,
+            "commercelake.gold.dim_date": true,
+            "commercelake.gold.dim_payment_method": true,
+            "commercelake.gold.dim_product": true,
+            "commercelake.gold.fact_orders": true,
+            "commercelake.gold.fact_payments": true,
+            "commercelake.gold.fact_sales": true,
+            "commercelake.monitoring.error_log": true,
+            "commercelake.monitoring.ingestion_log": true,
+            "commercelake.monitoring.pipeline_checkpoints": true,
+            "commercelake.monitoring.pipeline_runs": true,
+            "commercelake.quarantine.quarantine_records": true,
+            "commercelake.quarantine.quarantine_reprocessing_history": true,
+            "commercelake.quarantine.quarantine_violations": true,
+            "commercelake.silver.customers": true,
+            "commercelake.silver.order_items": true,
+            "commercelake.silver.orders": true,
+            "commercelake.silver.payments": true,
+            "commercelake.silver.products": true
+        },
+        "post_compaction_benchmark": {
+            "FILTERED_AGGREGATION": {
+                "durations_ms": [
+                    355.856,
+                    387.3727,
+                    376.7353,
+                    358.7912,
+                    422.4471
+                ],
+                "maximum_ms": 422.4471,
+                "mean_ms": 380.2405,
+                "measured_runs": 5,
+                "median_ms": 376.7353,
+                "minimum_ms": 355.856,
+                "query_result": [
+                    {
+                        "matched_records": 1780,
+                        "total_net_amount": "452590.93"
+                    }
+                ],
+                "warmup_runs": 2
+            },
+            "GROUPED_AGGREGATION": {
+                "durations_ms": [
+                    491.448,
+                    385.0516,
+                    379.1507,
+                    512.8504,
+                    401.8299
+                ],
+                "maximum_ms": 512.8504,
+                "mean_ms": 434.0661,
+                "measured_runs": 5,
+                "median_ms": 401.8299,
+                "minimum_ms": 379.1507,
+                "query_result": [
+                    {
+                        "currency": "USD",
+                        "order_status": "Cancelled",
+                        "record_count": 13812,
+                        "total_net_amount": "8744205.56"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Delivered",
+                        "record_count": 140665,
+                        "total_net_amount": "82282075.44"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Processing",
+                        "record_count": 15291,
+                        "total_net_amount": "8914991.88"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Returned",
+                        "record_count": 10580,
+                        "total_net_amount": "6192356.85"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Shipped",
+                        "record_count": 19652,
+                        "total_net_amount": "11909482.25"
+                    }
+                ],
+                "warmup_runs": 2
+            }
+        },
+        "pre_compaction_benchmark": {
+            "FILTERED_AGGREGATION": {
+                "durations_ms": [
+                    463.1233,
+                    457.4417,
+                    479.2822,
+                    428.0516,
+                    449.4624
+                ],
+                "maximum_ms": 479.2822,
+                "mean_ms": 455.4722,
+                "measured_runs": 5,
+                "median_ms": 457.4417,
+                "minimum_ms": 428.0516,
+                "query_result": [
+                    {
+                        "matched_records": 1780,
+                        "total_net_amount": "452590.93"
+                    }
+                ],
+                "warmup_runs": 2
+            },
+            "GROUPED_AGGREGATION": {
+                "durations_ms": [
+                    471.3691,
+                    439.6885,
+                    409.4931,
+                    446.607,
+                    468.1965
+                ],
+                "maximum_ms": 471.3691,
+                "mean_ms": 447.0708,
+                "measured_runs": 5,
+                "median_ms": 446.607,
+                "minimum_ms": 409.4931,
+                "query_result": [
+                    {
+                        "currency": "USD",
+                        "order_status": "Cancelled",
+                        "record_count": 13812,
+                        "total_net_amount": "8744205.56"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Delivered",
+                        "record_count": 140665,
+                        "total_net_amount": "82282075.44"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Processing",
+                        "record_count": 15291,
+                        "total_net_amount": "8914991.88"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Returned",
+                        "record_count": 10580,
+                        "total_net_amount": "6192356.85"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Shipped",
+                        "record_count": 19652,
+                        "total_net_amount": "11909482.25"
+                    }
+                ],
+                "warmup_runs": 2
+            }
+        },
+        "storage_report": {
+            "average_file_kib_after": 3525.708,
+            "average_file_kib_before": 194.8835,
+            "bytes_after": 3610325,
+            "bytes_before": 6385941,
+            "compaction_observed": true,
+            "delta_version_after": 1,
+            "delta_version_before": 0,
+            "file_reduction_percentage": 96.875,
+            "files_after": 1,
+            "files_before": 32,
+            "files_removed_net": 31,
+            "storage_reduction_percentage": 43.4645
+        },
+        "validation_results": {
+            "All 30 permanent tables preserved": true,
+            "Benchmark IDs are unique": true,
+            "Benchmark IDs remain unique": true,
+            "Benchmark dataset contains 200,000 records": true,
+            "Delta table identity preserved": true,
+            "FILTERED_AGGREGATION - query results unchanged": true,
+            "GROUPED_AGGREGATION - query results unchanged": true,
+            "No records added or modified during optimization": true,
+            "No records lost during optimization": true,
+            "Permanent table optimization blocked": true,
+            "Persisted benchmark record count reconciled": true,
+            "Record count preserved after optimization": true,
+            "Schema preserved after optimization": true
+        }
+    },
+    "completed_at": "2026-12-07T13:17:23.628133+00:00",
+    "contract_sha256": "a657d7de9675e95eac59e3027461fe4d5d96c7d23148d6eb92f5acbeccb341b4",
+    "engineering_findings": [
+        "Delta OPTIMIZE reduced active file count from 32 to 1 while preserving all records.",
+        "File compaction reduced active storage size and observed median query latency.",
+        "The Z-ORDER command completed without an observed new Delta transaction.",
+        "File-level data skipping benefits were not demonstrated on the single-file layout.",
+        "Compaction was sufficient for this particular benchmark workload."
+    ],
+    "final_benchmark_state": {
+        "active_files": 1,
+        "average_file_bytes": 3610325.0,
+        "average_file_kib": 3525.708,
+        "clustering_columns": [],
+        "columns": 18,
+        "delta_version": 1,
+        "format": "delta",
+        "partition_columns": [],
+        "records": 200000,
+        "schema_json": {
+            "fields": [
+                {
+                    "metadata": {},
+                    "name": "benchmark_id",
+                    "nullable": true,
+                    "type": "long"
+                },
+                {
+                    "metadata": {},
+                    "name": "order_item_id",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "channel_key",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "customer_key",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "order_date_key",
+                    "nullable": true,
+                    "type": "integer"
+                },
+                {
+                    "metadata": {},
+                    "name": "product_key",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "order_id",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "order_status",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "currency",
+                    "nullable": true,
+                    "type": "string"
+                },
+                {
+                    "metadata": {},
+                    "name": "quantity",
+                    "nullable": true,
+                    "type": "integer"
+                },
+                {
+                    "metadata": {},
+                    "name": "unit_price",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "cost_price",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "discount_percentage",
+                    "nullable": true,
+                    "type": "decimal(5,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "gross_amount",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "discount_amount",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "net_amount",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "total_cost",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                },
+                {
+                    "metadata": {},
+                    "name": "profit_amount",
+                    "nullable": true,
+                    "type": "decimal(18,2)"
+                }
+            ],
+            "type": "struct"
+        },
+        "size_bytes": 3610325,
+        "size_mib": 3.443074,
+        "table_id": "9936d87b-1652-4c8a-848c-adbaf6a3812c",
+        "table_name": "commercelake.gold._optimization_test_c84658b2f37d"
+    },
+    "framework_version": "1.0.0",
+    "layer_storage_summaries": {
+        "bronze": {
+            "active_files": 11,
+            "average_file_kib": 143.2976,
+            "records": 25484,
+            "size_bytes": 1614104,
+            "size_mib": 1.53933,
+            "tables": 5
+        },
+        "gold": {
+            "active_files": 14,
+            "average_file_kib": 65.0555,
+            "records": 28894,
+            "size_bytes": 932635,
+            "size_mib": 0.88943,
+            "tables": 13
+        },
+        "silver": {
+            "active_files": 5,
+            "average_file_kib": 293.0463,
+            "records": 25484,
+            "size_bytes": 1500397,
+            "size_mib": 1.43089,
+            "tables": 5
+        }
+    },
+    "limitations": [
+        "Benchmark records repeat existing sales data with unique synthetic benchmark identifiers.",
+        "The benchmark does not represent 200,000 independent business transactions.",
+        "The global row-number window used for dataset generation may not scale to large source tables.",
+        "Only two aggregation workloads were benchmarked.",
+        "Each workload used two warm-up executions and five measured executions per stage.",
+        "Serverless caching, execution overhead and resource variability may influence latency.",
+        "Benchmark stages were executed sequentially without randomized or interleaved trials.",
+        "Observed latency changes do not establish isolated causal performance improvements.",
+        "Storage reduction refers to active Delta files, not total historical physical storage.",
+        "Z-ORDER physical reorganization and file skipping improvements were not demonstrated.",
+        "Permanent table optimization was disabled.",
+        "VACUUM was intentionally excluded to preserve historical snapshots during validation."
+    ],
+    "optimization_candidates": [
+        {
+            "active_files": 3,
+            "average_file_kib": 35.126,
+            "reason": "Multiple files with small average size",
+            "size_mib": 0.102908,
+            "table_name": "commercelake.bronze.raw_customers"
+        },
+        {
+            "active_files": 2,
+            "average_file_kib": 340.1934,
+            "reason": "Multiple files with small average size",
+            "size_mib": 0.66444,
+            "table_name": "commercelake.bronze.raw_order_items"
+        },
+        {
+            "active_files": 2,
+            "average_file_kib": 178.8237,
+            "reason": "Multiple files with small average size",
+            "size_mib": 0.349265,
+            "table_name": "commercelake.bronze.raw_orders"
+        },
+        {
+            "active_files": 2,
+            "average_file_kib": 202.583,
+            "reason": "Multiple files with small average size",
+            "size_mib": 0.39567,
+            "table_name": "commercelake.bronze.raw_payments"
+        },
+        {
+            "active_files": 2,
+            "average_file_kib": 13.8477,
+            "reason": "Multiple files with small average size",
+            "size_mib": 0.027046,
+            "table_name": "commercelake.bronze.raw_products"
+        },
+        {
+            "active_files": 2,
+            "average_file_kib": 3.7358,
+            "reason": "Multiple files with small average size",
+            "size_mib": 0.007297,
+            "table_name": "commercelake.gold.dim_date"
+        }
+    ],
+    "optimization_contract": {
+        "benchmark_config": {
+            "aggregation_column": "net_amount",
+            "execution_mode": "ISOLATED_TEST_ONLY",
+            "filter_column": "product_key",
+            "measured_runs": 5,
+            "requested_initial_write_partitions": 32,
+            "source_table": "commercelake.gold.fact_sales",
+            "synthetic_target_records": 200000,
+            "warmup_runs": 2
+        },
+        "framework_version": "1.0.0",
+        "optimization_policy": {
+            "benchmark_measured_runs": 5,
+            "benchmark_statistic": "MEDIAN",
+            "benchmark_warmup_runs": 2,
+            "file_compaction_enabled": true,
+            "isolated_benchmark_required": true,
+            "preserve_business_keys": true,
+            "preserve_record_payloads": true,
+            "production_optimization_enabled": false,
+            "require_query_result_equality": true,
+            "vacuum_enabled": false,
+            "zorder_benchmark_enabled": true
+        },
+        "project": "CommerceLake",
+        "small_file_screening_threshold_bytes": 16777216
+    },
+    "project": "CommerceLake",
+    "roadmap_step": 19,
+    "run_id": "4999d8af-8c22-4e7e-a011-f8fc29c798d4",
+    "stage_comparison": [
+        {
+            "active_files": 32,
+            "filtered_query_ms": 457.4417,
+            "grouped_query_ms": 446.607,
+            "stage": "ORIGINAL",
+            "storage_mib": 6.090108
+        },
+        {
+            "active_files": 1,
+            "filtered_query_ms": 376.7353,
+            "grouped_query_ms": 401.8299,
+            "stage": "COMPACTED",
+            "storage_mib": 3.443074
+        },
+        {
+            "active_files": 1,
+            "filtered_query_ms": 415.8863,
+            "grouped_query_ms": 410.012,
+            "stage": "ZORDERED",
+            "storage_mib": 3.443074
+        }
+    ],
+    "step_name": "Delta Optimization and Performance Benchmarking",
+    "storage_baselines": {
+        "commercelake.bronze.raw_customers": {
+            "active_files": 3,
+            "average_file_bytes": 35969.0,
+            "average_file_kib": 35.126,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 7,
+            "format": "delta",
+            "layer": "bronze",
+            "partition_columns": [],
+            "records": 1210,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "first_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "last_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "email",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "phone",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "postal_code",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 107907,
+            "size_mib": 0.102908,
+            "table_id": "44e52731-55dc-402f-967f-c36fb96fa404",
+            "table_name": "commercelake.bronze.raw_customers"
+        },
+        "commercelake.bronze.raw_order_items": {
+            "active_files": 2,
+            "average_file_bytes": 348358.0,
+            "average_file_kib": 340.1934,
+            "clustering_columns": [],
+            "columns": 20,
+            "delta_version": 4,
+            "format": "delta",
+            "layer": "bronze",
+            "partition_columns": [],
+            "records": 12024,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(6,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 696716,
+            "size_mib": 0.66444,
+            "table_id": "a2787f23-62d6-46af-baa8-4cb9415b6d67",
+            "table_name": "commercelake.bronze.raw_order_items"
+        },
+        "commercelake.bronze.raw_orders": {
+            "active_files": 2,
+            "average_file_bytes": 183115.5,
+            "average_file_kib": 178.8237,
+            "clustering_columns": [],
+            "columns": 16,
+            "delta_version": 4,
+            "format": "delta",
+            "layer": "bronze",
+            "partition_columns": [],
+            "records": 6000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sales_channel",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 366231,
+            "size_mib": 0.349265,
+            "table_id": "76ff827d-bebc-458b-990a-2bf2fe3a4fc6",
+            "table_name": "commercelake.bronze.raw_orders"
+        },
+        "commercelake.bronze.raw_payments": {
+            "active_files": 2,
+            "average_file_bytes": 207445.0,
+            "average_file_kib": 202.583,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 4,
+            "format": "delta",
+            "layer": "bronze",
+            "partition_columns": [],
+            "records": 6000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_payment_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "paid_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_date",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_date",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 414890,
+            "size_mib": 0.39567,
+            "table_id": "23d8ee18-0c6c-4aaf-bae0-58a4a556d381",
+            "table_name": "commercelake.bronze.raw_payments"
+        },
+        "commercelake.bronze.raw_products": {
+            "active_files": 2,
+            "average_file_bytes": 14180.0,
+            "average_file_kib": 13.8477,
+            "clustering_columns": [],
+            "columns": 17,
+            "delta_version": 4,
+            "format": "delta",
+            "layer": "bronze",
+            "partition_columns": [],
+            "records": 250,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stock_quantity",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 28360,
+            "size_mib": 0.027046,
+            "table_id": "e77a6454-d739-4888-a4f7-c8e210996a73",
+            "table_name": "commercelake.bronze.raw_products"
+        },
+        "commercelake.gold.agg_customer_performance": {
+            "active_files": 1,
+            "average_file_bytes": 83882.0,
+            "average_file_kib": 81.916,
+            "clustering_columns": [],
+            "columns": 28,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 1066,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipped_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "processing_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cancelled_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "returned_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_gross_sales",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_discounts",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_net_sales",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_cost",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_profit",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "units_sold",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivery_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cancellation_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "return_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_margin",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "average_order_value",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_purchasing_customer",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_repeat_customer",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_value",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 83882,
+            "size_mib": 0.079996,
+            "table_id": "e8b038fb-06d6-4cba-aa68-7ee0d9ec103d",
+            "table_name": "commercelake.gold.agg_customer_performance"
+        },
+        "commercelake.gold.agg_daily_sales": {
+            "active_files": 1,
+            "average_file_bytes": 40002.0,
+            "average_file_kib": 39.0645,
+            "clustering_columns": [],
+            "columns": 28,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 940,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipped_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "processing_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cancelled_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "returned_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_gross_sales",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_discounts",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_net_sales",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_cost",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_profit",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "units_sold",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivery_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cancellation_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "return_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_margin",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "average_order_value",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "purchasing_customers",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "repeat_customers",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "repeat_customer_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "full_date",
+                        "nullable": true,
+                        "type": "date"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "day_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "month",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quarter",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "year",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_weekend",
+                        "nullable": true,
+                        "type": "boolean"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 40002,
+            "size_mib": 0.038149,
+            "table_id": "06b64441-b653-41fb-8551-394e3902b7dc",
+            "table_name": "commercelake.gold.agg_daily_sales"
+        },
+        "commercelake.gold.agg_monthly_sales": {
+            "active_files": 1,
+            "average_file_bytes": 9859.0,
+            "average_file_kib": 9.6279,
+            "clustering_columns": [],
+            "columns": 24,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 37,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "year",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "month",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipped_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "processing_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cancelled_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "returned_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_gross_sales",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_discounts",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_net_sales",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_cost",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_profit",
+                        "nullable": true,
+                        "type": "decimal(38,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "units_sold",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivery_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cancellation_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "return_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_margin",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "average_order_value",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "purchasing_customers",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "repeat_customers",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "repeat_customer_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "month_start",
+                        "nullable": true,
+                        "type": "date"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 9859,
+            "size_mib": 0.009402,
+            "table_id": "a77aa139-f451-4e15-94b7-1f1c584b82a0",
+            "table_name": "commercelake.gold.agg_monthly_sales"
+        },
+        "commercelake.gold.agg_payment_performance": {
+            "active_files": 1,
+            "average_file_bytes": 4905.0,
+            "average_file_kib": 4.79,
+            "clustering_columns": [],
+            "columns": 14,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 4,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "payment_method_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_payments",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "completed_payments",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "failed_payments",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "pending_payments",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refunded_payments",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_collections",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_refunds",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_collections",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_completion_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_failure_rate",
+                        "nullable": true,
+                        "type": "double"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount_rate",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 4905,
+            "size_mib": 0.004678,
+            "table_id": "871dc52e-2d45-4cf0-848c-3571b3762f83",
+            "table_name": "commercelake.gold.agg_payment_performance"
+        },
+        "commercelake.gold.agg_product_performance": {
+            "active_files": 1,
+            "average_file_bytes": 25569.0,
+            "average_file_kib": 24.9697,
+            "clustering_columns": [],
+            "columns": 21,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 246,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_order_items",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_product_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_order_items",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_product_orders",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "units_sold",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_gross_sales",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_discounts",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_net_sales",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_cost",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "delivered_profit",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_margin",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "average_selling_price",
+                        "nullable": true,
+                        "type": "decimal(29,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_rate",
+                        "nullable": true,
+                        "type": "decimal(35,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 25569,
+            "size_mib": 0.024384,
+            "table_id": "34577a56-7a4d-47ff-8bdd-199231d077ca",
+            "table_name": "commercelake.gold.agg_product_performance"
+        },
+        "commercelake.gold.dim_channel": {
+            "active_files": 1,
+            "average_file_bytes": 1515.0,
+            "average_file_kib": 1.4795,
+            "clustering_columns": [],
+            "columns": 2,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 3,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sales_channel",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 1515,
+            "size_mib": 0.001445,
+            "table_id": "fc005900-bac1-4690-934d-7ba1bf92b389",
+            "table_name": "commercelake.gold.dim_channel"
+        },
+        "commercelake.gold.dim_customer": {
+            "active_files": 1,
+            "average_file_bytes": 102631.0,
+            "average_file_kib": 100.2256,
+            "clustering_columns": [],
+            "columns": 15,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 1210,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "first_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "last_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "postal_code",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "effective_from",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "effective_to",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_current",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "version_number",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "attribute_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 102631,
+            "size_mib": 0.097877,
+            "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+            "table_name": "commercelake.gold.dim_customer"
+        },
+        "commercelake.gold.dim_date": {
+            "active_files": 2,
+            "average_file_bytes": 3825.5,
+            "average_file_kib": 3.7358,
+            "clustering_columns": [],
+            "columns": 10,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 1110,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "full_date",
+                        "nullable": true,
+                        "type": "date"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "day",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "day_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "week_of_year",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "month",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "month_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quarter",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "year",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_weekend",
+                        "nullable": true,
+                        "type": "boolean"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 7651,
+            "size_mib": 0.007297,
+            "table_id": "c25095a4-7c6a-42be-8498-e1d53ffc7c3e",
+            "table_name": "commercelake.gold.dim_date"
+        },
+        "commercelake.gold.dim_payment_method": {
+            "active_files": 1,
+            "average_file_bytes": 1617.0,
+            "average_file_kib": 1.5791,
+            "clustering_columns": [],
+            "columns": 2,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 4,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "payment_method_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 1617,
+            "size_mib": 0.001542,
+            "table_id": "495f5f7e-4fd3-4bd5-969c-ce57360fe902",
+            "table_name": "commercelake.gold.dim_payment_method"
+        },
+        "commercelake.gold.dim_product": {
+            "active_files": 1,
+            "average_file_bytes": 24954.0,
+            "average_file_kib": 24.3691,
+            "clustering_columns": [],
+            "columns": 15,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 250,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "effective_from",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "effective_to",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_current",
+                        "nullable": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "version_number",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "attribute_hash",
+                        "nullable": true,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 24954,
+            "size_mib": 0.023798,
+            "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+            "table_name": "commercelake.gold.dim_product"
+        },
+        "commercelake.gold.fact_orders": {
+            "active_files": 1,
+            "average_file_bytes": 171822.0,
+            "average_file_kib": 167.7949,
+            "clustering_columns": [],
+            "columns": 17,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 6000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_count",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_items",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_quantity",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(28,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 171822,
+            "size_mib": 0.163862,
+            "table_id": "8cd0e4bc-f528-411b-aea7-f432e72f54ce",
+            "table_name": "commercelake.gold.fact_orders"
+        },
+        "commercelake.gold.fact_payments": {
+            "active_files": 1,
+            "average_file_bytes": 161606.0,
+            "average_file_kib": 157.8184,
+            "clustering_columns": [],
+            "columns": 14,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 6000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "payment_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "paid_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_payment_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 161606,
+            "size_mib": 0.154119,
+            "table_id": "2cc53b04-6626-4baf-a3e6-b8e15e0e8028",
+            "table_name": "commercelake.gold.fact_payments"
+        },
+        "commercelake.gold.fact_sales": {
+            "active_files": 1,
+            "average_file_bytes": 296622.0,
+            "average_file_kib": 289.6699,
+            "clustering_columns": [],
+            "columns": 17,
+            "delta_version": 0,
+            "format": "delta",
+            "layer": "gold",
+            "partition_columns": [],
+            "records": 12024,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 296622,
+            "size_mib": 0.282881,
+            "table_id": "3a87c4cc-1e3a-4217-994b-ecdcb71c9177",
+            "table_name": "commercelake.gold.fact_sales"
+        },
+        "commercelake.silver.customers": {
+            "active_files": 1,
+            "average_file_bytes": 90192.0,
+            "average_file_kib": 88.0781,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 1,
+            "format": "delta",
+            "layer": "silver",
+            "partition_columns": [],
+            "records": 1210,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "first_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "last_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "email",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "phone",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "country",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "postal_code",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_segment",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 90192,
+            "size_mib": 0.086014,
+            "table_id": "5c8446d1-30a9-406a-869b-6b14f7d07e61",
+            "table_name": "commercelake.silver.customers"
+        },
+        "commercelake.silver.order_items": {
+            "active_files": 1,
+            "average_file_bytes": 680843.0,
+            "average_file_kib": 664.8857,
+            "clustering_columns": [],
+            "columns": 20,
+            "delta_version": 1,
+            "format": "delta",
+            "layer": "silver",
+            "partition_columns": [],
+            "records": 12024,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": false,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 680843,
+            "size_mib": 0.649302,
+            "table_id": "045cfc6a-dcf2-4f4f-b295-ce05727e6d12",
+            "table_name": "commercelake.silver.order_items"
+        },
+        "commercelake.silver.orders": {
+            "active_files": 1,
+            "average_file_bytes": 337005.0,
+            "average_file_kib": 329.1064,
+            "clustering_columns": [],
+            "columns": 16,
+            "delta_version": 1,
+            "format": "delta",
+            "layer": "silver",
+            "partition_columns": [],
+            "records": 6000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sales_channel",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_city",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_state",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "shipping_country",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 337005,
+            "size_mib": 0.321393,
+            "table_id": "ef25fe11-36ac-4f58-a65b-e043f5cd6f17",
+            "table_name": "commercelake.silver.orders"
+        },
+        "commercelake.silver.payments": {
+            "active_files": 1,
+            "average_file_bytes": 371437.0,
+            "average_file_kib": 362.7314,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 1,
+            "format": "delta",
+            "layer": "silver",
+            "partition_columns": [],
+            "records": 6000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "payment_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_method",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_status",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "paid_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_payment_amount",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "payment_date",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "refund_date",
+                        "nullable": true,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 371437,
+            "size_mib": 0.35423,
+            "table_id": "6a48c5ce-1689-4296-bae4-f792bc8f640c",
+            "table_name": "commercelake.silver.payments"
+        },
+        "commercelake.silver.products": {
+            "active_files": 1,
+            "average_file_bytes": 20920.0,
+            "average_file_kib": 20.4297,
+            "clustering_columns": [],
+            "columns": 17,
+            "delta_version": 1,
+            "format": "delta",
+            "layer": "silver",
+            "partition_columns": [],
+            "records": 250,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "product_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "sku",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_name",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "category",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "brand",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": false,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "stock_quantity",
+                        "nullable": false,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "is_active",
+                        "nullable": false,
+                        "type": "boolean"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "created_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "updated_at",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_ingestion_timestamp",
+                        "nullable": false,
+                        "type": "timestamp"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_source_file",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_batch_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_pipeline_run_id",
+                        "nullable": false,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "_record_hash",
+                        "nullable": false,
+                        "type": "string"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 20920,
+            "size_mib": 0.019951,
+            "table_id": "8e828da8-3708-4bd4-85a0-eddc279be086",
+            "table_name": "commercelake.silver.products"
+        }
+    },
+    "summary": {
+        "benchmark_records": 200000,
+        "compaction_duration_seconds": 4.0416,
+        "compaction_validation_checks": 13,
+        "file_reduction_percentage": 96.875,
+        "file_skipping_measured": false,
+        "filtered_query_latency_reduction_pct": 17.643,
+        "final_benchmark_files": 1,
+        "grouped_query_latency_reduction_pct": 10.0261,
+        "initial_benchmark_files": 32,
+        "isolated_test_tables_removed": 1,
+        "optimization_candidates": 6,
+        "permanent_tables_preserved": 30,
+        "production_optimization_executions": 0,
+        "profiled_active_files": 30,
+        "profiled_delta_tables": 23,
+        "profiled_records": 79862,
+        "profiled_storage_bytes": 4047136,
+        "records_lost": 0,
+        "records_modified": 0,
+        "storage_reduction_percentage": 43.4645,
+        "total_passed_checks": 22,
+        "total_validation_checks": 22,
+        "vacuum_executions": 0,
+        "zorder_duration_seconds": 1.9228,
+        "zorder_new_transaction_observed": false,
+        "zorder_validation_checks": 9
+    },
+    "zorder": {
+        "after_state": {
+            "active_files": 1,
+            "average_file_bytes": 3610325.0,
+            "average_file_kib": 3525.708,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 1,
+            "format": "delta",
+            "partition_columns": [],
+            "records": 200000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "benchmark_id",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 3610325,
+            "size_mib": 3.443074,
+            "table_id": "9936d87b-1652-4c8a-848c-adbaf6a3812c",
+            "table_name": "commercelake.gold._optimization_test_c84658b2f37d"
+        },
+        "before_state": {
+            "active_files": 1,
+            "average_file_bytes": 3610325.0,
+            "average_file_kib": 3525.708,
+            "clustering_columns": [],
+            "columns": 18,
+            "delta_version": 1,
+            "format": "delta",
+            "partition_columns": [],
+            "records": 200000,
+            "schema_json": {
+                "fields": [
+                    {
+                        "metadata": {},
+                        "name": "benchmark_id",
+                        "nullable": true,
+                        "type": "long"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_item_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "channel_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "customer_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_date_key",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "product_key",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_id",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "order_status",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "currency",
+                        "nullable": true,
+                        "type": "string"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "quantity",
+                        "nullable": true,
+                        "type": "integer"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "unit_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "cost_price",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_percentage",
+                        "nullable": true,
+                        "type": "decimal(5,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "gross_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "discount_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "net_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "total_cost",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    },
+                    {
+                        "metadata": {},
+                        "name": "profit_amount",
+                        "nullable": true,
+                        "type": "decimal(18,2)"
+                    }
+                ],
+                "type": "struct"
+            },
+            "size_bytes": 3610325,
+            "size_mib": 3.443074,
+            "table_id": "9936d87b-1652-4c8a-848c-adbaf6a3812c",
+            "table_name": "commercelake.gold._optimization_test_c84658b2f37d"
+        },
+        "file_skipping_measured": false,
+        "operation_history": [],
+        "operation_results": [
+            {
+                "metrics": {
+                    "autoCompactParallelismStats": null,
+                    "clusteringMetrics": null,
+                    "clusteringStats": null,
+                    "deletionVectorStats": {
+                        "numDeletionVectorRowsRemoved": 0,
+                        "numDeletionVectorsRemoved": 0
+                    },
+                    "endTimeMs": 1796649318384,
+                    "fileAgeHistogram": null,
+                    "filesAdded": {
+                        "avg": 0.0,
+                        "max": null,
+                        "min": null,
+                        "totalFiles": 0,
+                        "totalSize": 0
+                    },
+                    "filesRemoved": {
+                        "avg": 0.0,
+                        "max": null,
+                        "min": null,
+                        "totalFiles": 0,
+                        "totalSize": 0
+                    },
+                    "numBatches": 0,
+                    "numBins": 0,
+                    "numBytesSkippedToReduceWriteAmplification": 0,
+                    "numFilesAdded": 0,
+                    "numFilesRemoved": 0,
+                    "numFilesSkippedToReduceWriteAmplification": 0,
+                    "numFilesSortedWithinFiles": 0,
+                    "numTableColumns": 18,
+                    "numTableColumnsWithStats": 18,
+                    "partitionsOptimized": 0,
+                    "preserveInsertionOrder": false,
+                    "recompressionCodec": null,
+                    "skippedArchivedFiles": 0,
+                    "startTimeMs": 1796649317694,
+                    "totalClusterParallelism": 8,
+                    "totalConsideredFiles": 1,
+                    "totalFilesSkipped": 1,
+                    "totalScheduledTasks": 0,
+                    "totalTaskExecutionTimeMs": 0,
+                    "zOrderStats": {
+                        "inputCubeFiles": {
+                            "num": 0,
+                            "size": 0
+                        },
+                        "inputNumCubes": 0,
+                        "inputOtherFiles": {
+                            "num": 1,
+                            "size": 3610325
+                        },
+                        "mergedFiles": {
+                            "num": 0,
+                            "size": 0
+                        },
+                        "mergedNumCubes": null,
+                        "numOutputCubes": 0,
+                        "strategyName": "minCubeSize(107374182400)"
+                    }
+                },
+                "path": ""
+            }
+        ],
+        "performance_report": {
+            "FILTERED_AGGREGATION": {
+                "compacted_median_ms": 376.7353,
+                "compaction_speedup": 1.2142,
+                "incremental_zorder_latency_reduction_pct": -10.3922,
+                "incremental_zorder_speedup": 0.9059,
+                "original_median_ms": 457.4417,
+                "overall_latency_reduction_pct": 9.0843,
+                "overall_speedup": 1.0999,
+                "zordered_median_ms": 415.8863
+            },
+            "GROUPED_AGGREGATION": {
+                "compacted_median_ms": 401.8299,
+                "compaction_speedup": 1.1114,
+                "incremental_zorder_latency_reduction_pct": -2.0362,
+                "incremental_zorder_speedup": 0.98,
+                "original_median_ms": 446.607,
+                "overall_latency_reduction_pct": 8.194,
+                "overall_speedup": 1.0893,
+                "zordered_median_ms": 410.012
+            }
+        },
+        "permanent_table_protection": {
+            "commercelake.bronze.raw_customers": true,
+            "commercelake.bronze.raw_order_items": true,
+            "commercelake.bronze.raw_orders": true,
+            "commercelake.bronze.raw_payments": true,
+            "commercelake.bronze.raw_products": true,
+            "commercelake.gold.agg_customer_performance": true,
+            "commercelake.gold.agg_daily_sales": true,
+            "commercelake.gold.agg_monthly_sales": true,
+            "commercelake.gold.agg_payment_performance": true,
+            "commercelake.gold.agg_product_performance": true,
+            "commercelake.gold.dim_channel": true,
+            "commercelake.gold.dim_customer": true,
+            "commercelake.gold.dim_date": true,
+            "commercelake.gold.dim_payment_method": true,
+            "commercelake.gold.dim_product": true,
+            "commercelake.gold.fact_orders": true,
+            "commercelake.gold.fact_payments": true,
+            "commercelake.gold.fact_sales": true,
+            "commercelake.monitoring.error_log": true,
+            "commercelake.monitoring.ingestion_log": true,
+            "commercelake.monitoring.pipeline_checkpoints": true,
+            "commercelake.monitoring.pipeline_runs": true,
+            "commercelake.quarantine.quarantine_records": true,
+            "commercelake.quarantine.quarantine_reprocessing_history": true,
+            "commercelake.quarantine.quarantine_violations": true,
+            "commercelake.silver.customers": true,
+            "commercelake.silver.order_items": true,
+            "commercelake.silver.orders": true,
+            "commercelake.silver.payments": true,
+            "commercelake.silver.products": true
+        },
+        "physical_rewrite_observed": false,
+        "post_command_benchmark": {
+            "FILTERED_AGGREGATION": {
+                "durations_ms": [
+                    454.6172,
+                    419.3561,
+                    381.1414,
+                    415.8863,
+                    391.5536
+                ],
+                "maximum_ms": 454.6172,
+                "mean_ms": 412.5109,
+                "measured_runs": 5,
+                "median_ms": 415.8863,
+                "minimum_ms": 381.1414,
+                "query_result": [
+                    {
+                        "matched_records": 1780,
+                        "total_net_amount": "452590.93"
+                    }
+                ],
+                "warmup_runs": 2
+            },
+            "GROUPED_AGGREGATION": {
+                "durations_ms": [
+                    810.7114,
+                    418.244,
+                    398.1696,
+                    404.7732,
+                    410.012
+                ],
+                "maximum_ms": 810.7114,
+                "mean_ms": 488.382,
+                "measured_runs": 5,
+                "median_ms": 410.012,
+                "minimum_ms": 398.1696,
+                "query_result": [
+                    {
+                        "currency": "USD",
+                        "order_status": "Cancelled",
+                        "record_count": 13812,
+                        "total_net_amount": "8744205.56"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Delivered",
+                        "record_count": 140665,
+                        "total_net_amount": "82282075.44"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Processing",
+                        "record_count": 15291,
+                        "total_net_amount": "8914991.88"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Returned",
+                        "record_count": 10580,
+                        "total_net_amount": "6192356.85"
+                    },
+                    {
+                        "currency": "USD",
+                        "order_status": "Shipped",
+                        "record_count": 19652,
+                        "total_net_amount": "11909482.25"
+                    }
+                ],
+                "warmup_runs": 2
+            }
+        },
+        "storage_report": {
+            "bytes_after": 3610325,
+            "bytes_before": 3610325,
+            "delta_version_after": 1,
+            "delta_version_before": 1,
+            "file_skipping_measured": false,
+            "files_after": 1,
+            "files_before": 1,
+            "new_delta_transaction_observed": false,
+            "operation_duration_seconds": 1.9228,
+            "single_file_baseline": true,
+            "zorder_column": "product_key"
+        },
+        "validation_results": {
+            "All 30 permanent tables preserved": true,
+            "All benchmark records preserved": true,
+            "Benchmark IDs remain unique": true,
+            "Delta table identity preserved": true,
+            "FILTERED_AGGREGATION - results equal across all stages": true,
+            "GROUPED_AGGREGATION - results equal across all stages": true,
+            "No records added or modified": true,
+            "No records lost": true,
+            "Table schema preserved": true
+        }
+    }
+}
