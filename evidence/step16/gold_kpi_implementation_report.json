@@ -1,0 +1,724 @@
+{
+    "business_kpis": [
+        {
+            "average_order_value": "1174.82",
+            "cancellation_rate": 7.02,
+            "cancelled_orders": 421,
+            "currency": "USD",
+            "delivered_cost": "3240859.53",
+            "delivered_discounts": "265918.07",
+            "delivered_gross_sales": "5216616.56",
+            "delivered_net_sales": "4950698.49",
+            "delivered_orders": 4214,
+            "delivered_profit": "1709838.96",
+            "delivery_rate": 70.23,
+            "processing_orders": 463,
+            "profit_margin": "34.54",
+            "purchasing_customers": 1041,
+            "repeat_customer_rate": 91.74,
+            "repeat_customers": 955,
+            "return_rate": 5.27,
+            "returned_orders": 316,
+            "shipped_orders": 586,
+            "total_orders": 6000,
+            "units_sold": 13614
+        }
+    ],
+    "completed_at": "2026-12-07T12:27:25.925892+00:00",
+    "contract_sha256": "b48234e076c197edbe3260ba4f683f572d08dcd7ab9c4a9fe53023fa7ef07166",
+    "dataset_build_reports": {
+        "agg_customer_performance": {
+            "columns": 28,
+            "duplicate_grain_records": 0,
+            "grain": [
+                "customer_key",
+                "currency"
+            ],
+            "null_grain_records": 0,
+            "records": 1066,
+            "status": "PASSED"
+        },
+        "agg_daily_sales": {
+            "columns": 28,
+            "duplicate_grain_records": 0,
+            "grain": [
+                "order_date_key",
+                "currency"
+            ],
+            "null_grain_records": 0,
+            "records": 940,
+            "status": "PASSED"
+        },
+        "agg_monthly_sales": {
+            "columns": 24,
+            "duplicate_grain_records": 0,
+            "grain": [
+                "year",
+                "month",
+                "currency"
+            ],
+            "null_grain_records": 0,
+            "records": 37,
+            "status": "PASSED"
+        },
+        "agg_payment_performance": {
+            "columns": 14,
+            "duplicate_grain_records": 0,
+            "grain": [
+                "payment_method_key",
+                "currency"
+            ],
+            "null_grain_records": 0,
+            "records": 4,
+            "status": "PASSED"
+        },
+        "agg_product_performance": {
+            "columns": 21,
+            "duplicate_grain_records": 0,
+            "grain": [
+                "product_key",
+                "currency"
+            ],
+            "null_grain_records": 0,
+            "records": 246,
+            "status": "PASSED"
+        }
+    },
+    "framework_version": "1.0.0",
+    "kpi_contract": {
+        "business_policy": {
+            "currency_aware_aggregation": true,
+            "direct_fact_to_fact_join": false,
+            "order_statuses": [
+                "Delivered",
+                "Shipped",
+                "Processing",
+                "Cancelled",
+                "Returned"
+            ],
+            "payment_measure_definition": "Recorded payment amounts",
+            "payment_statuses": [
+                "Completed",
+                "Failed",
+                "Refunded",
+                "Pending"
+            ],
+            "reporting_timezone": "UTC",
+            "sales_date_basis": "order_date",
+            "sales_eligible_statuses": [
+                "Delivered"
+            ],
+            "sales_measure_definition": "Delivered order sales",
+            "zero_denominator_policy": "NULL"
+        },
+        "datasets": {
+            "agg_customer_performance": {
+                "grain": [
+                    "customer_key",
+                    "currency"
+                ],
+                "sources": [
+                    "fact_orders",
+                    "dim_customer"
+                ]
+            },
+            "agg_daily_sales": {
+                "grain": [
+                    "order_date_key",
+                    "currency"
+                ],
+                "sources": [
+                    "fact_orders",
+                    "dim_date"
+                ]
+            },
+            "agg_monthly_sales": {
+                "grain": [
+                    "year",
+                    "month",
+                    "currency"
+                ],
+                "sources": [
+                    "fact_orders",
+                    "dim_date"
+                ]
+            },
+            "agg_payment_performance": {
+                "grain": [
+                    "payment_method_key",
+                    "currency"
+                ],
+                "sources": [
+                    "fact_payments",
+                    "dim_payment_method"
+                ]
+            },
+            "agg_product_performance": {
+                "grain": [
+                    "product_key",
+                    "currency"
+                ],
+                "sources": [
+                    "fact_sales",
+                    "dim_product"
+                ]
+            }
+        },
+        "kpis": {
+            "average_order_value": {
+                "formula": "delivered_net_sales / delivered_orders",
+                "source": "fact_orders"
+            },
+            "cancellation_rate": {
+                "formula": "cancelled_orders / total_orders * 100",
+                "source": "fact_orders"
+            },
+            "delivered_cost": {
+                "formula": "SUM(total_cost WHERE Delivered)",
+                "source": "fact_sales"
+            },
+            "delivered_discounts": {
+                "formula": "SUM(discount_amount WHERE Delivered)",
+                "source": "fact_sales"
+            },
+            "delivered_gross_sales": {
+                "formula": "SUM(gross_amount WHERE Delivered)",
+                "source": "fact_sales"
+            },
+            "delivered_net_sales": {
+                "formula": "SUM(net_amount WHERE Delivered)",
+                "source": "fact_sales"
+            },
+            "delivered_orders": {
+                "formula": "COUNT(order_id WHERE Delivered)",
+                "source": "fact_orders"
+            },
+            "delivered_profit": {
+                "formula": "SUM(profit_amount WHERE Delivered)",
+                "source": "fact_sales"
+            },
+            "delivery_rate": {
+                "formula": "delivered_orders / total_orders * 100",
+                "source": "fact_orders"
+            },
+            "net_collections": {
+                "formula": "SUM(net_payment_amount)",
+                "source": "fact_payments"
+            },
+            "payment_completion_rate": {
+                "formula": "completed_payments / total_payments * 100",
+                "source": "fact_payments"
+            },
+            "payment_failure_rate": {
+                "formula": "failed_payments / total_payments * 100",
+                "source": "fact_payments"
+            },
+            "profit_margin": {
+                "formula": "delivered_profit / delivered_net_sales * 100",
+                "source": "fact_sales"
+            },
+            "purchasing_customers": {
+                "formula": "COUNT DISTINCT customer_key WHERE Delivered",
+                "source": "fact_orders"
+            },
+            "refund_amount_rate": {
+                "formula": "total_refunds / total_collections * 100",
+                "source": "fact_payments"
+            },
+            "repeat_customer_rate": {
+                "formula": "repeat_customers / purchasing_customers * 100",
+                "source": "fact_orders"
+            },
+            "return_rate": {
+                "formula": "returned_orders / total_orders * 100",
+                "source": "fact_orders"
+            },
+            "total_collections": {
+                "formula": "SUM(paid_amount)",
+                "source": "fact_payments"
+            },
+            "total_orders": {
+                "formula": "COUNT(order_id)",
+                "source": "fact_orders"
+            },
+            "total_refunds": {
+                "formula": "SUM(refund_amount)",
+                "source": "fact_payments"
+            },
+            "units_sold": {
+                "formula": "SUM(quantity WHERE Delivered)",
+                "source": "fact_sales"
+            }
+        },
+        "project": "CommerceLake",
+        "version": "1.0.0"
+    },
+    "limitations": [
+        "Business KPIs are calculated from synthetic retail data.",
+        "Sales eligibility is restricted to delivered orders.",
+        "Delivered sales are attributed to order date.",
+        "Delivered net sales are not accounting-recognized revenue.",
+        "Profit excludes operating expenses and taxes.",
+        "Payment collections are separate from delivered sales.",
+        "Distinct customer counts are non-additive across periods.",
+        "Distinct product-order counts are non-additive across products.",
+        "Analytics datasets contain observed activity only.",
+        "Customer value represents observed sales, not predicted lifetime value.",
+        "Historical dimension attributes before bootstrap are unavailable.",
+        "Incremental analytics refresh is not yet implemented.",
+        "Analytics table writes are separate Delta transactions.",
+        "Validation covers selected financial and aggregate reconciliation checks."
+    ],
+    "payment_kpis": [
+        {
+            "completed_payments": 5116,
+            "currency": "USD",
+            "failed_payments": 421,
+            "net_collections": "6024109.06",
+            "payment_completion_rate": 85.27,
+            "payment_failure_rate": 7.02,
+            "refund_amount_rate": "5.81",
+            "total_collections": "6395496.18",
+            "total_payments": 6000,
+            "total_refunds": "371387.12"
+        }
+    ],
+    "persistence_reports": {
+        "agg_customer_performance": {
+            "action": "CREATED",
+            "active_files": 1,
+            "columns": 28,
+            "content_verified": true,
+            "delta_version": 0,
+            "format": "delta",
+            "records": 1066,
+            "size_bytes": 83882,
+            "table_id": "e8b038fb-06d6-4cba-aa68-7ee0d9ec103d",
+            "table_name": "commercelake.gold.agg_customer_performance"
+        },
+        "agg_daily_sales": {
+            "action": "CREATED",
+            "active_files": 1,
+            "columns": 28,
+            "content_verified": true,
+            "delta_version": 0,
+            "format": "delta",
+            "records": 940,
+            "size_bytes": 40002,
+            "table_id": "06b64441-b653-41fb-8551-394e3902b7dc",
+            "table_name": "commercelake.gold.agg_daily_sales"
+        },
+        "agg_monthly_sales": {
+            "action": "CREATED",
+            "active_files": 1,
+            "columns": 24,
+            "content_verified": true,
+            "delta_version": 0,
+            "format": "delta",
+            "records": 37,
+            "size_bytes": 9859,
+            "table_id": "a77aa139-f451-4e15-94b7-1f1c584b82a0",
+            "table_name": "commercelake.gold.agg_monthly_sales"
+        },
+        "agg_payment_performance": {
+            "action": "CREATED",
+            "active_files": 1,
+            "columns": 14,
+            "content_verified": true,
+            "delta_version": 0,
+            "format": "delta",
+            "records": 4,
+            "size_bytes": 4905,
+            "table_id": "871dc52e-2d45-4cf0-848c-3571b3762f83",
+            "table_name": "commercelake.gold.agg_payment_performance"
+        },
+        "agg_product_performance": {
+            "action": "CREATED",
+            "active_files": 1,
+            "columns": 21,
+            "content_verified": true,
+            "delta_version": 0,
+            "format": "delta",
+            "records": 246,
+            "size_bytes": 25569,
+            "table_id": "34577a56-7a4d-47ff-8bdd-199231d077ca",
+            "table_name": "commercelake.gold.agg_product_performance"
+        }
+    },
+    "project": "CommerceLake",
+    "reconciliation_reports": {
+        "agg_customer_performance_financial_totals": {
+            "measures": [
+                "delivered_gross_sales",
+                "delivered_discounts",
+                "delivered_net_sales",
+                "delivered_cost",
+                "delivered_profit",
+                "units_sold"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_customer_performance_net_sales_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_customer_performance_order_totals": {
+            "measures": [
+                "total_orders",
+                "delivered_orders",
+                "shipped_orders",
+                "processing_orders",
+                "cancelled_orders",
+                "returned_orders"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_customer_performance_profit_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_customer_performance_status_reconciliation": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_daily_sales_financial_totals": {
+            "measures": [
+                "delivered_gross_sales",
+                "delivered_discounts",
+                "delivered_net_sales",
+                "delivered_cost",
+                "delivered_profit",
+                "units_sold"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_daily_sales_net_sales_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_daily_sales_order_totals": {
+            "measures": [
+                "total_orders",
+                "delivered_orders",
+                "shipped_orders",
+                "processing_orders",
+                "cancelled_orders",
+                "returned_orders"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_daily_sales_profit_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_daily_sales_status_reconciliation": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_monthly_sales_financial_totals": {
+            "measures": [
+                "delivered_gross_sales",
+                "delivered_discounts",
+                "delivered_net_sales",
+                "delivered_cost",
+                "delivered_profit",
+                "units_sold"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_monthly_sales_net_sales_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_monthly_sales_order_totals": {
+            "measures": [
+                "total_orders",
+                "delivered_orders",
+                "shipped_orders",
+                "processing_orders",
+                "cancelled_orders",
+                "returned_orders"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_monthly_sales_profit_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_monthly_sales_status_reconciliation": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_product_performance_financial_totals": {
+            "measures": [
+                "delivered_gross_sales",
+                "delivered_discounts",
+                "delivered_net_sales",
+                "delivered_cost",
+                "delivered_profit",
+                "units_sold"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "agg_product_performance_net_sales_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "agg_product_performance_profit_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "distinct_customer_activity": {
+            "measures": [
+                "purchasing_customers",
+                "repeat_customers"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "payment_financial_and_status_totals": {
+            "measures": [
+                "total_payments",
+                "completed_payments",
+                "failed_payments",
+                "pending_payments",
+                "refunded_payments",
+                "total_collections",
+                "total_refunds",
+                "net_collections"
+            ],
+            "missing_records": 0,
+            "passed": true,
+            "unexpected_records": 0
+        },
+        "payment_net_collection_identity": {
+            "invalid_records": 0,
+            "passed": true
+        },
+        "payment_status_reconciliation": {
+            "invalid_records": 0,
+            "passed": true
+        }
+    },
+    "roadmap_step": 16,
+    "source_baseline": {
+        "dim_channel": {
+            "actual_records": 3,
+            "column_count": 2,
+            "columns": [
+                "channel_key",
+                "sales_channel"
+            ],
+            "delta_version": 0,
+            "expected_records": 3,
+            "format": "delta",
+            "table_id": "fc005900-bac1-4690-934d-7ba1bf92b389",
+            "table_name": "commercelake.gold.dim_channel"
+        },
+        "dim_customer": {
+            "actual_records": 1210,
+            "column_count": 15,
+            "columns": [
+                "customer_key",
+                "customer_id",
+                "first_name",
+                "last_name",
+                "city",
+                "state",
+                "country",
+                "postal_code",
+                "customer_segment",
+                "is_active",
+                "effective_from",
+                "effective_to",
+                "is_current",
+                "version_number",
+                "attribute_hash"
+            ],
+            "delta_version": 0,
+            "expected_records": 1210,
+            "format": "delta",
+            "table_id": "47d18fb1-a41b-4a04-ac3e-83d6f829b602",
+            "table_name": "commercelake.gold.dim_customer"
+        },
+        "dim_date": {
+            "actual_records": 1110,
+            "column_count": 10,
+            "columns": [
+                "date_key",
+                "full_date",
+                "day",
+                "day_name",
+                "week_of_year",
+                "month",
+                "month_name",
+                "quarter",
+                "year",
+                "is_weekend"
+            ],
+            "delta_version": 0,
+            "expected_records": 1110,
+            "format": "delta",
+            "table_id": "c25095a4-7c6a-42be-8498-e1d53ffc7c3e",
+            "table_name": "commercelake.gold.dim_date"
+        },
+        "dim_payment_method": {
+            "actual_records": 4,
+            "column_count": 2,
+            "columns": [
+                "payment_method_key",
+                "payment_method"
+            ],
+            "delta_version": 0,
+            "expected_records": 4,
+            "format": "delta",
+            "table_id": "495f5f7e-4fd3-4bd5-969c-ce57360fe902",
+            "table_name": "commercelake.gold.dim_payment_method"
+        },
+        "dim_product": {
+            "actual_records": 250,
+            "column_count": 15,
+            "columns": [
+                "product_key",
+                "product_id",
+                "sku",
+                "product_name",
+                "category",
+                "brand",
+                "unit_price",
+                "cost_price",
+                "currency",
+                "is_active",
+                "effective_from",
+                "effective_to",
+                "is_current",
+                "version_number",
+                "attribute_hash"
+            ],
+            "delta_version": 0,
+            "expected_records": 250,
+            "format": "delta",
+            "table_id": "a891a069-68c3-4fe0-b5fd-2636e2f98843",
+            "table_name": "commercelake.gold.dim_product"
+        },
+        "fact_orders": {
+            "actual_records": 6000,
+            "column_count": 17,
+            "columns": [
+                "order_id",
+                "channel_key",
+                "customer_key",
+                "order_date_key",
+                "order_status",
+                "currency",
+                "shipping_city",
+                "shipping_state",
+                "shipping_country",
+                "order_count",
+                "total_items",
+                "total_quantity",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "delta_version": 0,
+            "expected_records": 6000,
+            "format": "delta",
+            "table_id": "8cd0e4bc-f528-411b-aea7-f432e72f54ce",
+            "table_name": "commercelake.gold.fact_orders"
+        },
+        "fact_payments": {
+            "actual_records": 6000,
+            "column_count": 14,
+            "columns": [
+                "payment_id",
+                "channel_key",
+                "customer_key",
+                "order_date_key",
+                "payment_date_key",
+                "payment_method_key",
+                "refund_date_key",
+                "order_id",
+                "payment_status",
+                "currency",
+                "order_amount",
+                "paid_amount",
+                "refund_amount",
+                "net_payment_amount"
+            ],
+            "delta_version": 0,
+            "expected_records": 6000,
+            "format": "delta",
+            "table_id": "2cc53b04-6626-4baf-a3e6-b8e15e0e8028",
+            "table_name": "commercelake.gold.fact_payments"
+        },
+        "fact_sales": {
+            "actual_records": 12024,
+            "column_count": 17,
+            "columns": [
+                "order_item_id",
+                "channel_key",
+                "customer_key",
+                "order_date_key",
+                "product_key",
+                "order_id",
+                "order_status",
+                "currency",
+                "quantity",
+                "unit_price",
+                "cost_price",
+                "discount_percentage",
+                "gross_amount",
+                "discount_amount",
+                "net_amount",
+                "total_cost",
+                "profit_amount"
+            ],
+            "delta_version": 0,
+            "expected_records": 12024,
+            "format": "delta",
+            "table_id": "3a87c4cc-1e3a-4217-994b-ecdcb71c9177",
+            "table_name": "commercelake.gold.fact_sales"
+        }
+    },
+    "step_name": "Business KPIs and Analytics Datasets",
+    "summary": {
+        "analytics_active_files": 5,
+        "analytics_records": 2293,
+        "analytics_storage_bytes": 164217,
+        "analytics_tables": 5,
+        "build_duration_seconds": 11.3507,
+        "dimension_records": 2577,
+        "dimension_tables": 5,
+        "direct_fact_to_fact_joins": 0,
+        "duplicate_grain_records": 0,
+        "fact_records": 24024,
+        "fact_tables": 3,
+        "null_grain_records": 0,
+        "original_gold_tables_preserved": true,
+        "passed_reconciliation_checks": 22,
+        "persisted_content_verified": true,
+        "persistence_duration_seconds": 92.3239,
+        "reconciliation_checks": 22,
+        "registered_business_kpis": 21,
+        "total_gold_records": 28894,
+        "total_gold_tables": 13
+    }
+}
